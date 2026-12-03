@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1116">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FrameGuide">
+  <meta name="description" content="An on-device camera overlay toolkit for perspective layouts, grids and image references.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d161c'/%3E%3Cpath d='M16 27V17h10m12 0h10v10m0 10v10H38m-12 0H16V37' stroke='%2366ffc7' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M32 24v16m-8-8h16' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <title>FrameGuide — Live Camera Layouts</title>
+  <style>
+    :root{color-scheme:dark;--bg:#071014;--surface:rgba(15,23,29,.92);--stroke:rgba(235,255,255,.13);--muted:#a1b2b7;--bright:#effffb;--accent:#65f9bd;--accent-rgb:101,249,189;--radius:18px}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071014;color:var(--bright);font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+    button,input{font:inherit} button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    button:disabled{opacity:.4;cursor:default}
+    .app{position:fixed;inset:0;isolation:isolate;overflow:hidden;overflow:clip;background:#071014}
+    #camera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#071014;display:none;z-index:0}
+    #camera.live{display:block}#camera.mirrored{transform:scaleX(-1)}
+    .mock-scene{position:absolute;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,#4b6871 0%,#889b9b 35%,#8d9087 35.1%,#5d665e 54%,#55534b 54.1%,#2b3636 100%);opacity:.95}
+    .mock-scene:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 16%,rgba(210,236,226,.32),transparent 31%),linear-gradient(90deg,rgba(9,24,32,.8),transparent 19%,transparent 80%,rgba(5,16,21,.42));pointer-events:none}
+    .mock-building{position:absolute;left:17%;top:13%;width:66%;height:42%;background:linear-gradient(120deg,#9caba8,#52666d 57%,#394f55);clip-path:polygon(7% 30%,48% 2%,98% 29%,98% 100%,7% 100%);box-shadow:0 12px 50px #071014}
+    .mock-building:after{content:"";position:absolute;left:32%;top:35%;width:36%;height:72%;background:linear-gradient(90deg,#182d34,#41616b,#1c3439);border:5px solid #26393e}
+    .mock-path{position:absolute;bottom:-14%;left:-15%;height:57%;width:140%;transform:rotate(-14deg);background:repeating-linear-gradient(90deg,transparent 0 79px,rgba(199,209,191,.14) 81px 83px),linear-gradient(170deg,#696b5d,#313f3c)}
+    .mock-path:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 100px,rgba(199,209,191,.09) 102px 104px)}
+    .mock-note{position:absolute;top:37%;left:50%;transform:translate(-50%,-50%);font-size:10px;letter-spacing:3px;color:rgba(225,244,234,.55);white-space:nowrap}
+    .vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,9,13,.78) 0%,transparent 21%,transparent 55%,rgba(0,9,13,.32) 76%,rgba(0,9,13,.91) 100%);pointer-events:none;z-index:2}
+    #guideCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+    #touchPlane{position:absolute;inset:0;z-index:4;touch-action:none;cursor:crosshair}
+    #touchPlane.no-touch{pointer-events:none}
+    .topbar{position:absolute;z-index:7;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 17px) 19px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0}
+    .brand-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(101,249,189,.47);border-radius:10px;background:rgba(101,249,189,.08);color:var(--accent);flex-shrink:0}
+    .brand-title{font-size:14px;font-weight:760;letter-spacing:.055em;line-height:1.1}.brand-sub{font-size:9px;letter-spacing:.21em;color:#c2d5d5;margin-top:5px}
+    .top-actions{display:flex;align-items:center;gap:8px;pointer-events:auto}
+    .icon-btn{width:38px;height:38px;display:inline-grid;place-items:center;border-radius:12px;background:rgba(10,20,25,.64);backdrop-filter:blur(12px);color:var(--bright);border:1px solid var(--stroke);padding:0}
+    .icon-btn svg{width:19px;height:19px;stroke:currentColor}
+    .hud{position:absolute;top:calc(env(safe-area-inset-top) + 74px);left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;z-index:5;pointer-events:none}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid rgba(239,255,251,.12);border-radius:999px;color:#dbeeea;font-size:10px;font-weight:650;letter-spacing:.13em;background:rgba(9,18,23,.46);backdrop-filter:blur(8px);text-transform:uppercase}
+    .live-dot{height:6px;width:6px;border-radius:100%;background:#8b989e}.live-dot.on{background:var(--accent);box-shadow:0 0 0 3px rgba(101,249,189,.13)}
+    #modeHud{color:rgba(224,247,243,.8)}
+    .corner-guides{position:absolute;inset:106px 20px 201px;pointer-events:none;z-index:2;opacity:.5}
+    .corner-guides span{position:absolute;height:15px;width:15px;border-color:rgba(221,246,238,.43);border-style:solid}
+    .corner-guides span:nth-child(1){left:0;top:0;border-width:1px 0 0 1px}.corner-guides span:nth-child(2){right:0;top:0;border-width:1px 1px 0 0}
+    .corner-guides span:nth-child(3){left:0;bottom:0;border-width:0 0 1px 1px}.corner-guides span:nth-child(4){right:0;bottom:0;border-width:0 1px 1px 0}
+    .empty-state{position:absolute;z-index:5;top:46%;left:50%;transform:translate(-50%,-50%);text-align:center;width:min(310px,85vw);pointer-events:none}
+    .welcome-icon{width:66px;height:66px;margin:0 auto 17px;background:rgba(2,12,16,.64);border:1px solid rgba(143,253,216,.4);border-radius:19px;display:grid;place-items:center;box-shadow:0 0 45px rgba(42,240,173,.12)}
+    .welcome-icon svg{width:32px;height:32px;stroke:var(--accent)}
+    .empty-state h1{font-weight:680;font-size:25px;letter-spacing:-.045em;margin:0 0 7px}
+    .empty-state p{color:#dae7e4;font-size:13px;line-height:1.55;margin:0 auto 18px;max-width:255px;text-shadow:0 2px 10px #091319}
+    .empty-state .start-btn,.empty-state .demo-btn{pointer-events:auto}
+    .start-btn{height:49px;padding:0 24px;background:var(--accent);border:1px solid rgba(255,255,255,.15);border-radius:15px;color:#09221c;font-weight:790;box-shadow:0 8px 30px rgba(17,247,168,.24)}
+    .demo-btn{margin:12px auto 0;display:block;border:0;background:transparent;color:#e4faf4;font-size:12px;text-decoration:underline;text-underline-offset:4px;padding:8px 20px}
+    .hint{position:absolute;z-index:5;left:50%;bottom:calc(env(safe-area-inset-bottom) + 216px);transform:translateX(-50%);white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;color:#dff9ed;background:rgba(4,17,19,.52);border:1px solid rgba(208,246,238,.13);padding:9px 13px;border-radius:999px;backdrop-filter:blur(10px);font-size:11px;letter-spacing:.02em;pointer-events:none;text-align:center}
+    .bottombar{position:absolute;z-index:8;left:0;right:0;bottom:0;padding:15px 16px calc(env(safe-area-inset-bottom) + 12px);background:linear-gradient(to top,rgba(6,14,19,.98) 0%,rgba(6,14,19,.88) 80%,rgba(6,14,19,.13) 100%)}
+    .bar-eyebrow{display:flex;justify-content:space-between;align-items:center;margin:0 4px 11px;color:#9db3b4;text-transform:uppercase;font-size:10px;letter-spacing:.16em;font-weight:750}
+    .bar-eyebrow b{color:#b9d6d2;font-weight:600;letter-spacing:.04em;text-transform:none}
+    .modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+    .mode-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;height:63px;color:#aabdbd;background:rgba(255,255,255,.035);border:1px solid rgba(234,255,252,.09);border-radius:14px;font-size:11px;font-weight:630;padding:4px 2px}
+    .mode-btn svg{height:22px;width:22px;stroke:currentColor;stroke-width:1.55;fill:none}.mode-btn.active{border-color:rgba(101,249,189,.55);color:var(--accent);background:rgba(101,249,189,.10)}
+    .action-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:15px;padding:16px 4px 0}
+    .action-small{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;color:#e6f2ef;font-weight:640;font-size:12px;border:1px solid rgba(214,239,236,.12);background:rgba(255,255,255,.05);border-radius:13px;height:43px;padding:0 10px}
+    .action-small svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
+    .shutter{width:68px;height:68px;flex-shrink:0;border-radius:100%;border:2px solid #f1fcf7;display:grid;place-items:center;background:rgba(0,0,0,.26);box-shadow:0 0 0 4px rgba(255,255,255,.09);padding:0}
+    .shutter:after{content:"";height:51px;width:51px;border-radius:100%;background:#f4fff9;display:block;transition:transform .13s}.shutter:active:after{transform:scale(.89)}
+    .dock-foot{display:flex;justify-content:space-between;align-items:center;padding:13px 4px 0;gap:6px;color:#8ca5a9;font-size:10px;letter-spacing:.03em}
+    .dock-foot button{color:#aaf7da;background:transparent;border:0;padding:2px;font-size:11px}
+    #toast{position:absolute;z-index:40;left:50%;bottom:calc(env(safe-area-inset-bottom) + 208px);max-width:min(370px,90vw);transform:translate(-50%,8px);background:#19342d;border:1px solid rgba(101,249,189,.4);box-shadow:0 10px 40px #071014b0;border-radius:12px;padding:11px 15px;color:#effffb;text-align:center;font-size:12px;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+    #toast.show{opacity:1;transform:translate(-50%,0)}
+    .scrim{position:absolute;inset:0;z-index:14;background:rgba(0,7,10,.62);backdrop-filter:blur(4px);display:none}
+    .scrim.open{display:block}
+    .sheet{position:absolute;bottom:0;left:0;right:0;z-index:15;background:#111c21;border:1px solid rgba(216,251,238,.14);border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.3);padding:0 20px calc(env(safe-area-inset-bottom) + 25px);max-height:86dvh;overflow-y:auto;transform:translateY(105%);transition:transform .23s ease}
+    .sheet.open{transform:translateY(0)}.handle{height:4px;width:36px;background:#5f7878;border-radius:5px;margin:10px auto 20px}
+    .sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+    .sheet-head h2{font-size:22px;letter-spacing:-.05em;margin:0 0 4px}.sheet-head p{font-size:12px;line-height:1.5;color:#a8c0be;margin:0;max-width:300px}
+    .settings-group{border-top:1px solid rgba(233,255,248,.09);padding:19px 0 2px}
+    .settings-group h3{margin:0 0 17px;font-size:11px;letter-spacing:.14em;color:#a3b9b7;text-transform:uppercase}
+    .setting{margin-bottom:22px}.setting-name{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:13px;font-weight:640}.setting-name output{color:var(--accent);font-variant-numeric:tabular-nums;font-size:12px}
+    input[type="range"]{width:100%;height:24px;accent-color:var(--accent);cursor:pointer;touch-action:auto}
+    .swatches{display:flex;gap:13px}.swatch{width:36px;height:36px;border-radius:100%;border:3px solid #111c21;outline:1px solid #3a5050;position:relative}.swatch.selected{outline:2px solid #fff}.swatch.selected:after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#071014;font-size:17px;font-weight:900;text-shadow:0 0 2px white}
+    .switchline{display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-size:13px}.switch{position:relative;width:44px;height:26px;appearance:none;background:#3b5154;border-radius:20px;outline:0;transition:background .16s;flex-shrink:0}.switch:checked{background:#48d9a4}.switch:before{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;background:white;border-radius:50%;transition:transform .16s}.switch:checked:before{transform:translateX(18px)}
+    .sheet-actions{display:flex;gap:10px;margin-top:9px}.sheet-actions button{flex:1;height:42px;border-radius:12px;background:#213239;color:#e7f8f1;border:1px solid #3a5554;font-weight:600}
+    .sheet-actions .done{background:var(--accent);color:#072016;border-color:var(--accent);font-weight:750}
+    .capture-panel{position:absolute;z-index:25;inset:0;background:rgba(4,11,14,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 28px) 24px calc(env(safe-area-inset-bottom) + 25px);gap:15px}
+    .capture-panel.open{display:flex}.capture-panel h2{margin:0;font-size:20px}.capture-panel p{color:#abc7c0;font-size:12px;text-align:center;margin:0;line-height:1.5}
+    .capture-panel img{max-width:100%;max-height:min(62dvh,620px);min-height:100px;object-fit:contain;border:1px solid rgba(255,255,255,.12);border-radius:10px;box-shadow:0 18px 40px #0009}
+    .capture-controls{width:min(400px,100%);display:flex;gap:10px}.capture-controls button{flex:1;border-radius:13px;height:46px;border:1px solid #38544d;color:#e7fff5;background:#213a36;font-weight:660}.capture-controls .share{background:var(--accent);border-color:var(--accent);color:#062017}
+    .close-preview{background:transparent;border:0;color:#dbe9e4;padding:10px 24px}
+    .help{position:absolute;inset:0;z-index:25;background:#101b20;display:none;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 28px) 25px calc(env(safe-area-inset-bottom) + 28px)}.help.open{display:block}
+    .help .back{background:#25353a;border:1px solid #3d5358;color:#fff;padding:11px 16px;border-radius:12px;margin-bottom:24px}
+    .help h2{font-size:31px;letter-spacing:-.06em;margin:0 0 9px}.help p{color:#a5bdba;line-height:1.65;font-size:14px}.help section{border-top:1px solid #354849;padding:14px 0}.help h3{font-size:15px;margin:4px 0}.help .note{color:#f4d6a4}
+    .hidden{display:none!important}
+    @media (max-height:650px) and (orientation:landscape){.topbar{padding-top:calc(env(safe-area-inset-top) + 8px)}.hud{top:calc(env(safe-area-inset-top) + 59px)}.bottombar{left:auto;width:min(438px,51vw);padding-top:8px;padding-bottom:calc(env(safe-area-inset-bottom) + 6px);background:linear-gradient(to left,rgba(6,14,19,.95),rgba(6,14,19,.74))}.modes{gap:4px}.mode-btn{height:48px;gap:3px;font-size:10px}.mode-btn svg{width:17px;height:17px}.action-row{padding-top:10px}.shutter{height:55px;width:55px}.shutter:after{height:41px;width:41px}.dock-foot{padding-top:7px}.hint{left:25%;bottom:20px}.empty-state{left:34%}.corner-guides{bottom:30px;right:50%}.sheet{width:min(450px,100%);left:auto;border-radius:24px 0 0 0;max-height:100dvh}}
+    @media (max-width:355px){.topbar{padding-left:12px;padding-right:12px}.brand-sub{letter-spacing:.12em}.bottombar{padding-left:10px;padding-right:10px}.action-row{gap:9px}.action-small{font-size:11px;padding:0 6px}.mode-btn{font-size:10px}}
+    @media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="mock-scene" id="mockScene" aria-hidden="true"><div class="mock-building"></div><div class="mock-path"></div><div class="mock-note">PREVIEW SCENE · NO CAMERA ACTIVE</div></div>
+  <video id="camera" autoplay muted playsinline webkit-playsinline aria-label="Live camera view"></video>
+  <div class="vignette" aria-hidden="true"></div>
+  <canvas id="guideCanvas" aria-label="Camera layout overlay"></canvas>
+  <div id="touchPlane" class="no-touch" aria-label="Drag layout corners to align" role="presentation"></div>
+  <div class="corner-guides" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5"/><path d="M12 7v10M7 12h10" stroke-width="1.25"/></svg></div><div><div class="brand-title">FRAMEGUIDE <span style="color:var(--accent)">/</span></div><div class="brand-sub">CAMERA LAYOUT STUDIO</div></div></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="switchCamera" aria-label="Switch front or rear camera" title="Switch camera"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5h4m14 10v4h-4"/><path d="M3 5a9 9 0 0 1 15.6 2.4M21 19a9 9 0 0 1-15.6-2.4"/><path d="M9 10l3-3 3 3m-6 4 3 3 3-3"/></svg></button>
+      <button class="icon-btn" id="helpBtn" aria-label="Help and app information" title="Help"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.6 2.6 0 0 1 4.8 1.3c0 1.8-2.5 2.2-2.5 4M12 17.5h.01"/></svg></button>
+    </div>
+  </header>
+  <div class="hud"><span class="pill"><span class="live-dot" id="liveDot"></span><span id="cameraStatus">CAMERA OFF</span></span><span class="pill" id="modeHud">GRID GUIDE</span></div>
+  <div class="empty-state" id="welcome">
+    <div class="welcome-icon"><svg viewBox="0 0 32 32" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M4 12V5h7m10 0h7v7m0 8v7h-7m-10 0H4v-7"/><path d="M16 9v14M9 16h14"/></svg></div>
+    <h1>See the possibilities.</h1>
+    <p>Place live guides over your camera. Align, reshape, and capture your layout.</p>
+    <button class="start-btn" id="startCamera">Enable camera</button>
+    <button class="demo-btn" id="startDemo">Explore with demo scene</button>
+  </div>
+  <div class="hint hidden" id="hint">Drag the four corner handles to fit your surface</div>
+  <div class="bottombar" id="bottomBar">
+    <div class="bar-eyebrow"><span>LAYOUT TOOLS</span><b id="activeModeLabel">Alignment grid</b></div>
+    <div class="modes" role="group" aria-label="Overlay mode">
+      <button class="mode-btn active" data-mode="grid" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Grid</button>
+      <button class="mode-btn" data-mode="thirds" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><circle cx="9" cy="9" r="1"/></svg>Thirds</button>
+      <button class="mode-btn" data-mode="level" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M8 8l8 8m0-8-8 8"/><circle cx="12" cy="12" r="3"/></svg>Center</button>
+      <button class="mode-btn" data-mode="layout" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 5L19 3l3 17L3 21 5 5Z"/><path d="M4 13l17-2M11 4l1 17M3 21l19-1"/></svg>Layout</button>
+      <button class="mode-btn" data-mode="image" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m4 18 6-6 4 4 3-3 4 4"/></svg>Image</button>
+    </div>
+    <div class="action-row">
+      <button class="action-small" id="leftAction"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg><span id="leftActionLabel">Options</span></button>
+      <button class="shutter" id="shutter" aria-label="Capture camera view with guide" title="Capture image"></button>
+      <button class="action-small" id="rightAction"><svg viewBox="0 0 24 24"><path d="M3 10V3h7M21 14v7h-7M3 3l7 7M21 21l-7-7"/></svg><span id="rightActionLabel">Reset</span></button>
+    </div>
+    <div class="dock-foot"><span>REAL-TIME OVERLAY · ON DEVICE</span><button id="settingsLink">Fine tune <span aria-hidden="true">⚙</span></button></div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp,image/gif,image/heic,image/heif,image/*" class="hidden">
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="sheet" id="settingsSheet" aria-hidden="true" aria-label="Adjust guide settings">
+    <div class="handle"></div>
+    <div class="sheet-head"><div><h2>Guide settings</h2><p>Fine-tune the look and geometry of your on-screen guide.</p></div><button class="icon-btn" id="closeSettings" aria-label="Close settings">✕</button></div>
+    <div class="settings-group"><h3>Appearance</h3>
+      <div class="setting"><div class="setting-name"><label for="opacity">Guide opacity</label><output id="opacityOut">80%</output></div><input type="range" id="opacity" min="10" max="100" value="80"></div>
+      <div class="setting"><div class="setting-name"><label for="thickness">Line thickness</label><output id="thicknessOut">2px</output></div><input type="range" id="thickness" min="1" max="5" step="1" value="2"></div>
+      <div class="setting"><div class="setting-name">Guide color</div><div class="swatches" id="swatches"><button class="swatch selected" data-color="#65f9bd" style="background:#65f9bd" aria-label="Mint" title="Mint"></button><button class="swatch" data-color="#ffc86e" style="background:#ffc86e" aria-label="Amber" title="Amber"></button><button class="swatch" data-color="#ffffff" style="background:#ffffff" aria-label="White" title="White"></button><button class="swatch" data-color="#ff7098" style="background:#ff7098" aria-label="Pink" title="Pink"></button><button class="swatch" data-color="#80bdff" style="background:#80bdff" aria-label="Blue" title="Blue"></button></div></div>
+      <label class="switchline">Show central crosshair <input class="switch" id="crosshair" type="checkbox" checked></label>
+    </div>
+    <div class="settings-group"><h3>Geometry</h3>
+      <div class="setting"><div class="setting-name"><label for="density">Grid density</label><output id="densityOut">10</output></div><input type="range" id="density" min="4" max="24" value="10"></div>
+      <div class="setting"><div class="setting-name"><label for="columns">Layout columns</label><output id="columnsOut">4</output></div><input type="range" id="columns" min="1" max="12" value="4"></div>
+      <div class="setting"><div class="setting-name"><label for="rows">Layout rows</label><output id="rowsOut">5</output></div><input type="range" id="rows" min="1" max="12" value="5"></div>
+      <label class="switchline">Show perspective mesh on image <input class="switch" id="meshOnImage" type="checkbox"></label>
+    </div>
+    <div class="sheet-actions"><button id="defaultsBtn">Restore defaults</button><button class="done" id="doneSettings">Done</button></div>
+  </aside>
+
+  <section class="capture-panel" id="capturePanel" role="dialog" aria-modal="true" aria-label="Captured image preview">
+    <h2>Your captured layout</h2><p>Includes the camera image and guide. Share to save to Photos or Files.</p>
+    <img id="photoPreview" alt="Captured camera with overlay guide">
+    <div class="capture-controls"><button class="share" id="sharePhoto">Share / Save</button><button id="downloadPhoto">Download PNG</button></div>
+    <button class="close-preview" id="closePreview">Back to camera</button>
+  </section>
+
+  <section class="help" id="helpPanel" role="dialog" aria-modal="true" aria-label="Instructions">
+    <button class="back" id="closeHelp">← Back to camera</button>
+    <h2>FrameGuide<span style="color:var(--accent)">.</span></h2><p>A real-time visual layout assistant built for your phone browser. The camera is processed in your browser, and reference images stay on your device.</p>
+    <section><h3>1 · Start the camera</h3><p>Tap Enable camera and approve Safari's camera permission. Rear camera is selected by default; the top-right switch toggles cameras.</p></section>
+    <section><h3>2 · Choose a guide</h3><p><strong>Grid</strong> aligns objects, <strong>Thirds</strong> helps composition, <strong>Center</strong> finds your aim point, <strong>Layout</strong> projects an editable plane, and <strong>Image</strong> overlays your own uploaded reference.</p></section>
+    <section><h3>3 · Fit your surface</h3><p>In Layout and Image modes, drag any of the four corner circles. Drag inside the outline to move the entire guide. Select Options to tune transparency, colors, subdivisions, and lines.</p></section>
+    <section><h3>4 · Capture and export</h3><p>Press the round shutter button. You can share the resulting image to Photos, Files, or another app using the iPhone share sheet.</p></section>
+    <section><h3>Important limitation</h3><p class="note">Guides are positioned manually in screen space. This version does not scan surfaces, estimate real-world measurements, or automatically track a surface when you move the phone. The perspective mesh is visual, not a calibrated measuring tool.</p></section>
+    <section><h3>Browser and privacy</h3><p>The camera needs a secure HTTPS site (such as GitHub Pages). No server, account, uploads, tracking, or third-party libraries are used. Screenshots and reference images stay in your browser unless you choose to share them.</p></section>
+  </section>
+</div>
+<script>
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const video=$('camera'), canvas=$('guideCanvas'), stage=$('touchPlane'), ctx=canvas.getContext('2d',{alpha:true});
+  const labels={grid:'Alignment grid',thirds:'Rule of thirds',level:'Center & horizon',layout:'Perspective layout',image:'Reference image'};
+  const defaults={mode:'grid',opacity:.8,thickness:2,color:'#65f9bd',density:10,columns:4,rows:5,crosshair:true,meshOnImage:false};
+  let saved={};try{saved=JSON.parse(localStorage.getItem('frameguide-settings-v1')||'{}')||{}}catch{}
+  const state={...defaults,...Object.fromEntries(Object.entries(saved).filter(([key])=>key in defaults))};
+  if(!labels[state.mode])state.mode='grid';
+  const baseQuad=()=>[{x:.24,y:.36},{x:.76,y:.36},{x:.90,y:.67},{x:.10,y:.67}];
+  let quad=baseQuad(),media=null,facing='environment',cameraActive=false,demoActive=false,refImage=null,refUrl=null,captureUrl=null,captureBlob=null,drag=null,resizeObserver=null,toastTimer=0,renderPending=false,currentWidth=0,currentHeight=0;
+
+  function toast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3500)}
+  function persist(){try{localStorage.setItem('frameguide-settings-v1',JSON.stringify(state))}catch{}}
+  function rgba(hex,opacity=1){const n=parseInt(hex.slice(1),16);return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${opacity})`}
+  function modeIsPlane(){return state.mode==='layout'||state.mode==='image'}
+  function scheduleDraw(){if(renderPending)return;renderPending=true;requestAnimationFrame(()=>{renderPending=false;redraw()})}
+  function resizeCanvas(){const r=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2.5);currentWidth=Math.max(1,r.width);currentHeight=Math.max(1,r.height);canvas.width=Math.max(1,Math.round(r.width*dpr));canvas.height=Math.max(1,Math.round(r.height*dpr));ctx.setTransform(canvas.width/currentWidth,0,0,canvas.height/currentHeight,0,0);redraw()}
+
+  function drawLine(c,x1,y1,x2,y2){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()}
+  function drawCrosshair(c,w,h){const x=w/2,y=h/2;c.save();c.strokeStyle=rgba(state.color,.7*state.opacity);c.lineWidth=Math.max(1,state.thickness*.72);drawLine(c,x-22,y,x-7,y);drawLine(c,x+7,y,x+22,y);drawLine(c,x,y-22,x,y-7);drawLine(c,x,y+7,x,y+22);c.beginPath();c.arc(x,y,3.7,0,Math.PI*2);c.stroke();c.restore()}
+  function drawGrid(c,w,h){const gap=Math.min(w,h)/state.density;c.save();c.lineWidth=Math.max(.6,state.thickness*.62);c.strokeStyle=rgba(state.color,state.opacity*.44);const centerX=w/2,centerY=h/2;for(let x=centerX;x<=w+gap;x+=gap)drawLine(c,x,0,x,h);for(let x=centerX-gap;x>=-gap;x-=gap)drawLine(c,x,0,x,h);for(let y=centerY;y<=h+gap;y+=gap)drawLine(c,0,y,w,y);for(let y=centerY-gap;y>=-gap;y-=gap)drawLine(c,0,y,w,y);c.strokeStyle=rgba(state.color,state.opacity*.75);c.lineWidth=state.thickness;drawLine(c,w/2,0,w/2,h);drawLine(c,0,h/2,w,h/2);c.restore()}
+  function drawThirds(c,w,h){c.save();c.strokeStyle=rgba(state.color,state.opacity*.9);c.lineWidth=state.thickness;for(const frac of [1/3,2/3]){drawLine(c,w*frac,0,w*frac,h);drawLine(c,0,h*frac,w,h*frac)}for(const x of [w/3,2*w/3])for(const y of [h/3,2*h/3]){c.beginPath();c.arc(x,y,4.2,0,Math.PI*2);c.fillStyle=rgba(state.color,state.opacity);c.fill();c.strokeStyle='rgba(0,0,0,.55)';c.lineWidth=1;c.stroke()}c.restore()}
+  function drawLevel(c,w,h){const cx=w/2,cy=h/2;c.save();c.strokeStyle=rgba(state.color,state.opacity*.78);c.lineWidth=state.thickness;drawLine(c,0,cy,w,cy);drawLine(c,cx,0,cx,h);c.strokeStyle=rgba(state.color,state.opacity*.35);for(const d of [-100,-65,-30,30,65,100]){drawLine(c,cx+d,cy-6,cx+d,cy+6);drawLine(c,cx-6,cy+d,cx+6,cy+d)}c.beginPath();c.arc(cx,cy,Math.min(w,h)*.12,0,Math.PI*2);c.stroke();c.beginPath();c.arc(cx,cy,8,0,Math.PI*2);c.stroke();c.restore()}
+
+  function solveLinear(a,b){a=a.map((row,i)=>[...row,b[i]]);const n=b.length;for(let i=0;i<n;i++){let m=i;for(let j=i+1;j<n;j++)if(Math.abs(a[j][i])>Math.abs(a[m][i]))m=j;if(Math.abs(a[m][i])<1e-10)return null;[a[i],a[m]]=[a[m],a[i]];const div=a[i][i];for(let j=i;j<=n;j++)a[i][j]/=div;for(let k=0;k<n;k++){if(k===i)continue;const f=a[k][i];for(let j=i;j<=n;j++)a[k][j]-=f*a[i][j]}}return a.map(row=>row[n])}
+  function getH(w,h){const units=[[0,0],[1,0],[1,1],[0,1]];const a=[],b=[];quad.forEach((p,i)=>{const [u,v]=units[i],x=p.x*w,y=p.y*h;a.push([u,v,1,0,0,0,-u*x,-v*x]);b.push(x);a.push([0,0,0,u,v,1,-u*y,-v*y]);b.push(y)});return solveLinear(a,b)}
+  function project(H,u,v){if(!H)return{x:0,y:0};const d=H[6]*u+H[7]*v+1;if(Math.abs(d)<1e-8)return{x:0,y:0};return{x:(H[0]*u+H[1]*v+H[2])/d,y:(H[3]*u+H[4]*v+H[5])/d}}
+  function drawPlanePath(c,w,h){c.beginPath();quad.forEach((p,i)=>i?c.lineTo(p.x*w,p.y*h):c.moveTo(p.x*w,p.y*h));c.closePath()}
+  function drawPerspective(c,w,h,H,mesh=true){if(!H)return;const q=quad.map(p=>({x:p.x*w,y:p.y*h}));c.save();drawPlanePath(c,w,h);c.fillStyle=rgba(state.color,state.opacity*.075);c.fill();if(mesh){c.strokeStyle=rgba(state.color,state.opacity*.48);c.lineWidth=Math.max(.7,state.thickness*.63);for(let i=1;i<state.columns;i++){const u=i/state.columns;const a=project(H,u,0),b=project(H,u,1);drawLine(c,a.x,a.y,b.x,b.y)}for(let i=1;i<state.rows;i++){const v=i/state.rows;const a=project(H,0,v),b=project(H,1,v);drawLine(c,a.x,a.y,b.x,b.y)}}drawPlanePath(c,w,h);c.strokeStyle=rgba(state.color,state.opacity*.98);c.lineWidth=state.thickness+1;c.stroke();q.forEach((p,i)=>{c.beginPath();c.arc(p.x,p.y,11,0,Math.PI*2);c.fillStyle='rgba(5,18,22,.9)';c.fill();c.strokeStyle=rgba(state.color,state.opacity);c.lineWidth=2;c.stroke();c.beginPath();c.arc(p.x,p.y,3.3,0,Math.PI*2);c.fillStyle=rgba(state.color,state.opacity);c.fill()});const anchor=project(H,.5,.5);c.beginPath();c.arc(anchor.x,anchor.y,15,0,Math.PI*2);c.fillStyle=rgba(state.color,.12*state.opacity);c.fill();c.strokeStyle=rgba(state.color,.6*state.opacity);c.lineWidth=1;c.stroke();drawLine(c,anchor.x-6,anchor.y,anchor.x+6,anchor.y);drawLine(c,anchor.x,anchor.y-6,anchor.x,anchor.y+6);c.font='600 10px -apple-system, sans-serif';c.textBaseline='bottom';c.textAlign='left';c.fillStyle=rgba(state.color,Math.max(.45,state.opacity));c.fillText(state.mode==='layout'?'LAYOUT · VISUAL ONLY':'REFERENCE · DRAG TO FIT',Math.max(7,q[0].x),Math.max(35,q[0].y-20));c.restore()}
+  function affineFromTriangles(src,dst){const [s0,s1,s2]=src,[d0,d1,d2]=dst;const dx1=s1.x-s0.x,dy1=s1.y-s0.y,dx2=s2.x-s0.x,dy2=s2.y-s0.y,det=dx1*dy2-dx2*dy1;if(Math.abs(det)<.001)return null;const inv=1/det;const a=((d1.x-d0.x)*dy2-(d2.x-d0.x)*dy1)*inv;const c=((d2.x-d0.x)*dx1-(d1.x-d0.x)*dx2)*inv;const b=((d1.y-d0.y)*dy2-(d2.y-d0.y)*dy1)*inv;const d=((d2.y-d0.y)*dx1-(d1.y-d0.y)*dx2)*inv;return[a,b,c,d,d0.x-a*s0.x-c*s0.y,d0.y-b*s0.x-d*s0.y]}
+  function paintTriangle(c,img,src,dst){const m=affineFromTriangles(src,dst);if(!m)return;c.save();c.beginPath();c.moveTo(dst[0].x,dst[0].y);c.lineTo(dst[1].x,dst[1].y);c.lineTo(dst[2].x,dst[2].y);c.closePath();c.clip();c.transform(...m);c.drawImage(img,0,0);c.restore()}
+  function drawReference(c,w,h,H){if(!refImage||!H)return;const iw=refImage.naturalWidth,ih=refImage.naturalHeight;if(!iw||!ih)return;const cells=8;c.save();c.globalAlpha=state.opacity;drawPlanePath(c,w,h);c.clip();for(let iy=0;iy<cells;iy++){for(let ix=0;ix<cells;ix++){const x=ix/cells,y=iy/cells,x2=(ix+1)/cells,y2=(iy+1)/cells;const d00=project(H,x,y),d10=project(H,x2,y),d11=project(H,x2,y2),d01=project(H,x,y2);const s00={x:x*iw,y:y*ih},s10={x:x2*iw,y:y*ih},s11={x:x2*iw,y:y2*ih},s01={x:x*iw,y:y2*ih};paintTriangle(c,refImage,[s00,s10,s11],[d00,d10,d11]);paintTriangle(c,refImage,[s00,s11,s01],[d00,d11,d01])}}c.restore()}
+  function drawNoImage(c,w,h,H){if(!H)return;const center=project(H,.5,.5);c.save();c.fillStyle='rgba(4,17,22,.57)';drawPlanePath(c,w,h);c.fill();c.textAlign='center';c.textBaseline='middle';c.font='700 12px -apple-system,sans-serif';c.fillStyle=rgba(state.color,.9);c.fillText('TAP + IMAGE TO IMPORT',center.x,center.y-22);c.font='11px -apple-system,sans-serif';c.fillStyle='#d5ede5';c.fillText('Drag corners to align',center.x,center.y-3);c.restore()}
+  function drawOverlay(c,w,h){if(!w||!h)return;if(state.mode==='grid')drawGrid(c,w,h);if(state.mode==='thirds')drawThirds(c,w,h);if(state.mode==='level')drawLevel(c,w,h);if(modeIsPlane()){const H=getH(w,h);if(state.mode==='image'){if(refImage)drawReference(c,w,h,H);else drawNoImage(c,w,h,H)}drawPerspective(c,w,h,H,state.mode==='layout'||state.meshOnImage)}if(state.crosshair&&state.mode!=='level'&&!modeIsPlane())drawCrosshair(c,w,h)}
+  function redraw(){ctx.clearRect(0,0,currentWidth,currentHeight);drawOverlay(ctx,currentWidth,currentHeight)}
+  function updateUI(){document.querySelectorAll('[data-mode]').forEach(btn=>{const active=btn.dataset.mode===state.mode;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))});$('modeHud').textContent=state.mode.toUpperCase()+' GUIDE';$('activeModeLabel').textContent=labels[state.mode];stage.classList.toggle('no-touch',!modeIsPlane());$('hint').classList.toggle('hidden',!modeIsPlane()||$('welcome').offsetParent!==null);
+    const isImg=state.mode==='image';$('leftActionLabel').textContent=isImg?(refImage?'Replace image':'+ Image'):'Options';$('rightActionLabel').textContent=modeIsPlane()?'Reset':'Reset';
+    $('opacity').value=Math.round(state.opacity*100);$('opacityOut').textContent=Math.round(state.opacity*100)+'%';$('thickness').value=state.thickness;$('thicknessOut').textContent=state.thickness+'px';$('density').value=state.density;$('densityOut').textContent=state.density;$('columns').value=state.columns;$('columnsOut').textContent=state.columns;$('rows').value=state.rows;$('rowsOut').textContent=state.rows;$('crosshair').checked=state.crosshair;$('meshOnImage').checked=state.meshOnImage;document.querySelectorAll('.swatch').forEach(el=>el.classList.toggle('selected',el.dataset.color===state.color));document.documentElement.style.setProperty('--accent',state.color);scheduleDraw()}
+  function setMode(mode){if(!labels[mode])return;state.mode=mode;updateUI();persist();if(mode==='image'&&!refImage)toast('Tap + Image to import an image from your phone.');}
+  function resetGuide(){quad=baseQuad();if(state.mode==='grid'){state.density=defaults.density}else if(state.mode==='layout'){state.rows=defaults.rows;state.columns=defaults.columns}else if(state.mode==='thirds'||state.mode==='level'){state.crosshair=true}updateUI();persist();toast('Guide reset.')}
+
+  function convex(points){let sign=0;let area=0;for(let i=0;i<4;i++){const a=points[i],b=points[(i+1)%4],d=points[(i+2)%4],cross=(b.x-a.x)*(d.y-b.y)-(b.y-a.y)*(d.x-b.x);if(Math.abs(cross)<.00001)return false;const cs=Math.sign(cross);if(!sign)sign=cs;else if(cs!==sign)return false;area+=a.x*b.y-b.x*a.y}return Math.abs(area)>.015}
+  function insidePolygon(x,y,points){let inside=false;for(let i=0,j=3;i<4;j=i++){const a=points[i],b=points[j];if((a.y>y)!=(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)inside=!inside}return inside}
+  function normalizedPointer(e){const r=stage.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}}
+  function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+  stage.addEventListener('pointerdown',e=>{if(!modeIsPlane()||$('settingsSheet').classList.contains('open'))return;const p=normalizedPointer(e),r=stage.getBoundingClientRect();let idx=-1,dist=Infinity;quad.forEach((q,i)=>{const d=Math.hypot((p.x-q.x)*r.width,(p.y-q.y)*r.height);if(d<dist){dist=d;idx=i}});const type=dist<34?'corner':insidePolygon(p.x,p.y,quad)?'move':null;if(!type)return;drag={type,index:idx,start:p,original:quad.map(q=>({...q}))};stage.setPointerCapture(e.pointerId);e.preventDefault()});
+  stage.addEventListener('pointermove',e=>{if(!drag)return;const p=normalizedPointer(e),dx=p.x-drag.start.x,dy=p.y-drag.start.y;let candidate=drag.original.map(q=>({...q}));if(drag.type==='corner'){candidate[drag.index]={x:clamp(drag.original[drag.index].x+dx,.02,.98),y:clamp(drag.original[drag.index].y+dy,.08,.95)}}else{const minX=Math.min(...drag.original.map(q=>q.x)),maxX=Math.max(...drag.original.map(q=>q.x)),minY=Math.min(...drag.original.map(q=>q.y)),maxY=Math.max(...drag.original.map(q=>q.y));const offsetX=clamp(dx,.02-minX,.98-maxX),offsetY=clamp(dy,.08-minY,.95-maxY);candidate=candidate.map(q=>({x:q.x+offsetX,y:q.y+offsetY}))}if(convex(candidate)){quad=candidate;scheduleDraw()}e.preventDefault()});
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(event,()=>{drag=null});
+
+  function stopCamera(){if(media){media.getTracks().forEach(t=>t.stop());media=null}video.pause();video.srcObject=null;video.classList.remove('live');cameraActive=false}
+  async function startCamera(which=facing){if(!navigator.mediaDevices?.getUserMedia){toast('Camera access requires HTTPS and a supported browser. Use GitHub Pages and Safari.');return}stopCamera();$('cameraStatus').textContent='STARTING';try{let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:which},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30,max:30}}})}catch(err){if(err.name==='NotAllowedError'||err.name==='SecurityError')throw err;stream=await navigator.mediaDevices.getUserMedia({audio:false,video:true})}media=stream;video.srcObject=stream;video.classList.add('live');video.classList.toggle('mirrored',which==='user');await video.play();facing=which;cameraActive=true;demoActive=false;$('mockScene').classList.add('hidden');$('welcome').classList.add('hidden');$('liveDot').classList.add('on');$('cameraStatus').textContent=which==='user'?'LIVE · FRONT':'LIVE · REAR';$('hint').classList.toggle('hidden',!modeIsPlane());toast('Camera ready. Choose a guide.')}catch(err){stopCamera();$('cameraStatus').textContent='CAMERA OFF';$('liveDot').classList.remove('on');$('mockScene').classList.remove('hidden');$('welcome').classList.remove('hidden');$('hint').classList.add('hidden');let message='Could not start camera. Check camera permissions in Safari.';if(err.name==='NotAllowedError'||err.name==='SecurityError')message='Camera permission denied. Enable access in Safari settings and retry.';if(err.name==='NotFoundError')message='No camera detected. You can still use Demo mode.';toast(message);console.warn('Camera error:',err)} }
+  function startDemo(){stopCamera();demoActive=true;$('welcome').classList.add('hidden');$('mockScene').classList.remove('hidden');$('liveDot').classList.remove('on');$('cameraStatus').textContent='DEMO MODE';$('hint').classList.toggle('hidden',!modeIsPlane());toast('Demo mode — no camera required. Tap camera switch to try camera.')}
+
+  function renderDemo(c,w,h){const wall=c.createLinearGradient(0,0,w,h*.75);wall.addColorStop(0,'#415b61');wall.addColorStop(1,'#9da8a1');c.fillStyle=wall;c.fillRect(0,0,w,h);c.fillStyle='#3b5458';c.beginPath();c.moveTo(w*.12,h*.45);c.lineTo(w*.18,h*.17);c.lineTo(w*.55,h*.09);c.lineTo(w*.88,h*.23);c.lineTo(w*.88,h*.58);c.closePath();c.fill();c.fillStyle='#182d32';c.fillRect(w*.39,h*.31,w*.25,h*.27);c.fillStyle='#6b756d';c.beginPath();c.moveTo(0,h*.57);c.lineTo(w,h*.57);c.lineTo(w,h);c.lineTo(0,h);c.fill();const ground=c.createLinearGradient(0,h*.55,0,h);ground.addColorStop(0,'rgba(15,28,28,.1)');ground.addColorStop(1,'rgba(8,20,22,.85)');c.fillStyle=ground;c.fillRect(0,h*.55,w,h*.45);c.strokeStyle='rgba(225,245,238,.13)';for(let i=0;i<8;i++)drawLine(c,i*w/7,h*.61,(i-2)*w/4,h);for(let j=1;j<5;j++){const y=h*(.62+j*j*.014);drawLine(c,0,y,w,y)}}
+  function drawCameraCover(c,w,h){if(cameraActive&&video.readyState>=2){const vw=video.videoWidth,vh=video.videoHeight;if(vw&&vh){const ratio=Math.max(w/vw,h/vh),sw=w/ratio,sh=h/ratio,sx=(vw-sw)/2,sy=(vh-sh)/2;if(facing==='user'){c.save();c.translate(w,0);c.scale(-1,1)}c.drawImage(video,sx,sy,sw,sh,0,0,w,h);if(facing==='user')c.restore();return true}}return false}
+  function exportDimensions(){const stageRatio=currentWidth/currentHeight;if(cameraActive&&video.videoWidth){const vw=video.videoWidth,vh=video.videoHeight;let w=Math.min(vw,vh*stageRatio),h=w/stageRatio;const limit=3200;if(h>limit){w=w*limit/h;h=limit}return {w:Math.max(1,Math.round(w)),h:Math.max(1,Math.round(h))}}const h=Math.min(2400,Math.round(currentHeight*2)),w=Math.round(h*stageRatio);return{w,h}}
+  async function capture(){if(!cameraActive&&!demoActive){toast('Enable your camera or try Demo mode first.');return}const {w,h}=exportDimensions(),out=document.createElement('canvas');out.width=w;out.height=h;const c=out.getContext('2d',{alpha:false});try{if(!drawCameraCover(c,w,h))renderDemo(c,w,h);c.save();c.scale(w/currentWidth,h/currentHeight);drawOverlay(c,currentWidth,currentHeight);c.restore();const blob=await new Promise((resolve,reject)=>out.toBlob(b=>b?resolve(b):reject(new Error('Could not encode image')),'image/png'));if(captureUrl)URL.revokeObjectURL(captureUrl);captureBlob=blob;captureUrl=URL.createObjectURL(blob);$('photoPreview').src=captureUrl;$('capturePanel').classList.add('open')}catch(err){toast('Could not capture. Please try again.');console.error(err)}}
+  function fileName(){return 'FrameGuide-'+new Date().toISOString().replace(/[:.]/g,'-')+'.png'}
+  async function shareImage(){if(!captureBlob)return;const f=new File([captureBlob],fileName(),{type:'image/png'});if(navigator.share&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:'FrameGuide layout'});return}catch(err){if(err.name==='AbortError')return;console.warn(err)}}downloadImage()}
+  function downloadImage(){if(!captureUrl)return;const link=document.createElement('a');link.href=captureUrl;link.download=fileName();document.body.appendChild(link);link.click();link.remove();toast('Image download started. On iPhone, Share / Save is recommended.')}
+  function closePreview(){$('capturePanel').classList.remove('open')}
+  async function loadReference(e){const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){toast('Choose a PNG, JPEG, or other image file.');return}if(file.size>25*1024*1024){toast('Image is too large. Choose one under 25 MB.');return}const url=URL.createObjectURL(file),img=new Image();try{img.src=url;await img.decode();if(refUrl)URL.revokeObjectURL(refUrl);refImage=img;refUrl=url;setMode('image');scheduleDraw();toast('Image loaded. Drag corners to fit it to a surface.')}catch(err){URL.revokeObjectURL(url);toast('Could not read image. Try a PNG or JPEG.');console.warn(err)}finally{e.target.value=''}}
+  function openSettings(){$('scrim').classList.add('open');$('settingsSheet').classList.add('open');$('settingsSheet').setAttribute('aria-hidden','false')}
+  function closeSettings(){$('scrim').classList.remove('open');$('settingsSheet').classList.remove('open');$('settingsSheet').setAttribute('aria-hidden','true');$('app').scrollTop=0;window.scrollTo(0,0)}
+  function openHelp(){$('helpPanel').classList.add('open');closeSettings()}
+  function closeHelp(){$('helpPanel').classList.remove('open')}
+  function bindSettings(){const bindings=[['opacity',v=>Math.round(v*100),v=>Number(v)/100],['thickness',v=>v,Number],['density',v=>v,Number],['columns',v=>v,Number],['rows',v=>v,Number]];for(const [key,,parse]of bindings)$(key).addEventListener('input',e=>{state[key]=parse(e.target.value);updateUI();persist()});for(const key of ['crosshair','meshOnImage'])$(key).addEventListener('change',e=>{state[key]=e.target.checked;updateUI();persist()});$('swatches').addEventListener('click',e=>{const b=e.target.closest('[data-color]');if(!b)return;state.color=b.dataset.color;updateUI();persist()});$('defaultsBtn').addEventListener('click',()=>{Object.assign(state,defaults,{mode:state.mode});quad=baseQuad();updateUI();persist();toast('Default settings restored.')})}
+  document.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>setMode(btn.dataset.mode)));
+  $('startCamera').addEventListener('click',()=>startCamera());$('startDemo').addEventListener('click',startDemo);$('switchCamera').addEventListener('click',()=>startCamera(cameraActive?(facing==='environment'?'user':'environment'):'environment'));
+  $('shutter').addEventListener('click',capture);$('leftAction').addEventListener('click',()=>{if(state.mode==='image')$('imageInput').click();else openSettings()});$('rightAction').addEventListener('click',resetGuide);$('imageInput').addEventListener('change',loadReference);
+  $('settingsLink').addEventListener('click',openSettings);$('closeSettings').addEventListener('click',closeSettings);$('doneSettings').addEventListener('click',closeSettings);$('scrim').addEventListener('click',closeSettings);
+  $('helpBtn').addEventListener('click',openHelp);$('closeHelp').addEventListener('click',closeHelp);
+  $('closePreview').addEventListener('click',closePreview);$('sharePhoto').addEventListener('click',shareImage);$('downloadPhoto').addEventListener('click',downloadImage);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSettings();closeHelp();closePreview()}});
+  window.addEventListener('pagehide',()=>{stopCamera();if(refUrl)URL.revokeObjectURL(refUrl);if(captureUrl)URL.revokeObjectURL(captureUrl)});
+  if('ResizeObserver' in window){resizeObserver=new ResizeObserver(resizeCanvas);resizeObserver.observe(canvas)}else window.addEventListener('resize',resizeCanvas);
+  bindSettings();updateUI();resizeCanvas();
+})();
+</script>
+</body>
+</html>
