@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#101914" />
+  <meta name="description" content="A miniature autonomous AI farm. Give the farmer a seed, and watch specialized workers grow it." />
+  <title>SEED / The AI Farmer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-symbol" aria-hidden="true"><span></span><span></span></div><span>SEED<span class="brand-period">.</span></span><span class="brand-subtitle">/ AN INTELLIGENCE GARDEN</span></div>
+      <div class="topbar-right"><span class="online-dot"></span><span class="topbar-status">YOUR FARM IS ALIVE</span><span class="build-label">FIELD LAB 001</span></div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-lead"><div class="kicker"><span class="kicker-line"></span> A NEW WAY TO GROW IDEAS</div><h1>Every intelligence<br/>starts with a <em>seed.</em></h1><p>Give a seed to your farmer. A team of little AI workers figures out what it needs, tends to its growth, and brings it to life.</p></div>
+      <div class="hero-stats" aria-label="Farm statistics"><div><strong id="statPlanted">0</strong><span>SEEDS PLANTED</span></div><i></i><div><strong id="statGrowing">0</strong><span>GROWING NOW</span></div><i></i><div><strong id="statHarvested">0</strong><span>LIVES GROWN</span></div></div>
+    </section>
+
+    <main class="layout">
+      <div class="farm-column">
+        <section class="farm-card" aria-labelledby="farm-heading">
+          <div class="card-toolbar"><div><div class="micro-label">01 / THE LIVING FIELD</div><h2 id="farm-heading">The little big farm <span class="farm-leaf">✳</span></h2></div><div class="toolbar-controls"><span class="live-chip"><span></span> LIVE</span><button id="pauseBtn" class="tool-btn" type="button" aria-label="Pause farm" title="Pause / play">Ⅱ</button><button id="speedBtn" class="tool-btn speed-btn" type="button" title="Change simulation speed">1×</button></div></div>
+          <div class="field-viewport"><canvas id="farmCanvas" role="img" aria-label="A living farm with soil beds, a farmer, specialized workers, and growing seeds. Tap a bed to inspect it."></canvas><div class="viewport-top"><span class="map-dot"></span> AUTONOMOUS FARM / PLOT 01—08</div><div class="viewport-bottom"><span>⌁</span> TAP A PLOT TO SEE ITS GROWTH</div><div class="field-weather" id="weatherLabel">☀ &nbsp; GOOD GROWING WEATHER</div></div>
+          <div class="under-field"><span><span class="worker-pulse"></span><strong id="workerDoing">4</strong> WORKERS ON DUTY</span><span id="farmClock">DAY 01 · 08:00</span></div>
+        </section>
+        <div class="lower-grid">
+          <section class="panel team-panel"><div class="panel-head"><span class="micro-label">02 / YOUR TEAM</span><span class="panel-corner">✦</span></div><h3>Meet the workers</h3><p class="panel-description">They spot what each seed needs and assign themselves a job.</p><div id="workerList" class="worker-list"></div></section>
+          <section class="panel journal-panel"><div class="panel-head"><span class="micro-label">03 / FIELD NOTES</span><span class="panel-corner">≋</span></div><h3>Life on the farm</h3><div id="eventList" class="event-list" aria-live="polite"></div></section>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <section class="panel seed-panel"><div class="panel-head"><span class="micro-label">THE SEED STATION</span><span class="seed-counter">∞ POSSIBILITIES</span></div><h2>Give the farmer<br/><em>something to grow.</em></h2><div class="seed-kind" role="tablist" aria-label="Type of seed"><button type="button" id="aiTab" class="seed-kind-btn active" role="tab" aria-selected="true" data-kind="ai">✧ AI seed</button><button type="button" id="natureTab" class="seed-kind-btn" role="tab" aria-selected="false" data-kind="nature">❋ Nature seed</button></div><label for="seedInput" id="seedInputLabel" class="input-label">WHAT SHOULD THIS AI BECOME?</label><div class="input-wrap"><input id="seedInput" maxlength="70" placeholder="e.g. An AI that learns parkour" autocapitalize="sentences" autocomplete="off"/><span>↵</span></div><div class="example-head">TRY A SEED <span>↓</span></div><div id="seedExamples" class="seed-examples"></div><div id="seedPreview" class="seed-preview"><div class="preview-top"><span class="preview-icon">✴</span><div><small>SEED BLUEPRINT</small><strong id="previewTitle">Explorer intelligence</strong></div><span id="previewFamily" class="family-pill">EXPLORER</span></div><p id="previewDescription">Curious and adaptable. Needs training, balance, and care.</p><div class="preview-needs" id="previewNeeds"></div></div><button type="button" class="plant-button" id="plantBtn"><span>Give seed to farmer</span><span class="plant-button-arrow">↗</span></button><p class="form-footnote">Your farmer picks an empty plot and starts the growing plan. No account or API key required.</p></section>
+        <section class="panel inspect-panel"><div class="panel-head"><span class="micro-label">04 / GROWTH INSPECTOR</span><span class="panel-corner">◎</span></div><div id="inspectorEmpty" class="inspector-empty"><div class="empty-orbit">✳</div><h3>Pick a growing plot</h3><p>Tap a plot in the field to see its needs, progress and what the workers are doing.</p></div><div id="inspectorDetails" hidden><div class="inspector-title-line"><div><h3 id="inspectorTitle">Explorer intelligence</h3><p id="inspectorCategory">AI SEED / EXPLORER</p></div><span id="inspectorEmoji" class="inspector-emoji">✦</span></div><div class="growth-heading"><span id="growthStage">GERMINATING</span><strong id="growthPercent">0%</strong></div><div class="progress-track"><div id="growthFill"></div></div><p id="inspectorThought" class="inspector-thought">Awaiting care from the farm team.</p><div id="inspectorNeeds" class="needs-detail"></div><button type="button" id="harvestBtn" class="harvest-button" hidden>✦ Release grown intelligence</button></div></section>
+        <div class="farm-actions"><button type="button" id="saveBtn">↥ Save farm</button><button type="button" id="resetBtn">↺ Start over</button></div>
+      </aside>
+    </main>
+    <footer><span>SEED. / BUILD SOMETHING ALIVE</span><span>OFFLINE-CAPABLE • BUILT FOR YOUR BROWSER • PROTOTYPE v0.1</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="resetDialog"><div class="dialog-leaf">✳</div><h2>Start a new farm?</h2><p>This will clear the current plots and progress. Save a copy first if you'd like to keep your farm.</p><div class="dialog-buttons"><button type="button" id="resetCancel">Keep this farm</button><button type="button" id="resetConfirm">Start fresh</button></div></dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>
