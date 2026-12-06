@@ -10,14 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f1e6; --bg2:#ece7d6; --card:#fffdf6; --card2:#f9f6ea;
-  --ink:#1a2418; --muted:#5a6656; --line:#d8d2bc;
-  --green:#1e4d2e; --green2:#2e7d46; --lime:#8bc34a; --soil:#7a4a21; --sun:#e9a426;
-  --accent:#ff6b35; --radius:18px;
-  --shadow:0 8px 30px rgba(26,36,24,.08);
+  --bg:#f4f6f3; --bg2:#e9ede8; --card:#ffffff; --card2:#f1f4f0;
+  --ink:#26312a; --muted:#66736a; --line:#d9e0d8;
+  --green:#3d6b4f; --green2:#54826a; --lime:#9db89a; --soil:#8a6d4f; --sun:#d9a45b;
+  --accent:#b07a4f; --radius:14px;
+  --shadow:0 2px 10px rgba(38,49,42,.05);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#0f1710; --bg2:#141f15; --card:#18251a; --card2:#1c2b1e; --ink:#eef3e6; --muted:#a8b8a2; --line:#2e4232; --green:#7bc98a; --green2:#4caf6d; --shadow:0 8px 30px rgba(0,0,0,.35); }
+  :root{ --bg:#161a17; --bg2:#1d221e; --card:#20261f; --card2:#262c25; --ink:#e6eae4; --muted:#a3ada1; --line:#39423a; --green:#8fbc9c; --green2:#7cab8d; --lime:#7d9a7c; --sun:#cfa96e; --accent:#c49a72; --shadow:0 2px 10px rgba(0,0,0,.3); }
 }
 *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55}
 a{color:var(--green2)}
@@ -26,9 +26,9 @@ button{min-height:44px}
 .mono{font-family:"IBM Plex Mono",monospace}
 .wrap{max-width:1120px;margin:0 auto;padding:20px 18px 56px}
 .hero{padding:28px 0 8px}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--green);color:#fff;padding:7px 12px;border-radius:999px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
-.eyebrow i{width:8px;height:8px;background:#a8e063;border-radius:50%;display:block;box-shadow:0 0 0 6px rgba(168,224,99,.2)}
-h1{font-family:Fraunces,serif;font-size:clamp(42px,7vw,76px);line-height:.92;margin:16px 0 12px;letter-spacing:-.02em}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--card2);color:var(--green);border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.eyebrow i{width:8px;height:8px;background:var(--green2);border-radius:50%;display:block}
+h1{font-family:Fraunces,serif;font-size:clamp(34px,5.5vw,56px);line-height:1;margin:14px 0 10px;letter-spacing:-.01em}
 h1 em{font-style:normal;color:var(--green2)}
 .lede{font-size:18px;color:var(--muted);max-width:720px}
 .lede strong{color:var(--ink)}
@@ -52,7 +52,7 @@ h1 em{font-style:normal;color:var(--green2)}
 .ditem b{font-size:15px}
 .tiers{display:grid;gap:10px;margin-top:14px}
 .tier{border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:left;width:100%;background:var(--card);cursor:pointer;display:flex;gap:14px;align-items:flex-start}
-.tier.active{border-color:var(--green2);background:linear-gradient(180deg,rgba(46,125,70,.08),transparent)}
+.tier.active{border-color:var(--green2);background:var(--card2)}
 .tier .icon{font-size:28px;line-height:1}
 .tier b{font-size:16px}
 .tier p{margin:2px 0 0;color:var(--muted);font-size:13px}
@@ -60,12 +60,12 @@ h1 em{font-style:normal;color:var(--green2)}
 .tag.fit{background:var(--green);color:#fff;border-color:var(--green)}
 .btn{border:0;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn-primary{background:var(--green);color:#fff}
-.btn-sun{background:var(--sun);color:#1a1a1a}
+.btn-sun{background:var(--sun);color:#2e2415}
 .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
 .btn:active{transform:scale(.98)}
 .progress{height:10px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--lime));width:0%;transition:width .4s}
-.log{background:#0f1a10;color:#c8e6c0;border-radius:12px;padding:12px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;min-height:92px;max-height:160px;overflow:auto;white-space:pre-wrap}
+.progress i{display:block;height:100%;background:var(--green2);width:0%;transition:width .4s}
+.log{background:#232b24;color:#cfdccf;border-radius:12px;padding:12px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;min-height:92px;max-height:160px;overflow:auto;white-space:pre-wrap}
 .form{display:grid;gap:10px}
 label{font-size:13px;font-weight:600}
 input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
@@ -74,8 +74,7 @@ textarea{resize:vertical}
 @media(max-width:900px){.farm{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.farm{grid-template-columns:1fr}}
 .plant{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
-.plant-visual{height:92px;border-radius:12px;background:radial-gradient(ellipse at 50% 100%, #8a5a2b 0 28%, transparent 29%), linear-gradient(180deg,#dff3d8,#f7e8b0);display:flex;align-items:end;justify-content:center;font-size:52px;padding-bottom:8px;border:1px solid var(--line)}
-@media(prefers-color-scheme:dark){.plant-visual{background:radial-gradient(ellipse at 50% 100%, #5a3a18 0 28%, transparent 29%), linear-gradient(180deg,#1e3a22,#2a2a16)}}
+.plant-visual{height:92px;border-radius:12px;background:var(--card2);display:flex;align-items:end;justify-content:center;font-size:52px;padding-bottom:8px;border:1px solid var(--line)}
 .plant h3{margin:0;font-size:17px}
 .meta{font-size:13px;color:var(--muted)}
 .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -100,8 +99,7 @@ textarea{resize:vertical}
 .how article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .how b{font-size:15px}
 .how p{color:var(--muted);font-size:14px;margin:6px 0 0}
-.notice{background:#fff3cd;border:1px solid #e9c46a;color:#5a4300;border-radius:12px;padding:12px 14px;font-size:14px}
-@media(prefers-color-scheme:dark){.notice{background:#2a2410;color:#f5d67a;border-color:#6b5a1f}}
+.notice{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:14px}
 footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
 .hidden{display:none!important}
 .pkggrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
@@ -111,6 +109,23 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
 .pkg p{margin:0 0 10px;color:var(--muted);font-size:13px}
 .pkg .btn{width:100%}
 .pkgfile{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);word-break:break-all}
+/* ---- Tab navigation ---- */
+.tabnav{position:sticky;top:0;z-index:50;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tabbtn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:600;cursor:pointer;font-size:14.5px;display:inline-flex;align-items:center;gap:7px;min-height:44px}
+.tabbtn:hover{border-color:var(--green2)}
+.tabbtn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.tabbtn .count{background:var(--bg2);color:var(--ink);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+.tabbtn.active .count{background:rgba(255,255,255,.22);color:#fff}
+.panel{margin-top:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 0 14px;flex-wrap:wrap}
+.panel-head h2{font-family:Fraunces,serif;font-size:30px;margin:0;line-height:1.05}
+.panel-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.closebtn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;width:42px;height:42px;min-height:42px;font-size:19px;line-height:1;cursor:pointer;flex:none}
+.closebtn:hover{border-color:var(--green2);color:var(--green)}
+.closed-note{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:28px 20px;text-align:center;color:var(--muted);margin-top:20px}
+.empty-note{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:24px 20px;text-align:center;color:var(--muted)}
+.plant.done .plant-visual{background:var(--bg2)}
+.badge-done{display:inline-flex;padding:5px 10px;border-radius:999px;background:var(--green);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -118,16 +133,33 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
   <header class="hero">
     <span class="eyebrow"><i></i> Pure Local • No Servers • No API Keys</span>
     <h1>An AI farm that<br><em>grows real AIs</em><br>on your device.</h1>
-    <p class="lede">Plant a seed, pick what it should become, and a specialist worker grows it — <strong>using one shared brain that runs 100% on-device.</strong> The brain sizes itself to the biggest model this device can honestly handle, downloads once from a public model CDN, then inference never touches a server. Close the tab, the farm sleeps. Open it, it wakes up here. Want to take it with you? The whole farm — site, brain spec, and your plants — packs into <strong>one downloadable package</strong>, made right on this page while you use it.</p>
+    <p class="lede">Plant a seed, pick what it should become, and a specialist worker grows it — <strong>using one shared brain that runs 100% on-device.</strong> Everything lives in the tabs below: your farm is the home screen, and the Brain, planting, Workbench, workers, completed projects, and the downloadable package each have their own place.</p>
     <div class="stats">
-      <div class="stat"><b id="statPlants">3</b><span>Plants growing</span></div>
+      <div class="stat"><b id="statPlants">3</b><span>Plants on the farm</span></div>
       <div class="stat"><b id="statBrain">Not loaded</b><span>Neural brain</span></div>
       <div class="stat"><b id="statTier">—</b><span>Best fit for you</span></div>
       <div class="stat"><b>0%</b><span>Data leaves device</span></div>
     </div>
   </header>
 
+  <!-- TAB NAVIGATION -->
+  <nav class="tabnav" aria-label="Farm sections">
+    <button class="tabbtn active" data-tab="home" type="button">🏡 Home · Farm</button>
+    <button class="tabbtn" data-tab="brain" type="button">🧠 Brain</button>
+    <button class="tabbtn" data-tab="plant" type="button">🌱 Plant a Seed</button>
+    <button class="tabbtn" data-tab="workbench" type="button">🛠️ Workbench</button>
+    <button class="tabbtn" data-tab="workers" type="button">👥 Workers</button>
+    <button class="tabbtn" data-tab="completed" type="button">✅ Completed <span class="count" id="completedTabCount">0</span></button>
+    <button class="tabbtn" data-tab="package" type="button">📦 Package</button>
+  </nav>
+  <div class="closed-note hidden" id="closedNote">
+    <p style="margin:0 0 12px">All tabs are closed. Pick one above to open it again — your farm is right where you left it.</p>
+    <button class="btn btn-primary" type="button" id="reopenHomeBtn">🏡 Open the Farm (Home)</button>
+  </div>
+
   <!-- BRAIN -->
+  <section class="panel" id="panel-brain" hidden>
+    <div class="panel-head"><div><h2>The Brain &amp; Farm Log</h2><p>One shared on-device brain, and everything the farm has done.</p></div><button class="closebtn" type="button" data-close aria-label="Close Brain tab">×</button></div>
   <div class="grid2">
     <section class="card" aria-label="The Brain">
       <h2>🧠 The Brain — one brain, every worker</h2>
@@ -161,13 +193,17 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
       </ul>
     </section>
   </div>
+  </section>
 
   <!-- WORKERS -->
-  <div class="sectionhead"><h2>Meet the workers</h2><span class="pill">Assigned automatically by seed type</span></div>
+  <section class="panel" id="panel-workers" hidden>
+    <div class="panel-head"><div><h2>Meet the workers</h2><p>Each seed type is assigned automatically to its specialist.</p></div><button class="closebtn" type="button" data-close aria-label="Close Workers tab">×</button></div>
   <div class="workers" id="workers"></div>
+  </section>
 
   <!-- PLANT -->
-  <div class="sectionhead"><h2>Plant a seed</h2><span class="pill">Farmer Sol plants it • a worker grows it</span></div>
+  <section class="panel" id="panel-plant" hidden>
+    <div class="panel-head"><div><h2>Plant a seed</h2><p>Farmer Sol plants it • a specialist worker grows it.</p></div><button class="closebtn" type="button" data-close aria-label="Close Plant a Seed tab">×</button></div>
   <div class="grid2">
     <section class="card">
       <form class="form" id="plantForm">
@@ -197,13 +233,26 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
       <p class="sub">This farm is a single static page — the same code you can put on GitHub Pages. No backend, no keys, no server bill. The model downloads once from a public model CDN and is cached in the browser; after that, inference runs 100% on-device and never touches a server.</p>
     </section>
   </div>
+  </section>
 
-  <!-- FARM -->
-  <div class="sectionhead"><h2>Your farm</h2><span class="pill" id="farmCount">3 plants</span></div>
+  <!-- FARM / HOME -->
+  <section class="panel" id="panel-home">
+    <div class="panel-head"><div><h2>Your farm</h2><p>Your home screen — every growing plant, at a glance. Finished projects live in the Completed tab.</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill" id="farmCount">3 plants</span><button class="btn btn-sun" type="button" id="homePlantBtn">🌱 Plant a seed</button><button class="closebtn" type="button" data-close aria-label="Close Home tab">×</button></div></div>
   <div class="farm" id="farmGrid"></div>
+  <div class="empty-note hidden" id="homeEmptyNote" style="margin-top:14px">Nothing is growing right now — everything you planted has been completed. 🎉 See it in the <b>Completed</b> tab, or plant something new.</div>
+  <p class="sub" id="homeCompletedNote" style="margin-top:14px"></p>
+  </section>
+
+  <!-- COMPLETED -->
+  <section class="panel" id="panel-completed" hidden>
+    <div class="panel-head"><div><h2>Completed projects</h2><p>Plants that reached Fruiting (100%) — done, working, and still usable in the Workbench.</p></div><div style="display:flex;gap:8px;align-items:center"><span class="pill" id="completedCount">0 completed</span><button class="closebtn" type="button" data-close aria-label="Close Completed tab">×</button></div></div>
+  <div class="farm" id="completedGrid"></div>
+  <div class="empty-note" id="completedEmptyNote">No completed projects yet. A plant completes when real Workbench use grows it to <b>Fruiting (100%)</b> — then it moves here automatically, with its full progress log, and you can keep using it any time.</div>
+  </section>
 
   <!-- WORKBENCH -->
-  <div class="sectionhead"><h2>Workbench</h2><span class="pill">Where grown AIs do their actual job</span></div>
+  <section class="panel" id="panel-workbench" hidden>
+    <div class="panel-head"><div><h2>Workbench</h2><p>Where grown AIs do their actual job — pick any plant, growing or completed.</p></div><button class="closebtn" type="button" data-close aria-label="Close Workbench tab">×</button></div>
   <section class="card workbench" id="workbench">
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
       <div><h2 id="wbTitle" style="margin:0">Select a plant to work with it</h2><p class="sub" id="wbSub" style="margin:2px 0 0">Its tool appears here — built for exactly what it was grown for.</p></div>
@@ -211,7 +260,7 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
     </div>
     <div class="tabs" id="wbTabs"></div>
     <div id="wbBody">
-      <div class="output">👆 Pick any plant above and tap “Use in Workbench”.
+      <div class="output">Pick a plant in the Home or Completed tab and tap “Use in Workbench” — its tool opens here.
 
 Each type gets its real tool:
 • Chatbot → a chat box it answers in
@@ -222,9 +271,11 @@ Each type gets its real tool:
 • Experiment → give an idea, get variations to try</div>
     </div>
   </section>
+  </section>
 
   <!-- PACKAGE -->
-  <div class="sectionhead"><h2>Take the farm with you</h2><span class="pill">Separate download • made right here, while you use the site</span></div>
+  <section class="panel" id="panel-package" hidden>
+    <div class="panel-head"><div><h2>Take the farm with you</h2><p>Separate download • made right here, while you use the site.</p></div><button class="closebtn" type="button" data-close aria-label="Close Package tab">×</button></div>
   <section class="card">
     <h2>📦 The Farm Package — one download, the whole farm</h2>
     <p class="sub">The brain stays separate from this page. When you want it, download the package <em>from this page, while you're using it</em> — it's built on your device, on the spot, from the farm as it stands right now: the full standalone site, the brain tier sized to this device, your plants with their growth and work history, and the workers. Nothing is uploaded to make it; the file lands straight in your downloads.</p>
@@ -271,6 +322,7 @@ Each type gets its real tool:
     <article><b>🧠 Brain downloads once, runs forever local</b><p>The loader pulls the biggest fitting model (via Transformers.js / WebGPU where available) and caches it in the browser. Inference after that is 100% on-device.</p></article>
     <article><b>🌿 It grows itself</b><p>New seeds become new workers’ plants; Blooming plants spawn cuttings. Growth is earned by real use in the Workbench — tracked per plant, with a log you can read.</p></article>
   </div>
+  </section>
 
   <footer>AI Farm — Pure Local • Built to be copied to GitHub as a single static site • No servers, no API keys, no tracking • Models: Qwen / Gemma / Llama class, 4-bit, sized to your device</footer>
 </div>
@@ -340,27 +392,39 @@ function renderWorkers(){
   var box=document.getElementById('workers'); box.innerHTML="";
   Object.keys(WORKERS).forEach(function(k){var w=WORKERS[k]; var d=document.createElement('div'); d.className="worker"; d.innerHTML='<div class="face">'+w.face+'</div><b>'+w.name+'</b><span>'+w.role+'<br>'+w.desc+'</span>'; box.appendChild(d);});
 }
+function buildCard(p,done){
+  var st=stageFor(p), pct=Math.min(100,p.points);
+  var card=document.createElement('article'); card.className="plant"+(done?" done":"");
+  card.innerHTML='<div class="plant-visual">'+EMOJI[st]+'</div><div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><h3>'+escapeHtml(p.name)+'</h3>'+(done?'<span class="badge-done">✅ Completed</span>':'<span class="pill">'+STAGES[st]+'</span>')+'</div><p class="meta">'+escapeHtml(p.purpose)+'</p><p class="meta">Worker: <b style="color:var(--ink)">'+p.worker+'</b> • Tended '+p.tends+'× • Stage '+(st+1)+' of 6</p><div class="progress"><i style="width:'+pct+'%"></i></div><p class="meta mono" style="font-size:12px">'+pct+'% grown '+(done?"• 🍎 Fruiting — completed & working":"")+'</p><div class="row"><button class="btn btn-primary" data-use="'+p.id+'">Use in Workbench</button><button class="btn btn-ghost" data-cut="'+p.id+'">🌿 Cutting</button></div>'+(p.log.length?'<details><summary style="cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center">Progress log ('+p.log.length+')</summary><ul style="margin:6px 0;padding-left:18px;color:var(--muted);font-size:13px">'+p.log.slice().reverse().map(function(x){return "<li>"+escapeHtml(x)+"</li>"}).join("")+'</ul></details>':"");
+  return card;
+}
 function renderFarm(){
   var grid=document.getElementById('farmGrid'); grid.innerHTML="";
+  var cgrid=document.getElementById('completedGrid'); cgrid.innerHTML="";
+  var growing=state.plants.filter(function(p){return p.points<100});
+  var done=state.plants.filter(function(p){return p.points>=100});
   document.getElementById('statPlants').textContent=state.plants.length;
-  document.getElementById('farmCount').textContent=state.plants.length+" plants";
+  document.getElementById('farmCount').textContent=growing.length+" growing";
+  document.getElementById('completedCount').textContent=done.length+" completed";
+  document.getElementById('completedTabCount').textContent=done.length;
+  document.getElementById('completedEmptyNote').classList.toggle('hidden',done.length>0);
+  document.getElementById('homeEmptyNote').classList.toggle('hidden',growing.length>0);
+  document.getElementById('homeCompletedNote').textContent=done.length?("✅ "+done.length+" project"+(done.length===1?"":"s")+" completed — open the Completed tab above to view and keep using "+(done.length===1?"it":"them")+"."):"";
   updatePkgPanel();
-  state.plants.forEach(function(p){
-    var st=stageFor(p), pct=Math.min(100,p.points);
-    var card=document.createElement('article'); card.className="plant";
-    card.innerHTML='<div class="plant-visual">'+EMOJI[st]+'</div><div style="display:flex;justify-content:space-between;gap:8px"><h3>'+escapeHtml(p.name)+'</h3><span class="pill">'+STAGES[st]+'</span></div><p class="meta">'+escapeHtml(p.purpose)+'</p><p class="meta">Worker: <b style="color:var(--ink)">'+p.worker+'</b> • Tended '+p.tends+'× • Stage '+(st+1)+' of 6</p><div class="progress"><i style="width:'+pct+'%"></i></div><p class="meta mono" style="font-size:12px">'+pct+'% grown '+(pct>=100?"• 🍎 Ready — harvested & working":"")+'</p><div class="row"><button class="btn btn-primary" data-use="'+p.id+'">Use in Workbench</button><button class="btn btn-ghost" data-cut="'+p.id+'">🌿 Cutting</button></div>'+(p.log.length?'<details><summary style="cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center">Progress log ('+p.log.length+')</summary><ul style="margin:6px 0;padding-left:18px;color:var(--muted);font-size:13px">'+p.log.slice().reverse().map(function(x){return "<li>"+escapeHtml(x)+"</li>"}).join("")+'</ul></details>':"");
-    grid.appendChild(card);
+  growing.forEach(function(p){grid.appendChild(buildCard(p,false));});
+  done.forEach(function(p){cgrid.appendChild(buildCard(p,true));});
+  [grid,cgrid].forEach(function(g){
+    g.querySelectorAll('[data-use]').forEach(function(b){b.onclick=function(){selectPlant(+b.getAttribute('data-use')); openTab('workbench');};});
+    g.querySelectorAll('[data-cut]').forEach(function(b){b.onclick=function(){
+      var src=state.plants.find(function(x){return x.id==+b.getAttribute('data-cut')});
+      if(stageFor(src)<4){alertMsg("Cuttings need a Blooming plant (80%+). "+src.name+" is at "+src.points+"% — use it in the Workbench to grow it first."); return;}
+      var np=addPlant(src.name+" — Cutting",src.type,src.purpose,10); np.log.push("Grown as a cutting from "+src.name+" by "+src.worker);
+      log("🌿 Cutting planted: "+np.name+" — branched from "+src.name); renderFarm(); openTab('home');
+    };});
   });
-  grid.querySelectorAll('[data-use]').forEach(function(b){b.onclick=function(){selectPlant(+b.getAttribute('data-use')); document.getElementById('workbench').scrollIntoView({behavior:'smooth'});};});
-  grid.querySelectorAll('[data-cut]').forEach(function(b){b.onclick=function(){
-    var src=state.plants.find(function(x){return x.id==+b.getAttribute('data-cut')});
-    if(stageFor(src)<4){alertMsg("Cuttings need a Blooming plant (80%+). "+src.name+" is at "+src.points+"% — use it in the Workbench to grow it first."); return;}
-    var np=addPlant(src.name+" — Cutting",src.type,src.purpose,10); np.log.push("Grown as a cutting from "+src.name+" by "+src.worker);
-    log("🌿 Cutting planted: "+np.name+" — branched from "+src.name); renderFarm();
-  };});
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
-function alertMsg(m){var o=document.querySelector('#wbBody .output'); if(o){o.textContent="⚠️ "+m;} window.scrollTo({top:document.getElementById('workbench').offsetTop-20,behavior:'smooth'});}
+function alertMsg(m){openTab('workbench'); var o=document.querySelector('#wbBody .output'); if(o){o.textContent="⚠️ "+m;}}
 function feed(p,amount,what){p.points=Math.min(100,p.points+amount); p.tends++; p.log.push(what); log("🌱 "+p.name+": "+what+" (+"+amount+"% → "+p.points+"%)"); renderFarm(); updateWbEngine();}
 
 /* Workbench */
@@ -470,7 +534,7 @@ document.getElementById('plantForm').addEventListener('submit',function(e){
   var p=addPlant(name,type,purpose,5);
   log("🌻 Sol planted “"+name+"” → assigned to "+p.worker+". First care step logged.");
   p.log.push(p.worker+": Planted & ready. Use me in the Workbench — that's how I grow.");
-  e.target.reset(); renderFarm(); selectPlant(p.id);
+  e.target.reset(); renderFarm(); selectPlant(p.id); openTab('home');
 });
 /* Downloadable package — built on-device, from the live farm, at click time */
 function tierById(id){return TIERS.find(function(t){return t.id===id})||TIERS[0];}
@@ -495,6 +559,9 @@ function pkgReadme(){
 }
 function standaloneHtml(){
   var clone=document.documentElement.cloneNode(true);
+  clone.querySelectorAll('.panel').forEach(function(p){p.hidden=(p.id!=='panel-home');});
+  clone.querySelectorAll('.tabbtn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-tab')==='home');});
+  var cn=clone.querySelector('#closedNote'); if(cn) cn.classList.add('hidden');
   var boot=document.createElement("script");
   boot.textContent="try{var d=localStorage.getItem('aiFarmPlants');if(d){window.__farmRestore=JSON.parse(d);}}catch(e){}\nwindow.addEventListener('DOMContentLoaded',function(){try{if(window.__farmRestore&&window.__farmRestore.length&&typeof addPlant==='function'&&typeof renderFarm==='function'&&typeof selectPlant==='function'){state.plants=[];idc=0;window.__farmRestore.forEach(function(rp){var np=addPlant(rp.name,rp.type,rp.purpose,rp.points||0);np.tends=rp.timesTended||0;np.log=rp.progressLog&&rp.progressLog.length?rp.progressLog.slice():np.log;});renderFarm();selectPlant(state.plants[0].id);}}catch(e){}});";
   clone.querySelector("body").appendChild(boot);
@@ -543,6 +610,30 @@ document.getElementById('downloadPkgBtn').onclick=async function(){
   }
   btn.disabled=false; btn.textContent=old;
 };
+/* Tabs — open & close */
+var TAB_IDS=["home","brain","plant","workbench","workers","completed","package"];
+function openTab(id){
+  TAB_IDS.forEach(function(t){var p=document.getElementById('panel-'+t); if(p) p.hidden=(t!==id);});
+  document.querySelectorAll('.tabbtn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-tab')===id);});
+  var note=document.getElementById('closedNote'); if(note) note.classList.add('hidden');
+  var panel=document.getElementById('panel-'+id);
+  if(panel) panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closePanel(btn){
+  var panel=btn.closest('.panel'); if(!panel) return;
+  if(panel.id==='panel-home'){
+    panel.hidden=true;
+    document.querySelectorAll('.tabbtn').forEach(function(b){b.classList.remove('active');});
+    var note=document.getElementById('closedNote'); note.classList.remove('hidden');
+    note.scrollIntoView({behavior:'smooth',block:'center'});
+  } else {
+    openTab('home');
+  }
+}
+document.querySelectorAll('.tabbtn').forEach(function(b){b.addEventListener('click',function(){openTab(b.getAttribute('data-tab'));});});
+document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){closePanel(b);});});
+document.getElementById('reopenHomeBtn').addEventListener('click',function(){openTab('home');});
+document.getElementById('homePlantBtn').addEventListener('click',function(){openTab('plant');});
 renderWorkers(); detect(); renderFarm(); updateWbEngine(); updatePkgPanel();
 log("✅ Local engines awake: summarise • sort • plan • draft • chat (basic). Neural brain is optional & honest about its size.");
 </script>
