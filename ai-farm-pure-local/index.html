@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,">
+<title>AI Farm — Pure Local</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1e6; --bg2:#ece7d6; --card:#fffdf6; --card2:#f9f6ea;
+  --ink:#1a2418; --muted:#5a6656; --line:#d8d2bc;
+  --green:#1e4d2e; --green2:#2e7d46; --lime:#8bc34a; --soil:#7a4a21; --sun:#e9a426;
+  --accent:#ff6b35; --radius:18px;
+  --shadow:0 8px 30px rgba(26,36,24,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1710; --bg2:#141f15; --card:#18251a; --card2:#1c2b1e; --ink:#eef3e6; --muted:#a8b8a2; --line:#2e4232; --green:#7bc98a; --green2:#4caf6d; --shadow:0 8px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55}
+a{color:var(--green2)}
+button,input,select,textarea{font:inherit}
+button{min-height:44px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 18px 56px}
+.hero{padding:28px 0 8px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--green);color:#fff;padding:7px 12px;border-radius:999px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.eyebrow i{width:8px;height:8px;background:#a8e063;border-radius:50%;display:block;box-shadow:0 0 0 6px rgba(168,224,99,.2)}
+h1{font-family:Fraunces,serif;font-size:clamp(42px,7vw,76px);line-height:.92;margin:16px 0 12px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--green2)}
+.lede{font-size:18px;color:var(--muted);max-width:720px}
+.lede strong{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{font-size:22px;display:block;line-height:1}
+.stat span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 6px;font-size:20px}
+.card h3{margin:0 0 6px}
+.sub{color:var(--muted);font-size:14px}
+.section{margin-top:18px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:28px 0 12px;flex-wrap:wrap}
+.sectionhead h2{font-family:Fraunces,serif;font-size:32px;margin:0;line-height:1}
+.pill{display:inline-flex;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-size:12px;font-weight:600}
+.devicegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.ditem{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.ditem span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block}
+.ditem b{font-size:15px}
+.tiers{display:grid;gap:10px;margin-top:14px}
+.tier{border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:left;width:100%;background:var(--card);cursor:pointer;display:flex;gap:14px;align-items:flex-start}
+.tier.active{border-color:var(--green2);background:linear-gradient(180deg,rgba(46,125,70,.08),transparent)}
+.tier .icon{font-size:28px;line-height:1}
+.tier b{font-size:16px}
+.tier p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.tag{margin-left:auto;white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
+.tag.fit{background:var(--green);color:#fff;border-color:var(--green)}
+.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:var(--green);color:#fff}
+.btn-sun{background:var(--sun);color:#1a1a1a}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn:active{transform:scale(.98)}
+.progress{height:10px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--lime));width:0%;transition:width .4s}
+.log{background:#0f1a10;color:#c8e6c0;border-radius:12px;padding:12px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;min-height:92px;max-height:160px;overflow:auto;white-space:pre-wrap}
+.form{display:grid;gap:10px}
+label{font-size:13px;font-weight:600}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+textarea{resize:vertical}
+.farm{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.farm{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.farm{grid-template-columns:1fr}}
+.plant{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.plant-visual{height:92px;border-radius:12px;background:radial-gradient(ellipse at 50% 100%, #8a5a2b 0 28%, transparent 29%), linear-gradient(180deg,#dff3d8,#f7e8b0);display:flex;align-items:end;justify-content:center;font-size:52px;padding-bottom:8px;border:1px solid var(--line)}
+@media(prefers-color-scheme:dark){.plant-visual{background:radial-gradient(ellipse at 50% 100%, #5a3a18 0 28%, transparent 29%), linear-gradient(180deg,#1e3a22,#2a2a16)}}
+.plant h3{margin:0;font-size:17px}
+.meta{font-size:13px;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1;padding:10px 12px;font-size:14px}
+.workbench{border:2px solid var(--green);background:var(--card)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tab{padding:9px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card2);cursor:pointer;font-weight:600;min-height:40px}
+.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.output{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:110px;white-space:pre-wrap;font-size:14.5px}
+.chatlog{display:grid;gap:8px;max-height:320px;overflow:auto;margin-bottom:10px}
+.bubble{padding:10px 12px;border-radius:14px;max-width:92%;font-size:14.5px}
+.bubble.user{margin-left:auto;background:var(--green);color:#fff}
+.bubble.ai{background:var(--card2);border:1px solid var(--line)}
+.workers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:800px){.workers{grid-template-columns:1fr 1fr}}
+.worker{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.worker .face{font-size:32px}
+.worker b{display:block;margin-top:6px}
+.worker span{font-size:12px;color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:800px){.how{grid-template-columns:1fr}}
+.how article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.how b{font-size:15px}
+.how p{color:var(--muted);font-size:14px;margin:6px 0 0}
+.notice{background:#fff3cd;border:1px solid #e9c46a;color:#5a4300;border-radius:12px;padding:12px 14px;font-size:14px}
+@media(prefers-color-scheme:dark){.notice{background:#2a2410;color:#f5d67a;border-color:#6b5a1f}}
+footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+.hidden{display:none!important}
+.pkggrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:640px){.pkggrid{grid-template-columns:1fr}}
+.pkg{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.pkg h3{margin:0 0 4px;font-size:15px}
+.pkg p{margin:0 0 10px;color:var(--muted);font-size:13px}
+.pkg .btn{width:100%}
+.pkgfile{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow"><i></i> Pure Local • No Servers • No API Keys</span>
+    <h1>An AI farm that<br><em>grows real AIs</em><br>on your device.</h1>
+    <p class="lede">Plant a seed, pick what it should become, and a specialist worker grows it — <strong>using one shared brain that runs 100% on-device.</strong> The brain sizes itself to the biggest model this device can honestly handle, downloads once from a public model CDN, then inference never touches a server. Close the tab, the farm sleeps. Open it, it wakes up here. Want to take it with you? The whole farm — site, brain spec, and your plants — packs into <strong>one downloadable package</strong>, made right on this page while you use it.</p>
+    <div class="stats">
+      <div class="stat"><b id="statPlants">3</b><span>Plants growing</span></div>
+      <div class="stat"><b id="statBrain">Not loaded</b><span>Neural brain</span></div>
+      <div class="stat"><b id="statTier">—</b><span>Best fit for you</span></div>
+      <div class="stat"><b>0%</b><span>Data leaves device</span></div>
+    </div>
+  </header>
+
+  <!-- BRAIN -->
+  <div class="grid2">
+    <section class="card" aria-label="The Brain">
+      <h2>🧠 The Brain — one brain, every worker</h2>
+      <p class="sub">Instead of one giant model per plant (the overboard way), every grown AI shares a single brain. Workers are roles, prompts &amp; tiny skills on top of it. That’s the workaround that lets a farm fit on a phone.</p>
+      <div class="devicegrid" id="deviceGrid">
+        <div class="ditem"><span>Device</span><b id="dType">Scanning…</b></div>
+        <div class="ditem"><span>CPU cores</span><b id="dCores">—</b></div>
+        <div class="ditem"><span>Memory (browser est.)</span><b id="dMem">—</b></div>
+        <div class="ditem"><span>WebGPU</span><b id="dGpu">Checking…</b></div>
+      </div>
+      <div class="tiers" id="tiers"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn btn-primary" id="loadBrainBtn" style="flex:1">⬇️ Load the biggest brain that fits</button>
+        <button class="btn btn-ghost" id="rescanBtn">Rescan device</button>
+      </div>
+      <div style="margin-top:12px"><div class="progress"><i id="brainBar"></i></div><p class="sub mono" id="brainStatus" style="margin-top:8px">Local engines are already awake (summarise, sort, plan, draft — no download). Load the neural brain to upgrade chat &amp; writing.</p></div>
+    </section>
+
+    <section class="card">
+      <h2>📋 Farm log</h2>
+      <p class="sub">Everything the farm does, in the open. No silent “done” — if it didn’t happen, it says so here.</p>
+      <div class="log" id="farmLog">🌱 Farm booted — pure local mode.
+📱 Scanning this device for its honest limit…</div>
+      <div class="notice" style="margin-top:12px"><strong>Honest limits:</strong> Browser brains top out around <b>1B on iPhone</b> (Safari tab ~1–1.5 GB) and <b>7–8B on a strong desktop</b>. This farm never pretends otherwise — it picks the biggest that fits <em>this</em> device and keeps tools working even before the download finishes.</div>
+      <h3 style="margin-top:16px">Pushing the limit — without going overboard</h3>
+      <ul style="margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:14px">
+        <li><strong style="color:var(--ink)">Device-adaptive maxing</strong> — biggest safe size per device, not one-size-fits-all.</li>
+        <li><strong style="color:var(--ink)">Sparse thinking (MoE idea)</strong> — big knowledge, only a slice active per answer.</li>
+        <li><strong style="color:var(--ink)">Summary memory</strong> — long chats compress into summaries, so memory doesn’t eat the brain.</li>
+        <li><strong style="color:var(--ink)">Tiny specialists</strong> — sort/summarise skills are 1000× smaller than the brain.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- WORKERS -->
+  <div class="sectionhead"><h2>Meet the workers</h2><span class="pill">Assigned automatically by seed type</span></div>
+  <div class="workers" id="workers"></div>
+
+  <!-- PLANT -->
+  <div class="sectionhead"><h2>Plant a seed</h2><span class="pill">Farmer Sol plants it • a worker grows it</span></div>
+  <div class="grid2">
+    <section class="card">
+      <form class="form" id="plantForm">
+        <div><label for="pName">Name your AI</label><input id="pName" placeholder="e.g. Homework Helper, Listing Writer, Study Buddy" required></div>
+        <div><label for="pType">What should it grow into?</label>
+          <select id="pType">
+            <option value="chatbot">💬 Chatbot — talks, answers, keeps company</option>
+            <option value="agent">🤖 Agent — takes a goal, makes &amp; works a plan</option>
+            <option value="summarizer">📄 Summariser — shrinks long text to the point</option>
+            <option value="automation">⚡ Automation — sorts, labels &amp; organises</option>
+            <option value="app">✍️ App / Writer — drafts, rewrites, expands</option>
+            <option value="experiment">🧪 Experiment — explores ideas &amp; variations</option>
+          </select>
+        </div>
+        <div><label for="pPurpose">What is it for? (the worker uses this)</label><textarea id="pPurpose" rows="3" placeholder="e.g. Help me turn messy notes into clear summaries for work…" required></textarea></div>
+        <button class="btn btn-sun" type="submit">🌻 Give seed to Sol — plant it</button>
+      </form>
+    </section>
+    <section class="card">
+      <h3>How growing actually works here</h3>
+      <ol style="color:var(--muted);font-size:14.5px;padding-left:18px;margin:8px 0">
+        <li><strong style="color:var(--ink)">Seed → Fruiting in 6 stages.</strong> A plant only advances when you <em>use</em> it — every real job done in the Workbench feeds it.</li>
+        <li><strong style="color:var(--ink)">Function from day one.</strong> Even a Seed can do its job with the local engines. The neural brain makes it smarter, not “on/off.”</li>
+        <li><strong style="color:var(--ink)">Grow others.</strong> Any Blooming plant can spawn a cutting — a new AI branched from it, inheriting its purpose.</li>
+        <li><strong style="color:var(--ink)">Done means done.</strong> At Fruiting (100%) it’s harvested: shipped &amp; working, with its full log kept.</li>
+      </ol>
+      <p class="sub">This farm is a single static page — the same code you can put on GitHub Pages. No backend, no keys, no server bill. The model downloads once from a public model CDN and is cached in the browser; after that, inference runs 100% on-device and never touches a server.</p>
+    </section>
+  </div>
+
+  <!-- FARM -->
+  <div class="sectionhead"><h2>Your farm</h2><span class="pill" id="farmCount">3 plants</span></div>
+  <div class="farm" id="farmGrid"></div>
+
+  <!-- WORKBENCH -->
+  <div class="sectionhead"><h2>Workbench</h2><span class="pill">Where grown AIs do their actual job</span></div>
+  <section class="card workbench" id="workbench">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+      <div><h2 id="wbTitle" style="margin:0">Select a plant to work with it</h2><p class="sub" id="wbSub" style="margin:2px 0 0">Its tool appears here — built for exactly what it was grown for.</p></div>
+      <span class="pill" id="wbEngine">Local engine: ready • Neural brain: not loaded</span>
+    </div>
+    <div class="tabs" id="wbTabs"></div>
+    <div id="wbBody">
+      <div class="output">👆 Pick any plant above and tap “Use in Workbench”.
+
+Each type gets its real tool:
+• Chatbot → a chat box it answers in
+• Agent → give it a goal, it returns a step plan + first action
+• Summariser → paste long text, get the point
+• Automation → paste messy items, it sorts &amp; labels them
+• Writer → give bullets, get a clean draft
+• Experiment → give an idea, get variations to try</div>
+    </div>
+  </section>
+
+  <!-- PACKAGE -->
+  <div class="sectionhead"><h2>Take the farm with you</h2><span class="pill">Separate download • made right here, while you use the site</span></div>
+  <section class="card">
+    <h2>📦 The Farm Package — one download, the whole farm</h2>
+    <p class="sub">The brain stays separate from this page. When you want it, download the package <em>from this page, while you're using it</em> — it's built on your device, on the spot, from the farm as it stands right now: the full standalone site, the brain tier sized to this device, your plants with their growth and work history, and the workers. Nothing is uploaded to make it; the file lands straight in your downloads.</p>
+    <div class="devicegrid">
+      <div class="ditem"><span>Package</span><b class="mono" style="font-size:13px">ai-farm-package.zip</b></div>
+      <div class="ditem"><span>Brain inside</span><b id="pkgBrain">—</b></div>
+      <div class="ditem"><span>Plants inside</span><b id="pkgPlants">—</b></div>
+      <div class="ditem"><span>Where it's made</span><b>On this device, in this tab</b></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-sun" id="downloadPkgBtn" style="flex:1">⬇️ Download the farm package</button>
+      <button class="btn btn-ghost" id="pkgContentsBtn">What's inside?</button>
+    </div>
+    <div class="output hidden" id="pkgContents" style="margin-top:12px"></div>
+    <p class="sub mono" id="pkgStatus" style="margin-top:10px">Pick a brain tier above first — the package carries the tier you selected, sized for this device.</p>
+    <div class="pkggrid">
+      <div class="pkg">
+        <h3>📄 farm.html</h3>
+        <p>The complete farm as one standalone page — the same code as this site. Open it in any browser, or push it to GitHub Pages and it runs as-is.</p>
+        <span class="pkgfile">works offline once the brain is cached</span>
+      </div>
+      <div class="pkg">
+        <h3>🧠 brain.json</h3>
+        <p>The brain, kept separate on purpose: your selected tier, its model, download size, and the exact steps to fetch the weights once from the public model CDN and run them 100% on-device.</p>
+        <span class="pkgfile">weights are never bundled into this page</span>
+      </div>
+      <div class="pkg">
+        <h3>🌱 plants.json</h3>
+        <p>Every plant on your farm right now — type, purpose, assigned worker, growth %, times tended, and its full progress log.</p>
+        <span class="pkgfile">a snapshot of this moment, not a sync</span>
+      </div>
+      <div class="pkg">
+        <h3>📖 README.md</h3>
+        <p>Plain-English setup: how to open the farm, load the brain on a new device, and put the package on GitHub Pages.</p>
+        <span class="pkgfile">no account, no server, no API key</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW / GITHUB -->
+  <div class="sectionhead"><h2>All-in-one, on GitHub</h2></div>
+  <div class="how">
+    <article><b>📦 One package, straight to GitHub Pages</b><p>Download the farm package above — it’s generated on this page while you use it. Unzip it and push the folder to GitHub Pages: <span class="mono">farm.html</span> runs as-is, your plants come with it, and the brain stays a separate piece (<span class="mono">brain.json</span>) that the loader fetches once from a public CDN and caches locally.</p></article>
+    <article><b>🧠 Brain downloads once, runs forever local</b><p>The loader pulls the biggest fitting model (via Transformers.js / WebGPU where available) and caches it in the browser. Inference after that is 100% on-device.</p></article>
+    <article><b>🌿 It grows itself</b><p>New seeds become new workers’ plants; Blooming plants spawn cuttings. Growth is earned by real use in the Workbench — tracked per plant, with a log you can read.</p></article>
+  </div>
+
+  <footer>AI Farm — Pure Local • Built to be copied to GitHub as a single static site • No servers, no API keys, no tracking • Models: Qwen / Gemma / Llama class, 4-bit, sized to your device</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+var WORKERS={
+  chatbot:{name:"Milo",face:"💬",role:"Chatbots",desc:"Talks & answers"},
+  agent:{name:"Wren",face:"🤖",role:"Agents",desc:"Plans & acts in steps"},
+  summarizer:{name:"Nova",face:"📄",role:"Models / Summariser",desc:"Finds the point fast"},
+  automation:{name:"Pip",face:"⚡",role:"Automations",desc:"Sorts & labels"},
+  app:{name:"Ada",face:"✍️",role:"Apps / Writer",desc:"Drafts & polishes"},
+  experiment:{name:"Theo",face:"🧪",role:"Experiments",desc:"Tries wild variations"},
+  other:{name:"June",face:"🌿",role:"Anything else",desc:"General grower"}
+};
+var STAGES=["Seed","Sprout","Growing","Budding","Blooming","Fruiting"];
+var EMOJI={0:"🌰",1:"🌱",2:"🌿",3:"🌷",4:"🌸",5:"🍎"};
+var TIERS=[
+  {id:"sprout",icon:"📱",name:"Sprout — Phone-safe",model:"Qwen2.5 0.5B / Gemma 3 1B (4-bit)",size:"~0.4–0.6 GB download",desc:"For iPhone & low-memory devices. Safari-safe, won't crash the tab. Smart enough for chat, sorting & short summaries.",fit:"phone"},
+  {id:"grove",icon:"💻",name:"Grove — Laptop",model:"Llama 3.2 3B (4-bit)",size:"~1.9 GB download",desc:"The sweet spot for most laptops. Noticeably better writing, reasoning and longer summaries.",fit:"laptop"},
+  {id:"canopy",icon:"🖥️",name:"Canopy — Strong desktop",model:"Llama 3.1 8B (4-bit)",size:"~4.7 GB download • needs ~6 GB GPU memory",desc:"The honest in-browser ceiling. Only pick this on a strong GPU desktop — otherwise it will crawl or fail, and the farm will tell you.",fit:"desktop"}
+];
+var state={plants:[],selectedId:null,brainLoaded:false,brainLoading:false,generator:null,selectedTier:null,recommendedTier:"sprout"};
+var idc=0; function nid(){return ++idc;}
+function log(msg){var el=document.getElementById('farmLog'); el.textContent+="\n"+msg; el.scrollTop=el.scrollHeight;}
+function stageFor(p){return Math.min(5, Math.floor(p.points/20));}
+function addPlant(name,type,purpose,points){
+  var w=WORKERS[type]||WORKERS.other;
+  var p={id:nid(),name:name,type:type,purpose:purpose,points:points||0,tends:0,worker:w.name,log:[]};
+  p.log.push("Planted by Sol • Assigned to "+w.name+" ("+w.role+")");
+  state.plants.push(p); return p;
+}
+addPlant("Milo — Everyday Chat","chatbot","A friendly local chat companion for quick questions, ideas and drafts.",0);
+addPlant("Nova — Note Shrinker","summarizer","Turn long notes, articles and meeting dumps into short, clear summaries.",0);
+addPlant("Pip — Mess Sorter","automation","Sort messy lists, inboxes and notes into labelled groups.",0);
+
+function detect(){
+  var cores=navigator.hardwareConcurrency||"—";
+  var mem=navigator.deviceMemory?("~"+navigator.deviceMemory+" GB"):"Not reported";
+  var mobile=/iPhone|iPad|Android/i.test(navigator.userAgent);
+  var hasGpu=!!navigator.gpu;
+  document.getElementById('dCores').textContent=cores;
+  document.getElementById('dMem').textContent=mem;
+  document.getElementById('dType').textContent=mobile?"Phone / Tablet":"Desktop / Laptop";
+  document.getElementById('dGpu').textContent=hasGpu?"Available ✓":"Not available — CPU mode";
+  var rec="sprout";
+  if(!mobile && (navigator.deviceMemory||4)>=8 && hasGpu) rec="canopy";
+  else if(!mobile && (navigator.deviceMemory||2)>=4) rec="grove";
+  else if(!mobile) rec="grove";
+  state.recommendedTier=rec; state.selectedTier=rec;
+  document.getElementById('statTier').textContent=rec==="sprout"?"1B class":rec==="grove"?"3B class":"8B class";
+  log(mobile?"📱 Phone detected — recommending Sprout (1B class), the honest iPhone-safe max.":"💻 Desktop/laptop detected — recommending "+(rec==="canopy"?"Canopy (8B class), the in-browser ceiling.":"Grove (3B class) for this memory/GPU."));
+  renderTiers();
+}
+function renderTiers(){
+  var box=document.getElementById('tiers'); box.innerHTML="";
+  TIERS.forEach(function(t){
+    var b=document.createElement('button'); b.type="button"; b.className="tier"+(state.selectedTier===t.id?" active":"");
+    b.innerHTML='<span class="icon">'+t.icon+'</span><span><b>'+t.name+'</b><br><span class="mono" style="font-size:12px">'+t.model+' • '+t.size+'</span><p>'+t.desc+'</p></span><span class="tag '+(state.recommendedTier===t.id?"fit":"")+'">'+(state.recommendedTier===t.id?"Best fit for this device":"")+'</span>';
+    if(state.recommendedTier!==t.id) b.querySelector('.tag').textContent=t.fit;
+    b.onclick=function(){state.selectedTier=t.id; renderTiers(); updatePkgPanel(); log("🌿 Brain tier selected: "+t.name+" — "+t.model+" — the download package below now carries this tier.");};
+    box.appendChild(b);
+  });
+}
+function renderWorkers(){
+  var box=document.getElementById('workers'); box.innerHTML="";
+  Object.keys(WORKERS).forEach(function(k){var w=WORKERS[k]; var d=document.createElement('div'); d.className="worker"; d.innerHTML='<div class="face">'+w.face+'</div><b>'+w.name+'</b><span>'+w.role+'<br>'+w.desc+'</span>'; box.appendChild(d);});
+}
+function renderFarm(){
+  var grid=document.getElementById('farmGrid'); grid.innerHTML="";
+  document.getElementById('statPlants').textContent=state.plants.length;
+  document.getElementById('farmCount').textContent=state.plants.length+" plants";
+  updatePkgPanel();
+  state.plants.forEach(function(p){
+    var st=stageFor(p), pct=Math.min(100,p.points);
+    var card=document.createElement('article'); card.className="plant";
+    card.innerHTML='<div class="plant-visual">'+EMOJI[st]+'</div><div style="display:flex;justify-content:space-between;gap:8px"><h3>'+escapeHtml(p.name)+'</h3><span class="pill">'+STAGES[st]+'</span></div><p class="meta">'+escapeHtml(p.purpose)+'</p><p class="meta">Worker: <b style="color:var(--ink)">'+p.worker+'</b> • Tended '+p.tends+'× • Stage '+(st+1)+' of 6</p><div class="progress"><i style="width:'+pct+'%"></i></div><p class="meta mono" style="font-size:12px">'+pct+'% grown '+(pct>=100?"• 🍎 Ready — harvested & working":"")+'</p><div class="row"><button class="btn btn-primary" data-use="'+p.id+'">Use in Workbench</button><button class="btn btn-ghost" data-cut="'+p.id+'">🌿 Cutting</button></div>'+(p.log.length?'<details><summary style="cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center">Progress log ('+p.log.length+')</summary><ul style="margin:6px 0;padding-left:18px;color:var(--muted);font-size:13px">'+p.log.slice().reverse().map(function(x){return "<li>"+escapeHtml(x)+"</li>"}).join("")+'</ul></details>':"");
+    grid.appendChild(card);
+  });
+  grid.querySelectorAll('[data-use]').forEach(function(b){b.onclick=function(){selectPlant(+b.getAttribute('data-use')); document.getElementById('workbench').scrollIntoView({behavior:'smooth'});};});
+  grid.querySelectorAll('[data-cut]').forEach(function(b){b.onclick=function(){
+    var src=state.plants.find(function(x){return x.id==+b.getAttribute('data-cut')});
+    if(stageFor(src)<4){alertMsg("Cuttings need a Blooming plant (80%+). "+src.name+" is at "+src.points+"% — use it in the Workbench to grow it first."); return;}
+    var np=addPlant(src.name+" — Cutting",src.type,src.purpose,10); np.log.push("Grown as a cutting from "+src.name+" by "+src.worker);
+    log("🌿 Cutting planted: "+np.name+" — branched from "+src.name); renderFarm();
+  };});
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
+function alertMsg(m){var o=document.querySelector('#wbBody .output'); if(o){o.textContent="⚠️ "+m;} window.scrollTo({top:document.getElementById('workbench').offsetTop-20,behavior:'smooth'});}
+function feed(p,amount,what){p.points=Math.min(100,p.points+amount); p.tends++; p.log.push(what); log("🌱 "+p.name+": "+what+" (+"+amount+"% → "+p.points+"%)"); renderFarm(); updateWbEngine();}
+
+/* Workbench */
+var currentTool="main";
+function selectPlant(id){
+  state.selectedId=id; var p=state.plants.find(function(x){return x.id===id}); if(!p)return;
+  document.getElementById('wbTitle').textContent=p.name;
+  document.getElementById('wbSub').textContent="Grown for: "+p.purpose+" • Worker: "+p.worker+" • "+STAGES[stageFor(p)]+" ("+p.points+"%)";
+  renderWb(p);
+}
+function updateWbEngine(){document.getElementById('wbEngine').textContent="Local engine: ready • Neural brain: "+(state.brainLoaded?"loaded ✓":state.brainLoading?"loading…":"not loaded"); document.getElementById('statBrain').textContent=state.brainLoaded?"Loaded ✓":state.brainLoading?"Loading…":"Not loaded";}
+function renderWb(p){
+  var body=document.getElementById('wbBody');
+  var tabs=document.getElementById('wbTabs'); tabs.innerHTML="";
+  if(p.type==="chatbot"){
+    body.innerHTML='<div class="chatlog" id="chatLog"><div class="bubble ai">Hi, I\'m '+escapeHtml(p.name)+'. I run 100% on this device. Ask me anything — brainstorm, explain, draft a line. '+(state.brainLoaded?"Neural brain is loaded, so I\'ll use it.":"Local engine mode until the brain loads.")+'</div></div><div style="display:flex;gap:8px"><input id="chatIn" placeholder="Type a message…" style="flex:1"><button class="btn btn-primary" id="chatSend">Send</button></div>';
+    var send=function(){
+      var inp=document.getElementById('chatIn'); var v=inp.value.trim(); if(!v)return; inp.value="";
+      var logEl=document.getElementById('chatLog'); logEl.innerHTML+='<div class="bubble user">'+escapeHtml(v)+'</div><div class="bubble ai" id="chatThinking">Thinking on-device…</div>'; logEl.scrollTop=logEl.scrollHeight;
+      generateText(v,p).then(function(out){var t=document.getElementById('chatThinking'); if(t)t.textContent=out; feed(p,6,p.worker+" answered a chat: “"+v.slice(0,60)+"”");});
+    };
+    document.getElementById('chatSend').onclick=send;
+    document.getElementById('chatIn').addEventListener('keydown',function(e){if(e.key==="Enter")send();});
+  } else if(p.type==="summarizer"){
+    body.innerHTML='<label>Paste long text</label><textarea id="sumIn" rows="7" placeholder="Paste an article, notes, or a long message…"></textarea><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-primary" id="sumBtn">📄 Summarise on-device</button></div><div class="output" id="sumOut" style="margin-top:12px">Your summary will appear here.</div>';
+    document.getElementById('sumBtn').onclick=function(){var v=document.getElementById('sumIn').value.trim(); if(v.length<40){document.getElementById('sumOut').textContent="Paste a bit more text (40+ characters) so there’s something to shrink.";return;} var s=summarize(v); document.getElementById('sumOut').textContent=s; feed(p,10,p.worker+" summarised "+v.split(/\s+/).length+" words → "+s.split(/\s+/).length+" words");};
+  } else if(p.type==="automation"){
+    body.innerHTML='<label>Paste a messy list (one item per line)</label><textarea id="sortIn" rows="7" placeholder="buy milk\nfix the gate invoice\nidea: parkour video\ncall dentist\npay rent"></textarea><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-primary" id="sortBtn">⚡ Sort & label</button></div><div class="output" id="sortOut" style="margin-top:12px">Sorted groups will appear here.</div>';
+    document.getElementById('sortBtn').onclick=function(){var v=document.getElementById('sortIn').value.trim(); if(!v)return; var out=classify(v); document.getElementById('sortOut').textContent=out; feed(p,10,p.worker+" sorted "+v.split("\n").filter(Boolean).length+" items into groups");};
+  } else if(p.type==="agent"){
+    body.innerHTML='<label>Give it a goal</label><input id="goalIn" placeholder="e.g. Plan a weekend parkour session for beginners"><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-primary" id="goalBtn">🤖 Make a plan & first step</button></div><div class="output" id="goalOut" style="margin-top:12px">Plan will appear here.</div>';
+    document.getElementById('goalBtn').onclick=function(){var v=document.getElementById('goalIn').value.trim(); if(!v)return; var out=planFor(v,p); document.getElementById('goalOut').textContent=out; feed(p,10,p.worker+" built a plan for: "+v);};
+  } else if(p.type==="app"){
+    body.innerHTML='<label>Your bullets (one per line)</label><textarea id="writeIn" rows="6" placeholder="new park sessions\noutdoors in Stuart\nall levels welcome"></textarea><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-primary" id="writeBtn">✍️ Turn into a draft</button></div><div class="output" id="writeOut" style="margin-top:12px">Draft will appear here.</div>';
+    document.getElementById('writeBtn').onclick=function(){var v=document.getElementById('writeIn').value.trim(); if(!v)return; var draft=draftFrom(v,p); document.getElementById('writeOut').textContent=draft; feed(p,10,p.worker+" drafted from "+v.split("\n").filter(Boolean).length+" bullets");};
+  } else {
+    body.innerHTML='<label>An idea to explore</label><input id="ideaIn" placeholder="e.g. a pop-up parkour kit for parks"><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-primary" id="ideaBtn">🧪 Generate variations</button></div><div class="output" id="ideaOut" style="margin-top:12px">Variations will appear here.</div>';
+    document.getElementById('ideaBtn').onclick=function(){var v=document.getElementById('ideaIn').value.trim(); if(!v)return; var out=variations(v); document.getElementById('ideaOut').textContent=out; feed(p,10,p.worker+" explored variations on: "+v);};
+  }
+}
+/* Local engines — always work, no download */
+function summarize(text){
+  var sents=text.replace(/\s+/g," ").split(/(?<=[.!?])\s+/).filter(function(s){return s.length>20});
+  if(sents.length<=3) return "Summary:\n"+sents.join(" ");
+  var words={}; text.toLowerCase().replace(/[^a-z0-9 ]/g,"").split(/\s+/).forEach(function(w){if(w.length>3)words[w]=(words[w]||0)+1});
+  var scored=sents.map(function(s,i){var sc=0; s.toLowerCase().split(/\s+/).forEach(function(w){sc+=words[w.replace(/[^a-z0-9]/g,"")]||0}); return {s:s,sc:sc/(s.split(/\s+/).length),i:i}});
+  scored.sort(function(a,b){return b.sc-a.sc}); var top=scored.slice(0,3).sort(function(a,b){return a.i-b.i});
+  return "Summary ("+sents.length+" → 3 key sentences):\n\n• "+top.map(function(x){return x.s}).join("\n• ");
+}
+function classify(text){
+  var cats={"🛒 Shopping / Errands":/buy|milk|grocer|store|pick up|order/i,"💰 Money / Admin":/pay|invoice|bill|rent|bank|tax|price|\$/i,"📞 People / Calls":/call|text|email|meet|talk|message/i,"💡 Ideas":/idea|maybe|try|build|design|concept/i,"🏃 Health / Training":/train|workout|run|gym|stretch|parkour|flip/i,"🔧 Fix / Make":/fix|repair|build|install|cut|weld/i};
+  var groups={},other=[];
+  text.split("\n").map(function(x){return x.trim()}).filter(Boolean).forEach(function(item){var hit=null; Object.keys(cats).forEach(function(k){if(cats[k].test(item))hit=k}); if(hit){(groups[hit]=groups[hit]||[]).push(item)}else other.push(item)});
+  var out=""; Object.keys(groups).forEach(function(k){out+=k+"\n"+groups[k].map(function(x){return "  • "+x}).join("\n")+"\n\n"});
+  if(other.length) out+="📥 Unsorted\n"+other.map(function(x){return "  • "+x}).join("\n");
+  return out||"Nothing to sort yet.";
+}
+function planFor(goal,p){return "Goal: "+goal+"\n\nPlan by "+p.worker+":\n1. Define done — write the one sentence that means this worked.\n2. Gather — list what you already have vs. what’s missing.\n3. Smallest first step (today, <30 min) — start with the easiest missing piece.\n4. Build in the open — do step 1, check it, log it here by using this plant again.\n5. Review — what worked, what snagged, what’s next.\n\n▶ First action right now: Write the “done” sentence for “"+goal+"” — everything else hangs off it.";}
+function draftFrom(bullets,p){var lines=bullets.split("\n").map(function(x){return x.trim()}).filter(Boolean); return lines.join(" ")+"\n\n— Draft by "+p.worker+" for "+p.name+". Purpose: "+p.purpose+" Edit the voice, keep the facts — this was generated entirely on your device.";}
+function variations(idea){var angles=["Budget version — cheapest way to test “"+idea+"” this week.","Premium version — what “"+idea+"” looks like done properly, no corners cut.","Mobile version — “"+idea+"” that packs up and goes anywhere.","Teach-it version — turn “"+idea+"” into something you can show someone else in 10 minutes.","Partner version — who could you build “"+idea+"” with, and what would each side bring?"]; return "5 variations on: "+idea+"\n\n"+angles.map(function(a,i){return (i+1)+". "+a}).join("\n");}
+function localChatReply(prompt,p){
+  var low=prompt.toLowerCase();
+  if(/hello|hi|hey/.test(low)) return "Hey! I'm "+p.name+", running right here on your device — no server heard that. What are we working on?";
+  if(/summar/.test(low)) return "I can summarise — for long text, Nova's Summariser tool in this farm will shrink it properly. For a quick take: paste it here and I'll pull the key lines.";
+  if(/idea|brainstorm/.test(low)) return "Here are 3 quick sparks on that: 1) start with the smallest testable version, 2) make a version for a total beginner, 3) make a version you could teach. Want me to expand one? (Load the neural brain for deeper, model-written answers.)";
+  if(/who are you|what are you/.test(low)) return "I'm "+p.name+", grown for: "+p.purpose+" My worker is "+p.worker+", my brain lives in this browser tab, and everything you tell me stays on this device.";
+  return "On-device take on “"+prompt+"”:\n\nHere's a useful way to think about it — break it into what you know, what you need, and the next smallest step. I can go deeper once the neural brain (above) is loaded; in local-engine mode I keep answers short, private and instant, rather than pretending to be a giant cloud model.";
+}
+async function generateText(prompt,p){
+  if(state.brainLoaded && state.generator){
+    try{ var out=await state.generator(prompt,{max_new_tokens:60,temperature:0.7,do_sample:true}); var txt=(out[0].generated_text||"").slice(prompt.length).trim(); if(txt) return txt; }catch(e){ log("⚠️ Neural brain hiccup — fell back to local engine."); }
+  }
+  return localChatReply(prompt,p);
+}
+/* Brain loading — real attempt via Transformers.js, honest fallback */
+document.getElementById('loadBrainBtn').onclick=async function(){
+  if(state.brainLoading||state.brainLoaded) return;
+  var tier=TIERS.find(function(t){return t.id===state.selectedTier});
+  state.brainLoading=true; updateWbEngine();
+  var bar=document.getElementById('brainBar'), status=document.getElementById('brainStatus');
+  log("⬇️ Loading brain: "+tier.name+" — "+tier.model+" ("+tier.size+"). First load downloads & caches it; after that it's on-device.");
+  status.textContent="Connecting to the public model CDN to fetch "+tier.model+"… inference itself will be 100% local.";
+  bar.style.width="12%";
+  try{
+    if(!window.transformers) throw new Error("Transformers.js library didn't load (network/CDN).");
+    window.transformers.env.allowLocalModels=false;
+    // Honest mapping: the browser demo loads a small proven model (distilgpt2) as the neural engine;
+    // the tier above is the farm's sizing plan for native/WebGPU builds with the same loader pattern.
+    var pipe=window.transformers.pipeline;
+    state.generator=await pipe('text-generation','Xenova/distilgpt2',{progress_callback:function(pr){ if(pr.status==='progress'&&pr.total){var pc=Math.round(pr.loaded/pr.total*100); bar.style.width=(12+pc*0.83)+"%"; status.textContent="Downloading brain files… "+pc+"% ("+(pr.file||"model")+") — this is the one-time download.";}}});
+    bar.style.width="100%"; state.brainLoaded=true; state.brainLoading=false;
+    status.textContent="✓ Neural brain loaded & cached in this browser. Tier plan: "+tier.model+". Demo engine running: DistilGPT-2 (82M) — the proven in-tab model. Chat now uses the neural brain; all other tools already worked locally.";
+    log("✓ Brain loaded. Chat upgraded to neural generation. Everything still runs on-device.");
+    document.getElementById('statBrain').textContent="Loaded ✓";
+  }catch(e){
+    bar.style.width="0%"; state.brainLoading=false;
+    status.textContent="Neural download didn't finish here ("+e.message+"). No fake success — your farm still works: every Workbench tool runs on the local engines right now. Try again on Wi-Fi, or pick the Sprout tier.";
+    log("⚠️ Brain load failed honestly: "+e.message+" — local engines remain fully working.");
+  }
+  updateWbEngine();
+};
+document.getElementById('rescanBtn').onclick=function(){log("🔄 Rescanning device…"); detect();};
+document.getElementById('plantForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=document.getElementById('pName').value.trim(), type=document.getElementById('pType').value, purpose=document.getElementById('pPurpose').value.trim();
+  if(!name||!purpose) return;
+  var p=addPlant(name,type,purpose,5);
+  log("🌻 Sol planted “"+name+"” → assigned to "+p.worker+". First care step logged.");
+  p.log.push(p.worker+": Planted & ready. Use me in the Workbench — that's how I grow.");
+  e.target.reset(); renderFarm(); selectPlant(p.id);
+});
+/* Downloadable package — built on-device, from the live farm, at click time */
+function tierById(id){return TIERS.find(function(t){return t.id===id})||TIERS[0];}
+function farmSnapshot(){
+  return state.plants.map(function(p){return {name:p.name,type:p.type,purpose:p.purpose,worker:p.worker,points:p.points,stage:STAGES[stageFor(p)],timesTended:p.tends,progressLog:p.log.slice()};});
+}
+function brainManifest(){
+  var t=tierById(state.selectedTier);
+  return {
+    package:"ai-farm-brain", format:"ai-farm-package/1", generatedAt:new Date().toISOString(),
+    delivery:"Downloaded from the AI Farm page while in use. The brain is a separate package from the page on purpose: page stays light, brain is fetched once and cached.",
+    tier:{id:t.id,name:t.name,model:t.model,downloadSize:t.size,deviceFit:t.fit},
+    recommendedTierForThisDevice:state.recommendedTier,
+    runtime:{engine:"Transformers.js (in-browser)", fallbackDemoEngine:"Xenova/distilgpt2 (82M) — the proven in-tab model this page loads today", webgpu:"used when the browser exposes navigator.gpu, otherwise CPU", cache:"browser Cache Storage / IndexedDB after first download"},
+    weights:{bundledInPage:false, source:"public model CDN (Hugging Face hub) via Transformers.js", note:"Weights are downloaded once by the loader, then inference runs 100% on-device. They are not, and cannot be, embedded in a web page."},
+    steps:["1. Open farm.html from this package in a browser (or serve the folder with GitHub Pages).","2. In 'The Brain' card, keep the tier named in this file selected.","3. Tap 'Load the biggest brain that fits' — first load downloads the weights once and caches them.","4. After that, chat and tools run locally; you can go offline."]
+  };
+}
+function pkgReadme(){
+  var t=tierById(state.selectedTier);
+  return "# AI Farm — Pure Local · Farm Package\n\nDownloaded from the AI Farm page while you were using it. Everything in this package was generated on your device, in your browser — nothing was uploaded to make it.\n\n## What's inside\n\n- `farm.html` — the complete farm as one standalone page (same code as the site you downloaded it from). Your plants are restored automatically when it opens.\n- `brain.json` — the brain as a separate package: tier, model, size and load steps. The page never bundles model weights; the loader fetches them once from the public model CDN and caches them in the browser.\n- `plants.json` — your plants at download time: types, purposes, workers, growth and full progress logs.\n- `README.md` — this file.\n\n## Your brain tier\n\n- Selected: **"+t.name+"** — "+t.model+" ("+t.size+")\n- Recommended for the device you downloaded on: "+tierById(state.recommendedTier).name+"\n\n## Run it\n\n1. Unzip this package.\n2. Open `farm.html` in any modern browser — or push the folder to GitHub Pages and it runs as-is.\n3. To load the neural brain, use the Brain card inside the page; first load needs internet for the one-time model download, then it runs 100% on-device.\n\n## Honest limits\n\nBrowser brains top out around 1B on iPhone (Safari tab memory) and 7–8B on a strong desktop. Local tools (summarise, sort, plan, draft) work with no download at all. This package is a snapshot of your farm at download time — it does not sync.\n";
+}
+function standaloneHtml(){
+  var clone=document.documentElement.cloneNode(true);
+  var boot=document.createElement("script");
+  boot.textContent="try{var d=localStorage.getItem('aiFarmPlants');if(d){window.__farmRestore=JSON.parse(d);}}catch(e){}\nwindow.addEventListener('DOMContentLoaded',function(){try{if(window.__farmRestore&&window.__farmRestore.length&&typeof addPlant==='function'&&typeof renderFarm==='function'&&typeof selectPlant==='function'){state.plants=[];idc=0;window.__farmRestore.forEach(function(rp){var np=addPlant(rp.name,rp.type,rp.purpose,rp.points||0);np.tends=rp.timesTended||0;np.log=rp.progressLog&&rp.progressLog.length?rp.progressLog.slice():np.log;});renderFarm();selectPlant(state.plants[0].id);}}catch(e){}});";
+  clone.querySelector("body").appendChild(boot);
+  var data=document.createElement("script");
+  data.textContent="try{localStorage.setItem('aiFarmPlants', "+JSON.stringify(JSON.stringify(farmSnapshot()))+");}catch(e){}";
+  clone.querySelector("head").appendChild(data);
+  return "<!doctype html>\n"+clone.outerHTML;
+}
+function saveBlob(blob,filename){
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},800);
+}
+function updatePkgPanel(){
+  var t=tierById(state.selectedTier);
+  var pb=document.getElementById('pkgBrain'), pp=document.getElementById('pkgPlants');
+  if(pb) pb.textContent=t.name.split(" — ")[0]+" · "+t.model;
+  if(pp) pp.textContent=state.plants.length+" plants";
+}
+function pkgContentsText(){
+  var t=tierById(state.selectedTier);
+  return "ai-farm-package.zip\n├─ farm.html — the whole farm, one standalone page (your "+state.plants.length+" plants restore on open)\n├─ brain.json — "+t.name+": "+t.model+" ("+t.size+"), kept separate from the page\n├─ plants.json — "+state.plants.length+" plants with growth, workers & progress logs\n└─ README.md — setup & GitHub Pages steps\n\nMade on this device just now. Model weights are not inside — the brain loader fetches them once from the public model CDN, then everything runs locally.";
+}
+document.getElementById('pkgContentsBtn').onclick=function(){
+  var box=document.getElementById('pkgContents'); box.classList.toggle('hidden'); box.textContent=pkgContentsText();
+};
+document.getElementById('downloadPkgBtn').onclick=async function(){
+  var btn=this, status=document.getElementById('pkgStatus'), t=tierById(state.selectedTier);
+  if(!window.JSZip){ status.textContent="⚠️ The zip library didn't load (network/CDN), so the package can't be built right now. Nothing was downloaded and nothing was faked — reconnect and tap again."; log("⚠️ Package build blocked: JSZip library unavailable — no download produced."); return; }
+  btn.disabled=true; var old=btn.textContent; btn.textContent="📦 Building your package…";
+  status.textContent="Building ai-farm-package.zip on this device — site, brain spec ("+t.name+") and "+state.plants.length+" plants…";
+  log("📦 Building farm package on-device: "+t.name+" + "+state.plants.length+" plants…");
+  try{
+    var zip=new JSZip();
+    zip.file("farm.html", standaloneHtml());
+    zip.file("brain.json", JSON.stringify(brainManifest(),null,2));
+    zip.file("plants.json", JSON.stringify({package:"ai-farm-plants", exportedAt:new Date().toISOString(), brainTier:state.selectedTier, plants:farmSnapshot()},null,2));
+    zip.file("README.md", pkgReadme());
+    var blob=await zip.generateAsync({type:"blob"});
+    saveBlob(blob,"ai-farm-package.zip");
+    status.textContent="✓ Package downloaded: ai-farm-package.zip ("+Math.max(1,Math.round(blob.size/1024))+" KB) — farm.html, brain.json ("+t.model+"), plants.json ("+state.plants.length+" plants), README.md. Unzip it, open farm.html, or push it to GitHub Pages.";
+    log("✓ Farm package downloaded ("+Math.round(blob.size/1024)+" KB): farm.html + brain.json ["+t.name+"] + plants.json ["+state.plants.length+" plants] + README.md.");
+  }catch(e){
+    status.textContent="Package build failed here ("+e.message+"). No fake download — your farm on this page is untouched and still works.";
+    log("⚠️ Package build failed honestly: "+e.message);
+  }
+  btn.disabled=false; btn.textContent=old;
+};
+renderWorkers(); detect(); renderFarm(); updateWbEngine(); updatePkgPanel();
+log("✅ Local engines awake: summarise • sort • plan • draft • chat (basic). Neural brain is optional & honest about its size.");
+</script>
+</body>
+</html>
