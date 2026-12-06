@@ -10,14 +10,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f6f3; --bg2:#e9ede8; --card:#ffffff; --card2:#f1f4f0;
-  --ink:#26312a; --muted:#66736a; --line:#d9e0d8;
-  --green:#3d6b4f; --green2:#54826a; --lime:#9db89a; --soil:#8a6d4f; --sun:#d9a45b;
-  --accent:#b07a4f; --radius:14px;
-  --shadow:0 2px 10px rgba(38,49,42,.05);
+  /* Farm palette — warm paper, wheat, soil & barn wood, with barn-red and harvest-gold accents.
+     Green is left to the plants themselves (emoji / growth), not the UI chrome. */
+  --bg:#faf4e6; --bg2:#f1e6cc; --card:#fffdf6; --card2:#f7edd3;
+  --ink:#3e2c20; --muted:#6e5d47; --line:#e0d0ac;
+  --green:#a23b2a; --green2:#a6512c; --lime:#d9b166; --soil:#8a6844; --sun:#e3ac33;
+  --accent:#5f7d95; --sky:#dceaf2; --field:#ead9a8;
+  --log-bg:#2b1e12; --log-ink:#f3e5c3;
+  --radius:14px;
+  --shadow:0 2px 10px rgba(62,44,32,.07);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#161a17; --bg2:#1d221e; --card:#20261f; --card2:#262c25; --ink:#e6eae4; --muted:#a3ada1; --line:#39423a; --green:#8fbc9c; --green2:#7cab8d; --lime:#7d9a7c; --sun:#cfa96e; --accent:#c49a72; --shadow:0 2px 10px rgba(0,0,0,.3); }
+  :root{ --bg:#211a13; --bg2:#2b2117; --card:#2e241a; --card2:#3a2e20; --ink:#f5ebd6; --muted:#cbb9a0; --line:#55432e; --green:#be5236; --green2:#e8a173; --lime:#d9b166; --soil:#b08d5f; --sun:#e8b84b; --accent:#9ab6c9; --sky:#31424f; --field:#4a3a22; --log-bg:#170f08; --log-ink:#f0dfb8; --shadow:0 2px 10px rgba(0,0,0,.35); }
 }
 *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55}
 a{color:var(--green2)}
@@ -60,12 +64,12 @@ h1 em{font-style:normal;color:var(--green2)}
 .tag.fit{background:var(--green);color:#fff;border-color:var(--green)}
 .btn{border:0;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn-primary{background:var(--green);color:#fff}
-.btn-sun{background:var(--sun);color:#2e2415}
+.btn-sun{background:var(--sun);color:#3a2a10}
 .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
 .btn:active{transform:scale(.98)}
 .progress{height:10px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .progress i{display:block;height:100%;background:var(--green2);width:0%;transition:width .4s}
-.log{background:#232b24;color:#cfdccf;border-radius:12px;padding:12px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;min-height:92px;max-height:160px;overflow:auto;white-space:pre-wrap}
+.log{background:var(--log-bg);color:var(--log-ink);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;min-height:92px;max-height:160px;overflow:auto;white-space:pre-wrap}
 .form{display:grid;gap:10px}
 label{font-size:13px;font-weight:600}
 input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
@@ -74,7 +78,7 @@ textarea{resize:vertical}
 @media(max-width:900px){.farm{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.farm{grid-template-columns:1fr}}
 .plant{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
-.plant-visual{height:92px;border-radius:12px;background:var(--card2);display:flex;align-items:end;justify-content:center;font-size:52px;padding-bottom:8px;border:1px solid var(--line)}
+.plant-visual{height:92px;border-radius:12px;background:linear-gradient(180deg,var(--sky) 0%,var(--sky) 60%,var(--field) 60%,var(--field) 100%);display:flex;align-items:end;justify-content:center;font-size:52px;padding-bottom:8px;border:1px solid var(--line)}
 .plant h3{margin:0;font-size:17px}
 .meta{font-size:13px;color:var(--muted)}
 .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -124,7 +128,7 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
 .closebtn:hover{border-color:var(--green2);color:var(--green)}
 .closed-note{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:28px 20px;text-align:center;color:var(--muted);margin-top:20px}
 .empty-note{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:24px 20px;text-align:center;color:var(--muted)}
-.plant.done .plant-visual{background:var(--bg2)}
+.plant.done .plant-visual{background:linear-gradient(180deg,var(--sky) 0%,var(--sky) 60%,var(--sun) 60%,var(--sun) 100%)}
 .badge-done{display:inline-flex;padding:5px 10px;border-radius:999px;background:var(--green);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.04em}
 </style>
 </head>
