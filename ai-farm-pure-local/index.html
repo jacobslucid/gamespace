@@ -7,167 +7,221 @@
 <link rel="icon" href="data:,">
 <title>AI Farm — Pure Local</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Farm palette — warm paper, wheat, soil & barn wood, with barn-red and harvest-gold accents.
-     Green is left to the plants themselves (emoji / growth), not the UI chrome. */
-  --bg:#faf4e6; --bg2:#f1e6cc; --card:#fffdf6; --card2:#f7edd3;
-  --ink:#3e2c20; --muted:#6e5d47; --line:#e0d0ac;
-  --green:#a23b2a; --green2:#a6512c; --lime:#d9b166; --soil:#8a6844; --sun:#e3ac33;
-  --accent:#5f7d95; --sky:#dceaf2; --field:#ead9a8;
-  --log-bg:#2b1e12; --log-ink:#f3e5c3;
-  --radius:14px;
-  --shadow:0 2px 10px rgba(62,44,32,.07);
+  /* Farm palette — wheat paper, soil, barn red, harvest gold, sky blue.
+     Green is left to the plants themselves, not the UI chrome. */
+  --bg:#faf0da; --dot:#efdfba; --bg2:#f3e7c8; --card:#fffaf0; --card2:#f7ecd2;
+  --ink:#402e1e; --muted:#6e5a3c; --line:#e3d0a4; --edge:#4a3421;
+  --green:#b03a26; --green2:#c05a2e; --lime:#dcb968; --soil:#8a6844; --sun:#eda92c;
+  --accent:#4f7ba6; --sky:#d7e9f4; --field:#efdfae;
+  --log-bg:#2b1d10; --log-ink:#f6e7c6;
+  --radius:20px;
+  --shadow:0 5px 0 rgba(74,52,33,.14);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#211a13; --bg2:#2b2117; --card:#2e241a; --card2:#3a2e20; --ink:#f5ebd6; --muted:#cbb9a0; --line:#55432e; --green:#be5236; --green2:#e8a173; --lime:#d9b166; --soil:#b08d5f; --sun:#e8b84b; --accent:#9ab6c9; --sky:#31424f; --field:#4a3a22; --log-bg:#170f08; --log-ink:#f0dfb8; --shadow:0 2px 10px rgba(0,0,0,.35); }
+  :root{ --bg:#221910; --dot:#2b2013; --bg2:#2b2013; --card:#2f2317; --card2:#3a2c1d; --ink:#f7ecd4; --muted:#d3bf9f; --line:#57432c; --edge:#120c06; --green:#cf5a38; --green2:#eda06a; --lime:#dcb968; --soil:#bd9a67; --sun:#f2bc45; --accent:#93b8d4; --sky:#2e4353; --field:#4d3b21; --log-bg:#150e07; --log-ink:#f0dfb8; --shadow:0 5px 0 rgba(0,0,0,.4); }
 }
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:radial-gradient(var(--dot) 1.6px, transparent 1.7px);background-size:22px 22px;color:var(--ink);font-family:"Nunito",system-ui,sans-serif;line-height:1.55;font-weight:600}
 a{color:var(--green2)}
 button,input,select,textarea{font:inherit}
 button{min-height:44px}
-.mono{font-family:"IBM Plex Mono",monospace}
-.wrap{max-width:1120px;margin:0 auto;padding:20px 18px 56px}
-.hero{padding:28px 0 8px}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--card2);color:var(--green);border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
-.eyebrow i{width:8px;height:8px;background:var(--green2);border-radius:50%;display:block}
-h1{font-family:Fraunces,serif;font-size:clamp(34px,5.5vw,56px);line-height:1;margin:14px 0 10px;letter-spacing:-.01em}
-h1 em{font-style:normal;color:var(--green2)}
-.lede{font-size:18px;color:var(--muted);max-width:720px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:16px 14px 64px}
+.hero{padding:20px 0 4px;text-align:left}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--card);color:var(--green);border:2.5px solid var(--edge);padding:7px 14px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:900;box-shadow:0 3px 0 var(--edge)}
+.eyebrow i{width:9px;height:9px;background:var(--sun);border:2px solid var(--edge);border-radius:50%;display:block}
+h1{font-family:"Baloo 2",cursive;font-weight:800;font-size:clamp(36px,6vw,58px);line-height:1.02;margin:16px 0 10px;letter-spacing:.005em}
+h1 em{font-style:normal;color:var(--green)}
+.lede{font-size:17.5px;color:var(--muted);max-width:720px;font-weight:700}
 .lede strong{color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.stat b{font-size:22px;display:block;line-height:1}
-.stat span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+/* HUD stat chips */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 4px}
+.stat{background:var(--card);border:2.5px solid var(--edge);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow)}
+.stat b{font-family:"Baloo 2",cursive;font-size:23px;display:block;line-height:1.05}
+.stat span{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:900}
 .grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
 @media(max-width:860px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
-.card h2{margin:0 0 6px;font-size:20px}
-.card h3{margin:0 0 6px}
-.sub{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:2.5px solid var(--edge);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 6px;font-size:21px;font-family:"Baloo 2",cursive;font-weight:700}
+.card h3{margin:0 0 6px;font-family:"Baloo 2",cursive}
+.sub{color:var(--muted);font-size:14px;font-weight:700}
 .section{margin-top:18px}
-.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:28px 0 12px;flex-wrap:wrap}
-.sectionhead h2{font-family:Fraunces,serif;font-size:32px;margin:0;line-height:1}
-.pill{display:inline-flex;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-size:12px;font-weight:600}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:30px 0 12px;flex-wrap:wrap}
+.sectionhead h2{font-family:"Baloo 2",cursive;font-weight:800;font-size:31px;margin:0;line-height:1}
+.pill{display:inline-flex;padding:6px 12px;border-radius:999px;border:2px solid var(--edge);background:var(--sun);color:#43300a;font-size:12.5px;font-weight:900}
 .devicegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.ditem{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}
-.ditem span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block}
+.ditem{background:var(--card2);border:2px solid var(--line);border-radius:14px;padding:12px}
+.ditem span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:900;display:block}
 .ditem b{font-size:15px}
 .tiers{display:grid;gap:10px;margin-top:14px}
-.tier{border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:left;width:100%;background:var(--card);cursor:pointer;display:flex;gap:14px;align-items:flex-start}
-.tier.active{border-color:var(--green2);background:var(--card2)}
-.tier .icon{font-size:28px;line-height:1}
-.tier b{font-size:16px}
+.tier{border:2.5px solid var(--line);border-radius:18px;padding:14px;text-align:left;width:100%;background:var(--card);cursor:pointer;display:flex;gap:14px;align-items:flex-start;font-weight:700}
+.tier.active{border-color:var(--edge);background:var(--card2);box-shadow:0 4px 0 var(--edge)}
+.tier .icon{font-size:30px;line-height:1}
+.tier b{font-size:16px;font-family:"Baloo 2",cursive}
 .tier p{margin:2px 0 0;color:var(--muted);font-size:13px}
-.tag{margin-left:auto;white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
-.tag.fit{background:var(--green);color:#fff;border-color:var(--green)}
-.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn-primary{background:var(--green);color:#fff}
-.btn-sun{background:var(--sun);color:#3a2a10}
-.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
-.btn:active{transform:scale(.98)}
-.progress{height:10px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.progress i{display:block;height:100%;background:var(--green2);width:0%;transition:width .4s}
-.log{background:var(--log-bg);color:var(--log-ink);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;min-height:92px;max-height:160px;overflow:auto;white-space:pre-wrap}
-.form{display:grid;gap:10px}
-label{font-size:13px;font-weight:600}
-input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.tag{margin-left:auto;white-space:nowrap;font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--bg2);border:2px solid var(--line)}
+.tag.fit{background:var(--sun);color:#43300a;border-color:var(--edge)}
+/* Chunky game buttons */
+.btn{border:2.5px solid var(--edge);border-radius:16px;padding:11px 18px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 0 var(--edge);background:var(--card);color:var(--ink);font-size:15px;line-height:1.2}
+.btn-primary{background:var(--green);color:#fff8ea}
+.btn-sun{background:var(--sun);color:#43300a}
+.btn-sky{background:var(--accent);color:#fff}
+.btn-ghost{background:var(--card);color:var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.btn:disabled{opacity:.55;cursor:default}
+/* Game meters */
+.progress{height:17px;background:var(--bg2);border:2.5px solid var(--edge);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background-color:var(--green2);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 9px,transparent 9px 18px);width:0%;transition:width .4s;border-radius:999px}
+.meter{height:13px;background:var(--bg2);border:2px solid var(--edge);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;width:0%;transition:width .4s;border-radius:999px;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.25) 0 7px,transparent 7px 14px)}
+.meter .f-xp{background-color:var(--accent)}
+.meter .f-energy{background-color:var(--sun)}
+.meter .f-quality{background-color:var(--lime)}
+.log{background:var(--log-bg);color:var(--log-ink);border:2.5px solid var(--edge);border-radius:16px;padding:12px 14px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;min-height:92px;max-height:170px;overflow:auto;white-space:pre-wrap;box-shadow:var(--shadow)}
+.form{display:grid;gap:12px}
+label{font-size:13.5px;font-weight:900}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:14px;border:2.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:700}
+input:focus,select:focus,textarea:focus{border-color:var(--edge)}
 textarea{resize:vertical}
 .farm{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:900px){.farm{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.farm{grid-template-columns:1fr}}
-.plant{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
-.plant-visual{height:92px;border-radius:12px;background:linear-gradient(180deg,var(--sky) 0%,var(--sky) 60%,var(--field) 60%,var(--field) 100%);display:flex;align-items:end;justify-content:center;font-size:52px;padding-bottom:8px;border:1px solid var(--line)}
-.plant h3{margin:0;font-size:17px}
-.meta{font-size:13px;color:var(--muted)}
+.plant{background:var(--card);border:2.5px solid var(--edge);border-radius:22px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.plant-visual{position:relative;height:96px;border-radius:16px;background:linear-gradient(180deg,var(--sky) 0%,var(--sky) 58%,var(--field) 58%,var(--field) 100%);display:flex;align-items:end;justify-content:center;font-size:54px;padding-bottom:6px;border:2.5px solid var(--edge)}
+.plant-visual .face{filter:drop-shadow(0 3px 0 rgba(74,52,33,.25))}
+.plant-visual .sunball{position:absolute;top:6px;right:10px;font-size:22px}
+.plant h3{margin:0;font-size:17.5px;font-family:"Baloo 2",cursive;font-weight:700}
+.meta{font-size:13px;color:var(--muted);font-weight:700}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row .btn{flex:1;padding:10px 12px;font-size:14px}
-.workbench{border:2px solid var(--green);background:var(--card)}
+.workbench{border-color:var(--edge)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.tab{padding:9px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card2);cursor:pointer;font-weight:600;min-height:40px}
-.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
-.output{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:110px;white-space:pre-wrap;font-size:14.5px}
+.output{background:var(--card2);border:2px solid var(--line);border-radius:16px;padding:14px;min-height:110px;white-space:pre-wrap;font-size:14.5px;font-weight:700}
 .chatlog{display:grid;gap:8px;max-height:320px;overflow:auto;margin-bottom:10px}
-.bubble{padding:10px 12px;border-radius:14px;max-width:92%;font-size:14.5px}
-.bubble.user{margin-left:auto;background:var(--green);color:#fff}
-.bubble.ai{background:var(--card2);border:1px solid var(--line)}
+.bubble{padding:10px 13px;border-radius:16px;max-width:92%;font-size:14.5px;font-weight:700;border:2px solid var(--line)}
+.bubble.user{margin-left:auto;background:var(--green);color:#fff8ea;border-color:var(--edge)}
+.bubble.ai{background:var(--card2)}
 .workers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 @media(max-width:800px){.workers{grid-template-columns:1fr 1fr}}
-.worker{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.worker .face{font-size:32px}
-.worker b{display:block;margin-top:6px}
-.worker span{font-size:12px;color:var(--muted)}
+.worker{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.worker .face{font-size:34px}
+.worker b{display:block;margin-top:6px;font-family:"Baloo 2",cursive}
+.worker span{font-size:12px;color:var(--muted);font-weight:700}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:800px){.how{grid-template-columns:1fr}}
-.how article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.how b{font-size:15px}
-.how p{color:var(--muted);font-size:14px;margin:6px 0 0}
-.notice{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:14px}
-footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+.how article{background:var(--card);border:2.5px solid var(--edge);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.how b{font-size:15.5px;font-family:"Baloo 2",cursive}
+.how p{color:var(--muted);font-size:14px;margin:6px 0 0;font-weight:700}
+.notice{background:var(--card2);border:2px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700}
+footer{margin-top:30px;color:var(--muted);font-size:13px;text-align:center;font-weight:700}
 .hidden{display:none!important}
 .pkggrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 @media(max-width:640px){.pkggrid{grid-template-columns:1fr}}
-.pkg{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.pkg{background:var(--card2);border:2px solid var(--line);border-radius:16px;padding:14px}
 .pkg h3{margin:0 0 4px;font-size:15px}
-.pkg p{margin:0 0 10px;color:var(--muted);font-size:13px}
+.pkg p{margin:0 0 10px;color:var(--muted);font-size:13px;font-weight:700}
 .pkg .btn{width:100%}
-.pkgfile{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);word-break:break-all}
-/* ---- Tab navigation ---- */
-.tabnav{position:sticky;top:0;z-index:50;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.tabbtn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:600;cursor:pointer;font-size:14.5px;display:inline-flex;align-items:center;gap:7px;min-height:44px}
-.tabbtn:hover{border-color:var(--green2)}
-.tabbtn.active{background:var(--green);color:#fff;border-color:var(--green)}
-.tabbtn .count{background:var(--bg2);color:var(--ink);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
-.tabbtn.active .count{background:rgba(255,255,255,.22);color:#fff}
+.pkgfile{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted);word-break:break-all}
+/* ---- Game tab bar ---- */
+.tabnav{position:sticky;top:0;z-index:50;background:var(--bg);padding:10px 0 12px;border-bottom:2.5px dashed var(--line);display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tabbtn{border:2.5px solid var(--edge);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:900;cursor:pointer;font-size:15px;display:inline-flex;align-items:center;gap:7px;min-height:48px;box-shadow:0 3px 0 var(--edge)}
+.tabbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.tabbtn.active{background:var(--green);color:#fff8ea}
+.tabbtn .count{background:var(--sun);color:#43300a;border:2px solid var(--edge);border-radius:999px;padding:0 8px;font-size:12px;font-weight:900}
 .panel{margin-top:20px}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 0 14px;flex-wrap:wrap}
-.panel-head h2{font-family:Fraunces,serif;font-size:30px;margin:0;line-height:1.05}
-.panel-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
-.closebtn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;width:42px;height:42px;min-height:42px;font-size:19px;line-height:1;cursor:pointer;flex:none}
-.closebtn:hover{border-color:var(--green2);color:var(--green)}
-.closed-note{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:28px 20px;text-align:center;color:var(--muted);margin-top:20px}
-.empty-note{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:24px 20px;text-align:center;color:var(--muted)}
-.plant.done .plant-visual{background:linear-gradient(180deg,var(--sky) 0%,var(--sky) 60%,var(--sun) 60%,var(--sun) 100%)}
-.badge-done{display:inline-flex;padding:5px 10px;border-radius:999px;background:var(--green);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.04em}
+.panel-head h2{font-family:"Baloo 2",cursive;font-weight:800;font-size:30px;margin:0;line-height:1.05}
+.panel-head p{margin:4px 0 0;color:var(--muted);font-size:14px;font-weight:700}
+.closebtn{border:2.5px solid var(--edge);background:var(--card);color:var(--ink);border-radius:50%;width:44px;height:44px;min-height:44px;font-size:20px;font-weight:900;line-height:1;cursor:pointer;flex:none;box-shadow:0 3px 0 var(--edge)}
+.closebtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.closed-note{background:var(--card);border:2.5px dashed var(--edge);border-radius:var(--radius);padding:28px 20px;text-align:center;color:var(--muted);margin-top:20px;font-weight:700}
+.empty-note{background:var(--card);border:2.5px dashed var(--line);border-radius:var(--radius);padding:24px 20px;text-align:center;color:var(--muted);font-weight:700}
+.plant.done .plant-visual{background:linear-gradient(180deg,var(--sky) 0%,var(--sky) 58%,var(--sun) 58%,var(--sun) 100%)}
+.badge-done{display:inline-flex;padding:5px 11px;border-radius:999px;background:var(--green);color:#fff8ea;border:2px solid var(--edge);font-size:11.5px;font-weight:900;letter-spacing:.03em}
+.stagechip{display:inline-flex;padding:5px 11px;border-radius:999px;background:var(--card2);border:2px solid var(--line);font-size:11.5px;font-weight:900}
+/* ---- Game layer: beings, pipeline, projects ---- */
+.beings{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#projectsGrid{grid-template-columns:repeat(2,1fr)}
+@media(max-width:700px){#projectsGrid{grid-template-columns:1fr}}
+@media(max-width:900px){.beings{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.beings{grid-template-columns:1fr}}
+.being{background:var(--card);border:2.5px solid var(--edge);border-radius:22px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
+.being-top{display:flex;gap:12px;align-items:center}
+.medallion{position:relative;width:74px;height:74px;flex:none;border-radius:50%;background:radial-gradient(circle at 50% 32%,var(--card) 0%,var(--sky) 78%);border:2.5px solid var(--edge);display:flex;align-items:center;justify-content:center;font-size:40px}
+.lvlbadge{position:absolute;bottom:-7px;right:-9px;background:var(--sun);color:#43300a;border:2px solid var(--edge);border-radius:999px;font-size:11px;font-weight:900;padding:1px 8px}
+.being h3{margin:0;font-family:"Baloo 2",cursive;font-size:19px;line-height:1.1}
+.rolechip{display:inline-flex;background:var(--green);color:#fff8ea;border:2px solid var(--edge);border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;letter-spacing:.03em}
+.meterline{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900;color:var(--muted)}
+.meterline .meter{flex:1}
+.meterline b{color:var(--ink);min-width:34px;text-align:right}
+.proj{background:var(--card);border:2.5px solid var(--edge);border-radius:22px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:11px}
+.proj h3{margin:0;font-family:"Baloo 2",cursive;font-size:19px}
+.pips{display:flex;gap:6px;flex-wrap:wrap}
+.pip{width:42px;height:42px;border-radius:50%;border:2.5px solid var(--line);background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:19px;position:relative}
+.pip.done{background:var(--lime);border-color:var(--edge)}
+.pip.done::after{content:"✓";position:absolute;bottom:-6px;right:-4px;background:var(--green);color:#fff;border:2px solid var(--edge);border-radius:50%;width:17px;height:17px;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.pip.now{background:var(--green);border-color:var(--edge);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(176,58,38,.45)}70%{box-shadow:0 0 0 9px rgba(176,58,38,0)}100%{box-shadow:0 0 0 0 rgba(176,58,38,0)}}
+.pestchip{display:inline-flex;gap:6px;align-items:center;background:#f6ddc9;border:2px solid var(--green2);color:var(--ink);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:900}
+@media (prefers-color-scheme: dark){.pestchip{background:#4a2c1c;border-color:var(--green2)}}
+.cleanchip{display:inline-flex;gap:6px;align-items:center;background:var(--card2);border:2px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:900;color:var(--muted)}
+.gradechip{display:inline-flex;padding:5px 11px;border-radius:999px;border:2px solid var(--edge);font-size:11.5px;font-weight:900;letter-spacing:.03em}
+.gS{background:var(--sun);color:#43300a}
+.gA{background:var(--sky);color:var(--ink)}
+.gB{background:var(--lime);color:#43300a}
+.gC{background:var(--card2);color:var(--ink)}
+.release-banner{background:var(--sun);border:2.5px solid var(--edge);border-radius:22px;padding:18px;box-shadow:var(--shadow);color:#43300a;margin-bottom:14px}
+.release-banner h3{margin:0 0 4px;font-family:"Baloo 2",cursive;font-size:22px}
+.release-banner p{margin:0;font-weight:800}
+details summary{cursor:pointer;font-weight:900;min-height:36px;display:flex;align-items:center}
+@media (prefers-reduced-motion: reduce){
+  .pip.now{animation:none}
+  .btn:active,.tabbtn:active,.closebtn:active{transform:none}
+  .progress i,.meter i{transition:none}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
     <span class="eyebrow"><i></i> Pure Local • No Servers • No API Keys</span>
-    <h1>An AI farm that<br><em>grows real AIs</em><br>on your device.</h1>
-    <p class="lede">Plant a seed, pick what it should become, and a specialist worker grows it — <strong>using one shared brain that runs 100% on-device.</strong> Everything lives in the tabs below: your farm is the home screen, and the Brain, planting, Workbench, workers, completed projects, and the downloadable package each have their own place.</p>
+    <h1>Raise a crew of<br><em>little AI-builders</em><br>on your device.</h1>
+    <p class="lede">This farm is now a game: seeds grow into <strong>beings</strong> — an Architect, Builder, Trainer, Tester, Polisher and Guardian — who <strong>team up to build new AIs</strong>, squash pests, pass quality gates and earn grades. Everything still runs <strong>100% on-device</strong> on one shared brain.</p>
     <div class="stats">
-      <div class="stat"><b id="statPlants">3</b><span>Plants on the farm</span></div>
-      <div class="stat"><b id="statBrain">Not loaded</b><span>Neural brain</span></div>
-      <div class="stat"><b id="statTier">—</b><span>Best fit for you</span></div>
-      <div class="stat"><b>0%</b><span>Data leaves device</span></div>
+      <div class="stat"><b id="statPlants">3</b><span>🌱 Plants</span></div>
+      <div class="stat"><b id="statStars">0</b><span>⭐ Stars earned</span></div>
+      <div class="stat"><b id="statBrain">Not loaded</b><span>🧠 Neural brain</span></div>
+      <div class="stat"><b id="statTier">—</b><span>📱 Best fit for you</span></div>
     </div>
   </header>
 
   <!-- TAB NAVIGATION -->
   <nav class="tabnav" aria-label="Farm sections">
-    <button class="tabbtn active" data-tab="home" type="button">🏡 Home · Farm</button>
-    <button class="tabbtn" data-tab="brain" type="button">🧠 Brain</button>
-    <button class="tabbtn" data-tab="plant" type="button">🌱 Plant a Seed</button>
+    <button class="tabbtn active" data-tab="home" type="button">🏡 Farm</button>
+    <button class="tabbtn" data-tab="build" type="button">🏗️ Build Yard <span class="count" id="buildTabCount">0</span></button>
+    <button class="tabbtn" data-tab="plant" type="button">🌱 Plant</button>
     <button class="tabbtn" data-tab="workbench" type="button">🛠️ Workbench</button>
-    <button class="tabbtn" data-tab="workers" type="button">👥 Workers</button>
-    <button class="tabbtn" data-tab="completed" type="button">✅ Completed <span class="count" id="completedTabCount">0</span></button>
+    <button class="tabbtn" data-tab="workers" type="button">👥 Crew</button>
+    <button class="tabbtn" data-tab="brain" type="button">🧠 Brain</button>
+    <button class="tabbtn" data-tab="completed" type="button">🏆 Completed <span class="count" id="completedTabCount">0</span></button>
     <button class="tabbtn" data-tab="package" type="button">📦 Package</button>
   </nav>
   <div class="closed-note hidden" id="closedNote">
     <p style="margin:0 0 12px">All tabs are closed. Pick one above to open it again — your farm is right where you left it.</p>
-    <button class="btn btn-primary" type="button" id="reopenHomeBtn">🏡 Open the Farm (Home)</button>
+    <button class="btn btn-primary" type="button" id="reopenHomeBtn">🏡 Open the Farm</button>
   </div>
 
   <!-- BRAIN -->
   <section class="panel" id="panel-brain" hidden>
-    <div class="panel-head"><div><h2>The Brain &amp; Farm Log</h2><p>One shared on-device brain, and everything the farm has done.</p></div><button class="closebtn" type="button" data-close aria-label="Close Brain tab">×</button></div>
+    <div class="panel-head"><div><h2>🧠 The Brain &amp; Farm Log</h2><p>One shared on-device brain, and everything the farm has done.</p></div><button class="closebtn" type="button" data-close aria-label="Close Brain tab">×</button></div>
   <div class="grid2">
     <section class="card" aria-label="The Brain">
-      <h2>🧠 The Brain — one brain, every worker</h2>
-      <p class="sub">Instead of one giant model per plant (the overboard way), every grown AI shares a single brain. Workers are roles, prompts &amp; tiny skills on top of it. That’s the workaround that lets a farm fit on a phone.</p>
+      <h2>🧠 One brain, every being</h2>
+      <p class="sub">Instead of one giant model per plant (the overboard way), every grown AI shares a single brain. Beings are roles, skills &amp; teamwork on top of it. That’s the workaround that lets a whole farm fit on a phone.</p>
       <div class="devicegrid" id="deviceGrid">
         <div class="ditem"><span>Device</span><b id="dType">Scanning…</b></div>
         <div class="ditem"><span>CPU cores</span><b id="dCores">—</b></div>
@@ -177,7 +231,7 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
       <div class="tiers" id="tiers"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
         <button class="btn btn-primary" id="loadBrainBtn" style="flex:1">⬇️ Load the biggest brain that fits</button>
-        <button class="btn btn-ghost" id="rescanBtn">Rescan device</button>
+        <button class="btn btn-ghost" id="rescanBtn">🔄 Rescan</button>
       </div>
       <div style="margin-top:12px"><div class="progress"><i id="brainBar"></i></div><p class="sub mono" id="brainStatus" style="margin-top:8px">Local engines are already awake (summarise, sort, plan, draft — no download). Load the neural brain to upgrade chat &amp; writing.</p></div>
     </section>
@@ -189,7 +243,7 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
 📱 Scanning this device for its honest limit…</div>
       <div class="notice" style="margin-top:12px"><strong>Honest limits:</strong> Browser brains top out around <b>1B on iPhone</b> (Safari tab ~1–1.5 GB) and <b>7–8B on a strong desktop</b>. This farm never pretends otherwise — it picks the biggest that fits <em>this</em> device and keeps tools working even before the download finishes.</div>
       <h3 style="margin-top:16px">Pushing the limit — without going overboard</h3>
-      <ul style="margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:14px">
+      <ul style="margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:14px;font-weight:700">
         <li><strong style="color:var(--ink)">Device-adaptive maxing</strong> — biggest safe size per device, not one-size-fits-all.</li>
         <li><strong style="color:var(--ink)">Sparse thinking (MoE idea)</strong> — big knowledge, only a slice active per answer.</li>
         <li><strong style="color:var(--ink)">Summary memory</strong> — long chats compress into summaries, so memory doesn’t eat the brain.</li>
@@ -199,15 +253,20 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
   </div>
   </section>
 
-  <!-- WORKERS -->
+  <!-- CREW -->
   <section class="panel" id="panel-workers" hidden>
-    <div class="panel-head"><div><h2>Meet the workers</h2><p>Each seed type is assigned automatically to its specialist.</p></div><button class="closebtn" type="button" data-close aria-label="Close Workers tab">×</button></div>
+    <div class="panel-head"><div><h2>👥 Meet the crew</h2><p>The builder-beings who make new AIs — and the growers who tend your plants.</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn btn-sun" type="button" id="restAllBtn">🍓 Snack break for everyone</button><button class="closebtn" type="button" data-close aria-label="Close Crew tab">×</button></div></div>
+  <h3 style="font-family:'Baloo 2',cursive;font-size:21px;margin:4px 0 4px">🏗️ The Builder-Beings</h3>
+  <p class="sub" style="margin:0 0 12px">Each being masters one stage of building an AI. Working earns XP and levels them up — higher level means more quality per job and more pests caught. Work tires them out; a being under 20% energy refuses until they rest.</p>
+  <div class="beings" id="beingsGrid"></div>
+  <h3 style="font-family:'Baloo 2',cursive;font-size:21px;margin:24px 0 4px">🌿 The Growers</h3>
+  <p class="sub" style="margin:0 0 12px">Every plant you grow is tended by its own specialist grower.</p>
   <div class="workers" id="workers"></div>
   </section>
 
   <!-- PLANT -->
   <section class="panel" id="panel-plant" hidden>
-    <div class="panel-head"><div><h2>Plant a seed</h2><p>Farmer Sol plants it • a specialist worker grows it.</p></div><button class="closebtn" type="button" data-close aria-label="Close Plant a Seed tab">×</button></div>
+    <div class="panel-head"><div><h2>🌱 Plant a seed</h2><p>Farmer Sol plants it • a specialist grower grows it • using it makes it grow.</p></div><button class="closebtn" type="button" data-close aria-label="Close Plant tab">×</button></div>
   <div class="grid2">
     <section class="card">
       <form class="form" id="plantForm">
@@ -222,17 +281,18 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
             <option value="experiment">🧪 Experiment — explores ideas &amp; variations</option>
           </select>
         </div>
-        <div><label for="pPurpose">What is it for? (the worker uses this)</label><textarea id="pPurpose" rows="3" placeholder="e.g. Help me turn messy notes into clear summaries for work…" required></textarea></div>
+        <div><label for="pPurpose">What is it for? (the grower uses this)</label><textarea id="pPurpose" rows="3" placeholder="e.g. Help me turn messy notes into clear summaries for work…" required></textarea></div>
         <button class="btn btn-sun" type="submit">🌻 Give seed to Sol — plant it</button>
       </form>
     </section>
     <section class="card">
-      <h3>How growing actually works here</h3>
-      <ol style="color:var(--muted);font-size:14.5px;padding-left:18px;margin:8px 0">
+      <h3>How growing works here</h3>
+      <ol style="color:var(--muted);font-size:14.5px;padding-left:18px;margin:8px 0;font-weight:700">
         <li><strong style="color:var(--ink)">Seed → Fruiting in 6 stages.</strong> A plant only advances when you <em>use</em> it — every real job done in the Workbench feeds it.</li>
         <li><strong style="color:var(--ink)">Function from day one.</strong> Even a Seed can do its job with the local engines. The neural brain makes it smarter, not “on/off.”</li>
         <li><strong style="color:var(--ink)">Grow others.</strong> Any Blooming plant can spawn a cutting — a new AI branched from it, inheriting its purpose.</li>
-        <li><strong style="color:var(--ink)">Done means done.</strong> At Fruiting (100%) it’s harvested: shipped &amp; working, with its full log kept.</li>
+        <li><strong style="color:var(--ink)">Done means done.</strong> At Fruiting (100%) it’s complete: shipped &amp; working, with its full log kept in the Completed tab.</li>
+        <li><strong style="color:var(--ink)">Want a crafted build instead?</strong> Send a project through the <strong style="color:var(--ink)">Build Yard</strong>, where the whole crew builds it stage by stage and the Guardian grades it.</li>
       </ol>
       <p class="sub">This farm is a single static page — the same code you can put on GitHub Pages. No backend, no keys, no server bill. The model downloads once from a public model CDN and is cached in the browser; after that, inference runs 100% on-device and never touches a server.</p>
     </section>
@@ -241,22 +301,64 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
 
   <!-- FARM / HOME -->
   <section class="panel" id="panel-home">
-    <div class="panel-head"><div><h2>Your farm</h2><p>Your home screen — every growing plant, at a glance. Finished projects live in the Completed tab.</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill" id="farmCount">3 plants</span><button class="btn btn-sun" type="button" id="homePlantBtn">🌱 Plant a seed</button><button class="closebtn" type="button" data-close aria-label="Close Home tab">×</button></div></div>
+    <div class="panel-head"><div><h2>🏡 Your farm</h2><p>Your home screen — every growing plant, at a glance. Finished projects live in the Completed tab.</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill" id="farmCount">3 plants</span><button class="btn btn-sky" type="button" id="homeBuildBtn">🏗️ Build Yard</button><button class="btn btn-sun" type="button" id="homePlantBtn">🌱 Plant a seed</button><button class="closebtn" type="button" data-close aria-label="Close Home tab">×</button></div></div>
   <div class="farm" id="farmGrid"></div>
   <div class="empty-note hidden" id="homeEmptyNote" style="margin-top:14px">Nothing is growing right now — everything you planted has been completed. 🎉 See it in the <b>Completed</b> tab, or plant something new.</div>
   <p class="sub" id="homeCompletedNote" style="margin-top:14px"></p>
   </section>
 
+  <!-- BUILD YARD — THE GAME -->
+  <section class="panel" id="panel-build" hidden>
+    <div class="panel-head"><div><h2>🏗️ Build Yard</h2><p id="buildStatsLine">The crew builds new AIs here — stage by stage, as a team.</p></div><button class="closebtn" type="button" data-close aria-label="Close Build Yard tab">×</button></div>
+  <div id="releaseBannerSlot"></div>
+  <div class="grid2">
+    <section class="card">
+      <h2>📋 Start a build</h2>
+      <p class="sub">Commission a new AI. It travels down the crew line — <b>Blueprint → Assembly → Training → Testing → Polishing → Guardian Check</b> — gathering quality as it goes.</p>
+      <form class="form" id="buildForm" style="margin-top:12px">
+        <div><label for="bName">Name the new AI</label><input id="bName" placeholder="e.g. Quiz Master, Meal Planner, Story Spark" required></div>
+        <div><label for="bType">What kind of AI?</label>
+          <select id="bType">
+            <option value="chatbot">💬 Chatbot</option>
+            <option value="agent">🤖 Agent</option>
+            <option value="summarizer">📄 Summariser</option>
+            <option value="automation">⚡ Automation</option>
+            <option value="app">✍️ App / Writer</option>
+            <option value="experiment">🧪 Experiment</option>
+          </select>
+        </div>
+        <div><label for="bPurpose">What should it be great at?</label><textarea id="bPurpose" rows="2" placeholder="e.g. Turn my rambling voice notes into tidy to-do lists…" required></textarea></div>
+        <div><label for="bMentor">Mentor (optional — a released A/S-tier AI helps the crew)</label><select id="bMentor"><option value="">No mentor</option></select></div>
+        <button class="btn btn-primary" type="submit">🏗️ Start the build</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2>🎮 How the game plays</h2>
+      <ul style="margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px;font-weight:700">
+        <li><strong style="color:var(--ink)">One being per stage.</strong> Tap the stage button and that specialist does the work — earning XP, levelling up, and adding quality based on their level and energy.</li>
+        <li><strong style="color:var(--ink)">Teamwork bonuses.</strong> Vera the Tester clears every pest she finds; Lux the Polisher earns a <em>Refined ✨</em> bonus on a pest-free build; a mentor adds quality at every stage.</li>
+        <li><strong style="color:var(--ink)">Pest events 🐛</strong> — bug infestations, data droughts and hallucination storms strike mid-build and drag quality down until the Tester squashes them.</li>
+        <li><strong style="color:var(--ink)">The Guardian gate 🛡️</strong> — Bram only releases a build with <b>zero pests</b> and <b>50+ quality</b>. Fail, and he sends it back to the exact stage that needs fixing, with the defects named.</li>
+        <li><strong style="color:var(--ink)">Release day 🏆</strong> — passed builds are graded <b>C → S tier</b>, join your farm as working AIs, and earn the farm stars.</li>
+        <li><strong style="color:var(--ink)">Generations 🧬</strong> — breed a seed from a finished AI and its traits (and a quality head-start) pass to the next generation.</li>
+      </ul>
+    </section>
+  </div>
+  <div class="sectionhead"><h2>🔨 Builds in progress</h2><span class="pill" id="buildCount">0 building</span></div>
+  <div class="farm" id="projectsGrid"></div>
+  <div class="empty-note" id="buildEmptyNote">No builds underway. Start one above — or breed a seed from a finished AI in the Completed tab. 🧬</div>
+  </section>
+
   <!-- COMPLETED -->
   <section class="panel" id="panel-completed" hidden>
-    <div class="panel-head"><div><h2>Completed projects</h2><p>Plants that reached Fruiting (100%) — done, working, and still usable in the Workbench.</p></div><div style="display:flex;gap:8px;align-items:center"><span class="pill" id="completedCount">0 completed</span><button class="closebtn" type="button" data-close aria-label="Close Completed tab">×</button></div></div>
+    <div class="panel-head"><div><h2>🏆 Completed projects</h2><p>Finished AIs — done, graded where the crew built them, working, and still usable in the Workbench.</p></div><div style="display:flex;gap:8px;align-items:center"><span class="pill" id="completedCount">0 completed</span><button class="closebtn" type="button" data-close aria-label="Close Completed tab">×</button></div></div>
   <div class="farm" id="completedGrid"></div>
-  <div class="empty-note" id="completedEmptyNote">No completed projects yet. A plant completes when real Workbench use grows it to <b>Fruiting (100%)</b> — then it moves here automatically, with its full progress log, and you can keep using it any time.</div>
+  <div class="empty-note" id="completedEmptyNote">No completed projects yet. A plant completes when real Workbench use grows it to <b>Fruiting (100%)</b>, and a crew build lands here the moment Bram the Guardian releases it — then it stays usable, and can parent the next generation. 🧬</div>
   </section>
 
   <!-- WORKBENCH -->
   <section class="panel" id="panel-workbench" hidden>
-    <div class="panel-head"><div><h2>Workbench</h2><p>Where grown AIs do their actual job — pick any plant, growing or completed.</p></div><button class="closebtn" type="button" data-close aria-label="Close Workbench tab">×</button></div>
+    <div class="panel-head"><div><h2>🛠️ Workbench</h2><p>Where grown AIs do their actual job — pick any plant, growing or completed.</p></div><button class="closebtn" type="button" data-close aria-label="Close Workbench tab">×</button></div>
   <section class="card workbench" id="workbench">
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
       <div><h2 id="wbTitle" style="margin:0">Select a plant to work with it</h2><p class="sub" id="wbSub" style="margin:2px 0 0">Its tool appears here — built for exactly what it was grown for.</p></div>
@@ -264,7 +366,7 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
     </div>
     <div class="tabs" id="wbTabs"></div>
     <div id="wbBody">
-      <div class="output">Pick a plant in the Home or Completed tab and tap “Use in Workbench” — its tool opens here.
+      <div class="output">Pick a plant in the Farm or Completed tab and tap “Use in Workbench” — its tool opens here.
 
 Each type gets its real tool:
 • Chatbot → a chat box it answers in
@@ -279,10 +381,10 @@ Each type gets its real tool:
 
   <!-- PACKAGE -->
   <section class="panel" id="panel-package" hidden>
-    <div class="panel-head"><div><h2>Take the farm with you</h2><p>Separate download • made right here, while you use the site.</p></div><button class="closebtn" type="button" data-close aria-label="Close Package tab">×</button></div>
+    <div class="panel-head"><div><h2>📦 Take the farm with you</h2><p>Separate download • made right here, while you use the site.</p></div><button class="closebtn" type="button" data-close aria-label="Close Package tab">×</button></div>
   <section class="card">
     <h2>📦 The Farm Package — one download, the whole farm</h2>
-    <p class="sub">The brain stays separate from this page. When you want it, download the package <em>from this page, while you're using it</em> — it's built on your device, on the spot, from the farm as it stands right now: the full standalone site, the brain tier sized to this device, your plants with their growth and work history, and the workers. Nothing is uploaded to make it; the file lands straight in your downloads.</p>
+    <p class="sub">The brain stays separate from this page. When you want it, download the package <em>from this page, while you're using it</em> — it's built on your device, on the spot, from the farm as it stands right now: the full standalone site, the brain tier sized to this device, your plants and crew game state with their history, and the growers. Nothing is uploaded to make it; the file lands straight in your downloads.</p>
     <div class="devicegrid">
       <div class="ditem"><span>Package</span><b class="mono" style="font-size:13px">ai-farm-package.zip</b></div>
       <div class="ditem"><span>Brain inside</span><b id="pkgBrain">—</b></div>
@@ -294,11 +396,11 @@ Each type gets its real tool:
       <button class="btn btn-ghost" id="pkgContentsBtn">What's inside?</button>
     </div>
     <div class="output hidden" id="pkgContents" style="margin-top:12px"></div>
-    <p class="sub mono" id="pkgStatus" style="margin-top:10px">Pick a brain tier above first — the package carries the tier you selected, sized for this device.</p>
+    <p class="sub mono" id="pkgStatus" style="margin-top:10px">Pick a brain tier in the Brain tab first — the package carries the tier you selected, sized for this device.</p>
     <div class="pkggrid">
       <div class="pkg">
         <h3>📄 farm.html</h3>
-        <p>The complete farm as one standalone page — the same code as this site. Open it in any browser, or push it to GitHub Pages and it runs as-is.</p>
+        <p>The complete farm as one standalone page — the same code as this site, game included. Open it in any browser, or push it to GitHub Pages and it runs as-is.</p>
         <span class="pkgfile">works offline once the brain is cached</span>
       </div>
       <div class="pkg">
@@ -308,7 +410,7 @@ Each type gets its real tool:
       </div>
       <div class="pkg">
         <h3>🌱 plants.json</h3>
-        <p>Every plant on your farm right now — type, purpose, assigned worker, growth %, times tended, and its full progress log.</p>
+        <p>Every plant on your farm right now — type, purpose, grower, growth %, grades — plus the game state: your beings' XP and energy, builds in progress, and stars earned.</p>
         <span class="pkgfile">a snapshot of this moment, not a sync</span>
       </div>
       <div class="pkg">
@@ -318,15 +420,15 @@ Each type gets its real tool:
       </div>
     </div>
   </section>
+  </section>
 
   <!-- HOW / GITHUB -->
   <div class="sectionhead"><h2>All-in-one, on GitHub</h2></div>
   <div class="how">
-    <article><b>📦 One package, straight to GitHub Pages</b><p>Download the farm package above — it’s generated on this page while you use it. Unzip it and push the folder to GitHub Pages: <span class="mono">farm.html</span> runs as-is, your plants come with it, and the brain stays a separate piece (<span class="mono">brain.json</span>) that the loader fetches once from a public CDN and caches locally.</p></article>
+    <article><b>📦 One package, straight to GitHub Pages</b><p>Download the farm package above — it’s generated on this page while you use it. Unzip it and push the folder to GitHub Pages: <span class="mono">farm.html</span> runs as-is, your plants and crew come with it, and the brain stays a separate piece (<span class="mono">brain.json</span>) that the loader fetches once from a public CDN and caches locally.</p></article>
     <article><b>🧠 Brain downloads once, runs forever local</b><p>The loader pulls the biggest fitting model (via Transformers.js / WebGPU where available) and caches it in the browser. Inference after that is 100% on-device.</p></article>
-    <article><b>🌿 It grows itself</b><p>New seeds become new workers’ plants; Blooming plants spawn cuttings. Growth is earned by real use in the Workbench — tracked per plant, with a log you can read.</p></article>
+    <article><b>🎮 A farm that plays like a game</b><p>Beings level up as they build; pests, quality gates and grades make every release earned. Released AIs join the farm as working tools — and parent the next generation of seeds.</p></article>
   </div>
-  </section>
 
   <footer>AI Farm — Pure Local • Built to be copied to GitHub as a single static site • No servers, no API keys, no tracking • Models: Qwen / Gemma / Llama class, 4-bit, sized to your device</footer>
 </div>
@@ -345,18 +447,49 @@ var WORKERS={
 };
 var STAGES=["Seed","Sprout","Growing","Budding","Blooming","Fruiting"];
 var EMOJI={0:"🌰",1:"🌱",2:"🌿",3:"🌷",4:"🌸",5:"🍎"};
+var TYPEICON={chatbot:"💬",agent:"🤖",summarizer:"📄",automation:"⚡",app:"✍️",experiment:"🧪",other:"🌿"};
 var TIERS=[
   {id:"sprout",icon:"📱",name:"Sprout — Phone-safe",model:"Qwen2.5 0.5B / Gemma 3 1B (4-bit)",size:"~0.4–0.6 GB download",desc:"For iPhone & low-memory devices. Safari-safe, won't crash the tab. Smart enough for chat, sorting & short summaries.",fit:"phone"},
   {id:"grove",icon:"💻",name:"Grove — Laptop",model:"Llama 3.2 3B (4-bit)",size:"~1.9 GB download",desc:"The sweet spot for most laptops. Noticeably better writing, reasoning and longer summaries.",fit:"laptop"},
   {id:"canopy",icon:"🖥️",name:"Canopy — Strong desktop",model:"Llama 3.1 8B (4-bit)",size:"~4.7 GB download • needs ~6 GB GPU memory",desc:"The honest in-browser ceiling. Only pick this on a strong GPU desktop — otherwise it will crawl or fail, and the farm will tell you.",fit:"desktop"}
 ];
-var state={plants:[],selectedId:null,brainLoaded:false,brainLoading:false,generator:null,selectedTier:null,recommendedTier:"sprout"};
+/* ---------- GAME LAYER: the builder-beings & the build pipeline ---------- */
+var BEING_DEFS=[
+  {role:"Architect",name:"Aria",face:"🦉",skill:"Sees the whole design before a single part exists."},
+  {role:"Builder",name:"Bolt",face:"🦫",skill:"Assembles blueprints into working AIs — fast and sturdy."},
+  {role:"Trainer",name:"Sage",face:"🦊",skill:"Feeds examples and teaches facts, manners and voice."},
+  {role:"Tester",name:"Vera",face:"🐝",skill:"Hunts bugs and pests nobody else can see."},
+  {role:"Polisher",name:"Lux",face:"🦋",skill:"Refines wording and personality until it shines."},
+  {role:"Guardian",name:"Bram",face:"🦁",skill:"The final gate: safety, honesty and real quality."}
+];
+var PIPELINE=[
+  {role:"Architect",icon:"📐",stage:"Blueprint",verb:"Design the blueprint"},
+  {role:"Builder",icon:"🔧",stage:"Assembly",verb:"Assemble it"},
+  {role:"Trainer",icon:"🎓",stage:"Training",verb:"Train it"},
+  {role:"Tester",icon:"🔍",stage:"Testing",verb:"Test it & hunt pests"},
+  {role:"Polisher",icon:"✨",stage:"Polishing",verb:"Polish it"},
+  {role:"Guardian",icon:"🛡️",stage:"Guardian Check",verb:"Run the Guardian Check"}
+];
+var PESTS=[
+  {icon:"🐛",name:"Bug infestation",text:"Glitches are crawling through the build."},
+  {icon:"🌵",name:"Data drought",text:"Training examples ran dry mid-build."},
+  {icon:"🌩️",name:"Hallucination storm",text:"The young AI started making things up."},
+  {icon:"📐",name:"Wobbly blueprint",text:"A design flaw is shaking the whole build."},
+  {icon:"🧩",name:"Loose bolt",text:"A part was fitted crooked and rattles."}
+];
+var TRAITS=[
+  {name:"Precise",stage:0},{name:"Bold",stage:1},{name:"Curious",stage:2},{name:"Careful",stage:3},{name:"Warm",stage:4}
+];
+var state={plants:[],selectedId:null,brainLoaded:false,brainLoading:false,generator:null,selectedTier:null,recommendedTier:"sprout",
+  beings:BEING_DEFS.map(function(d){return {role:d.role,name:d.name,face:d.face,skill:d.skill,xp:0,energy:100};}),
+  projects:[],stars:0,releases:0,lastRelease:null};
 var idc=0; function nid(){return ++idc;}
 function log(msg){var el=document.getElementById('farmLog'); el.textContent+="\n"+msg; el.scrollTop=el.scrollHeight;}
 function stageFor(p){return Math.min(5, Math.floor(p.points/20));}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
 function addPlant(name,type,purpose,points){
   var w=WORKERS[type]||WORKERS.other;
-  var p={id:nid(),name:name,type:type,purpose:purpose,points:points||0,tends:0,worker:w.name,log:[]};
+  var p={id:nid(),name:name,type:type,purpose:purpose,points:points||0,tends:0,worker:w.name,grade:null,generation:0,log:[]};
   p.log.push("Planted by Sol • Assigned to "+w.name+" ("+w.role+")");
   state.plants.push(p); return p;
 }
@@ -388,7 +521,7 @@ function renderTiers(){
     var b=document.createElement('button'); b.type="button"; b.className="tier"+(state.selectedTier===t.id?" active":"");
     b.innerHTML='<span class="icon">'+t.icon+'</span><span><b>'+t.name+'</b><br><span class="mono" style="font-size:12px">'+t.model+' • '+t.size+'</span><p>'+t.desc+'</p></span><span class="tag '+(state.recommendedTier===t.id?"fit":"")+'">'+(state.recommendedTier===t.id?"Best fit for this device":"")+'</span>';
     if(state.recommendedTier!==t.id) b.querySelector('.tag').textContent=t.fit;
-    b.onclick=function(){state.selectedTier=t.id; renderTiers(); updatePkgPanel(); log("🌿 Brain tier selected: "+t.name+" — "+t.model+" — the download package below now carries this tier.");};
+    b.onclick=function(){state.selectedTier=t.id; renderTiers(); updatePkgPanel(); log("🌿 Brain tier selected: "+t.name+" — "+t.model+" — the download package now carries this tier.");};
     box.appendChild(b);
   });
 }
@@ -396,10 +529,36 @@ function renderWorkers(){
   var box=document.getElementById('workers'); box.innerHTML="";
   Object.keys(WORKERS).forEach(function(k){var w=WORKERS[k]; var d=document.createElement('div'); d.className="worker"; d.innerHTML='<div class="face">'+w.face+'</div><b>'+w.name+'</b><span>'+w.role+'<br>'+w.desc+'</span>'; box.appendChild(d);});
 }
+/* ---------- Crew (beings) ---------- */
+function bLevel(b){return 1+Math.floor(b.xp/60);}
+function beingByRole(role){return state.beings.find(function(b){return b.role===role});}
+function gainXp(b,amt,why){
+  var before=bLevel(b); b.xp+=amt; var after=bLevel(b);
+  if(after>before) log("⭐ LEVEL UP! "+b.face+" "+b.name+" the "+b.role+" reached Lv "+after+" ("+why+"). Higher level = more quality per job.");
+}
+function renderCrew(){
+  var box=document.getElementById('beingsGrid'); box.innerHTML="";
+  state.beings.forEach(function(b){
+    var lvl=bLevel(b), xpIn=b.xp%60, tired=b.energy<20;
+    var d=document.createElement('article'); d.className="being";
+    d.innerHTML='<div class="being-top"><div class="medallion">'+b.face+'<span class="lvlbadge">Lv '+lvl+'</span></div><div><h3>'+b.name+'</h3><span class="rolechip">'+PIPELINE.find(function(s){return s.role===b.role}).icon+' '+b.role+'</span></div></div>'
+      +'<p class="sub" style="margin:0">'+escapeHtml(b.skill)+'</p>'
+      +'<div class="meterline"><span>XP</span><div class="meter"><i class="f-xp" style="width:'+Math.round(xpIn/60*100)+'%"></i></div><b>'+xpIn+'/60</b></div>'
+      +'<div class="meterline"><span>⚡</span><div class="meter"><i class="f-energy" style="width:'+b.energy+'%"></i></div><b>'+b.energy+'%</b></div>'
+      +'<div class="row"><button class="btn '+(tired?'btn-sun':'btn-ghost')+'" data-rest="'+b.role+'">'+(tired?'😴 Rest — too tired to work':'🍵 Rest & recharge')+'</button></div>'
+      +(tired?'<p class="meta" style="margin:0">💤 Exhausted — rest before the next job.</p>':'');
+    box.appendChild(d);
+  });
+  box.querySelectorAll('[data-rest]').forEach(function(btn){btn.onclick=function(){
+    var b=beingByRole(btn.getAttribute('data-rest'));
+    if(b.energy>=100){log("🍵 "+b.name+" is already fully rested."); return;}
+    b.energy=100; log("🍵 "+b.face+" "+b.name+" rested and recharged to 100% energy."); renderCrew(); renderBuild();
+  };});
+}
 function buildCard(p,done){
   var st=stageFor(p), pct=Math.min(100,p.points);
   var card=document.createElement('article'); card.className="plant"+(done?" done":"");
-  card.innerHTML='<div class="plant-visual">'+EMOJI[st]+'</div><div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><h3>'+escapeHtml(p.name)+'</h3>'+(done?'<span class="badge-done">✅ Completed</span>':'<span class="pill">'+STAGES[st]+'</span>')+'</div><p class="meta">'+escapeHtml(p.purpose)+'</p><p class="meta">Worker: <b style="color:var(--ink)">'+p.worker+'</b> • Tended '+p.tends+'× • Stage '+(st+1)+' of 6</p><div class="progress"><i style="width:'+pct+'%"></i></div><p class="meta mono" style="font-size:12px">'+pct+'% grown '+(done?"• 🍎 Fruiting — completed & working":"")+'</p><div class="row"><button class="btn btn-primary" data-use="'+p.id+'">Use in Workbench</button><button class="btn btn-ghost" data-cut="'+p.id+'">🌿 Cutting</button></div>'+(p.log.length?'<details><summary style="cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center">Progress log ('+p.log.length+')</summary><ul style="margin:6px 0;padding-left:18px;color:var(--muted);font-size:13px">'+p.log.slice().reverse().map(function(x){return "<li>"+escapeHtml(x)+"</li>"}).join("")+'</ul></details>':"");
+  card.innerHTML='<div class="plant-visual"><span class="sunball">☀️</span><span class="face">'+EMOJI[st]+'</span></div><div style="display:flex;justify-content:space-between;gap:8px;align-items:start;flex-wrap:wrap"><h3>'+escapeHtml(p.name)+'</h3><span style="display:flex;gap:6px;flex-wrap:wrap">'+(p.grade?'<span class="gradechip g'+p.grade+'">'+p.grade+' TIER</span>':'')+(done?'<span class="badge-done">✅ Completed</span>':'<span class="stagechip">'+STAGES[st]+'</span>')+'</span></div><p class="meta">'+escapeHtml(p.purpose)+'</p><p class="meta">Grower: <b style="color:var(--ink)">'+p.worker+'</b> • Tended '+p.tends+'× • Stage '+(st+1)+' of 6'+(p.generation?' • 🧬 Gen '+p.generation:'')+'</p><div class="progress"><i style="width:'+pct+'%"></i></div><p class="meta mono" style="font-size:12px">'+pct+'% grown '+(done?"• 🍎 Fruiting — completed & working":"")+'</p><div class="row"><button class="btn btn-primary" data-use="'+p.id+'">🛠️ Use in Workbench</button><button class="btn btn-ghost" data-cut="'+p.id+'">🌿 Cutting</button></div>'+(done?'<div class="row"><button class="btn btn-sun" data-breed="'+p.id+'">🧬 Breed a seed from this AI</button></div>':"")+(p.log.length?'<details><summary>📜 Progress log ('+p.log.length+')</summary><ul style="margin:6px 0;padding-left:18px;color:var(--muted);font-size:13px;font-weight:700">'+p.log.slice().reverse().map(function(x){return "<li>"+escapeHtml(x)+"</li>"}).join("")+'</ul></details>':"");
   return card;
 }
 function renderFarm(){
@@ -408,12 +567,13 @@ function renderFarm(){
   var growing=state.plants.filter(function(p){return p.points<100});
   var done=state.plants.filter(function(p){return p.points>=100});
   document.getElementById('statPlants').textContent=state.plants.length;
+  document.getElementById('statStars').textContent=state.stars;
   document.getElementById('farmCount').textContent=growing.length+" growing";
   document.getElementById('completedCount').textContent=done.length+" completed";
   document.getElementById('completedTabCount').textContent=done.length;
   document.getElementById('completedEmptyNote').classList.toggle('hidden',done.length>0);
   document.getElementById('homeEmptyNote').classList.toggle('hidden',growing.length>0);
-  document.getElementById('homeCompletedNote').textContent=done.length?("✅ "+done.length+" project"+(done.length===1?"":"s")+" completed — open the Completed tab above to view and keep using "+(done.length===1?"it":"them")+"."):"";
+  document.getElementById('homeCompletedNote').textContent=done.length?("🏆 "+done.length+" project"+(done.length===1?"":"s")+" completed — open the Completed tab above to view, use and breed from "+(done.length===1?"it":"them")+"."):"";
   updatePkgPanel();
   growing.forEach(function(p){grid.appendChild(buildCard(p,false));});
   done.forEach(function(p){cgrid.appendChild(buildCard(p,true));});
@@ -425,18 +585,170 @@ function renderFarm(){
       var np=addPlant(src.name+" — Cutting",src.type,src.purpose,10); np.log.push("Grown as a cutting from "+src.name+" by "+src.worker);
       log("🌿 Cutting planted: "+np.name+" — branched from "+src.name); renderFarm(); openTab('home');
     };});
+    g.querySelectorAll('[data-breed]').forEach(function(b){b.onclick=function(){
+      var src=state.plants.find(function(x){return x.id==+b.getAttribute('data-breed')});
+      breedFrom(src);
+    };});
   });
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
 function alertMsg(m){openTab('workbench'); var o=document.querySelector('#wbBody .output'); if(o){o.textContent="⚠️ "+m;}}
-function feed(p,amount,what){p.points=Math.min(100,p.points+amount); p.tends++; p.log.push(what); log("🌱 "+p.name+": "+what+" (+"+amount+"% → "+p.points+"%)"); renderFarm(); updateWbEngine();}
+function feed(p,amount,what){var was=p.points; p.points=Math.min(100,p.points+amount); p.tends++; p.log.push(what); log("🌱 "+p.name+": "+what+" (+"+amount+"% → "+p.points+"%)"); if(was<100&&p.points>=100) log("🍎 "+p.name+" reached Fruiting — COMPLETED! Find it in the Completed tab, still fully usable."); renderFarm(); updateWbEngine();}
 
-/* Workbench */
-var currentTool="main";
+/* ---------- GAME: builds, teamwork, pests, quality gates, generations ---------- */
+function gradeFor(q){return q>=90?"S":q>=78?"A":q>=65?"B":"C";}
+function projLog(proj,msg){proj.log.push(msg); log("🏗️ "+proj.name+": "+msg);}
+function addProject(name,type,purpose,opts){
+  opts=opts||{};
+  var gen=opts.generation||1;
+  var startQ=10+(gen-1)*5+(opts.parentGrade==="S"?8:opts.parentGrade==="A"?5:opts.parentName?2:0);
+  var proj={id:nid(),name:name,type:type,purpose:purpose,stageIdx:0,quality:Math.min(60,startQ),defects:[],log:[],generation:gen,parentName:opts.parentName||null,trait:opts.trait||null,mentor:opts.mentor||null};
+  proj.log.push("Build commissioned • Generation "+gen+(proj.parentName?" • Bred from "+proj.parentName:"")+(proj.trait?" • Inherited trait: "+proj.trait.name+" (boosts "+PIPELINE[proj.trait.stage].stage+")":"")+(proj.mentor?" • Mentored by "+proj.mentor:""));
+  proj.log.push("Starts at "+proj.quality+" quality. The crew line: "+PIPELINE.map(function(s){return s.stage}).join(" → "));
+  state.projects.push(proj); return proj;
+}
+function breedFrom(parent){
+  var gen=(parent.generation||1)+1;
+  var trait=TRAITS[Math.floor(Math.random()*TRAITS.length)];
+  var base=parent.name.split("—")[0].split("•")[0].trim();
+  var proj=addProject(base+" (Gen "+gen+")",parent.type,parent.purpose,{generation:gen,parentName:parent.name,parentGrade:parent.grade,trait:trait});
+  log("🧬 A seed was bred from "+parent.name+" → new build “"+proj.name+"” (Generation "+gen+", trait: "+trait.name+"). Its parent's quality gives it a head start.");
+  renderBuild(); renderFarm(); openTab('build');
+}
+function addDefect(proj){
+  if(proj.defects.length>=3) return;
+  var pool=PESTS.filter(function(x){return !proj.defects.some(function(d){return d.name===x.name});});
+  if(!pool.length) return;
+  var pest=pool[Math.floor(Math.random()*pool.length)];
+  proj.defects.push({icon:pest.icon,name:pest.name,text:pest.text});
+  proj.quality=Math.max(0,proj.quality-6);
+  projLog(proj,"⚠️ PEST EVENT! "+pest.icon+" "+pest.name+" — "+pest.text+" Quality −6 (now "+proj.quality+"). Vera the Tester can squash it.");
+  log("🐛 Pest event on "+proj.name+": "+pest.icon+" "+pest.name+" — quality dropped to "+proj.quality+".");
+}
+function workStage(projId){
+  var proj=state.projects.find(function(x){return x.id===projId}); if(!proj) return;
+  var spec=PIPELINE[proj.stageIdx], b=beingByRole(spec.role);
+  if(b.energy<20){projLog(proj,b.face+" "+b.name+" is too tired to work (energy "+b.energy+"%). Rest them in the Crew tab first."); renderBuild(); return;}
+  b.energy=Math.max(0,b.energy-18);
+  if(spec.role==="Guardian"){ guardianCheck(proj,b); renderBuild(); renderCrew(); renderFarm(); return; }
+  var gain=8+bLevel(b)*2+(b.energy>=60?3:0);
+  var notes=[];
+  if(proj.mentor){gain+=2; notes.push("mentor "+proj.mentor+" +2");}
+  if(proj.trait&&proj.trait.stage===proj.stageIdx){gain+=4; notes.push("trait "+proj.trait.name+" +4");}
+  if(spec.role==="Tester"){
+    if(proj.defects.length){var cleared=proj.defects.length; gain+=cleared*2; proj.defects=[]; notes.push("squashed "+cleared+" pest"+(cleared===1?"":"s")+" +"+(cleared*2)); log("🐝 Vera squashed "+cleared+" pest(s) on "+proj.name+" during Testing — build is clean.");}
+    else {gain+=3; notes.push("clean bill of health +3");}
+  }
+  if(spec.role==="Polisher"&&proj.defects.length===0){gain+=5; notes.push("Refined ✨ bonus +5");}
+  proj.quality=Math.min(100,proj.quality+gain);
+  gainXp(b,12,spec.stage+" on "+proj.name);
+  projLog(proj,spec.icon+" "+b.face+" "+b.name+" (Lv "+bLevel(b)+") finished "+spec.stage+": +"+gain+" quality → "+proj.quality+(notes.length?" ("+notes.join(" • ")+")":""));
+  log("🔨 "+proj.name+": "+spec.stage+" done by "+b.name+" — quality "+proj.quality+"/100.");
+  proj.stageIdx++;
+  if(proj.stageIdx<5 && Math.random()<0.3) addDefect(proj);
+  renderBuild(); renderCrew();
+}
+function squashPests(projId){
+  var proj=state.projects.find(function(x){return x.id===projId}); if(!proj||!proj.defects.length) return;
+  var vera=beingByRole("Tester");
+  if(vera.energy<20){projLog(proj,"🐝 Vera is too tired to hunt pests (energy "+vera.energy+"%). Rest her in the Crew tab."); renderBuild(); return;}
+  vera.energy=Math.max(0,vera.energy-12);
+  var n=bLevel(vera)>=3?2:1; var cleared=0;
+  while(proj.defects.length&&cleared<n){proj.defects.shift(); cleared++;}
+  proj.quality=Math.min(100,proj.quality+cleared*2);
+  gainXp(vera,8,"pest control on "+proj.name);
+  projLog(proj,"🐝 Vera squashed "+cleared+" pest"+(cleared===1?"":"s")+" (+"+(cleared*2)+" quality → "+proj.quality+"). "+(proj.defects.length?proj.defects.length+" still crawling…":"Build is clean!"));
+  log("🐝 Vera cleared "+cleared+" pest(s) from "+proj.name+".");
+  renderBuild(); renderCrew();
+}
+function guardianCheck(proj,b){
+  gainXp(b,10,"Guardian Check on "+proj.name);
+  if(proj.defects.length){
+    var names=proj.defects.map(function(d){return d.icon+" "+d.name}).join(", ");
+    projLog(proj,"🛡️ Bram REFUSED release: "+proj.defects.length+" pest(s) still in the build — "+names+". Sent back to Testing: Vera must clear them before release.");
+    log("🛡️ Guardian check FAILED for "+proj.name+": pests remain ("+names+"). Looping back to Testing.");
+    proj.stageIdx=3; return;
+  }
+  if(proj.quality<50){
+    projLog(proj,"🛡️ Bram REFUSED release: quality "+proj.quality+" is below the 50 minimum — not ready. Sent back to Polishing for another pass.");
+    log("🛡️ Guardian check FAILED for "+proj.name+": quality "+proj.quality+" < 50. Looping back to Polishing.");
+    proj.stageIdx=4; return;
+  }
+  proj.quality=Math.min(100,proj.quality+4);
+  releaseProject(proj);
+}
+function releaseProject(proj){
+  var grade=gradeFor(proj.quality);
+  var points=grade==="S"?100:grade==="A"?88:grade==="B"?76:64;
+  var plant=addPlant(proj.name,proj.type,proj.purpose,points);
+  plant.grade=grade; plant.generation=proj.generation;
+  plant.log.push("🏆 RELEASED by the crew! Built in the Build Yard through all 6 stages — Guardian-approved at "+proj.quality+" quality ("+grade+" tier)"+(proj.parentName?", bred from "+proj.parentName:"")+".");
+  proj.log.forEach(function(l){plant.log.push("Build: "+l);});
+  state.projects=state.projects.filter(function(x){return x.id!==proj.id});
+  state.stars+=proj.quality; state.releases++;
+  state.beings.forEach(function(b){gainXp(b,5,"release day for "+proj.name);});
+  state.lastRelease={name:proj.name,grade:grade,quality:proj.quality,points:points};
+  log("🏆 RELEASE DAY! "+proj.name+" passed the Guardian at "+proj.quality+" quality — "+grade+" TIER! It joins the farm at "+points+"% grown"+(points>=100?" (straight into Completed)":"")+". The farm earned "+proj.quality+" ⭐.");
+}
+function renderBuild(){
+  document.getElementById('buildTabCount').textContent=state.projects.length;
+  document.getElementById('buildCount').textContent=state.projects.length+" building";
+  document.getElementById('buildEmptyNote').classList.toggle('hidden',state.projects.length>0);
+  document.getElementById('buildStatsLine').textContent="The crew builds new AIs here — stage by stage, as a team. 🏆 "+state.releases+" released • ⭐ "+state.stars+" stars earned.";
+  var banner=document.getElementById('releaseBannerSlot'); banner.innerHTML="";
+  if(state.lastRelease){
+    var r=state.lastRelease, d=document.createElement('div'); d.className="release-banner";
+    d.innerHTML='<h3>🎉 Release Day — '+escapeHtml(r.name)+'!</h3><p>Guardian-approved at '+r.quality+' quality — <b>'+r.grade+' TIER</b> • +'+r.quality+' ⭐ to the farm. It\'s live on your farm now'+(r.points>=100?" (Completed tab)":"")+' — use it in the Workbench, and breed the next generation from it when it completes.</p><div class="row" style="margin-top:10px"><button class="btn btn-primary" id="relGoBtn">🌱 See it on the farm</button><button class="btn btn-ghost" id="relOkBtn">Nice!</button></div>';
+    banner.appendChild(d);
+    document.getElementById('relGoBtn').onclick=function(){state.lastRelease=null; renderBuild(); openTab(r.points>=100?'completed':'home');};
+    document.getElementById('relOkBtn').onclick=function(){state.lastRelease=null; renderBuild();};
+  }
+  var mentorSel=document.getElementById('bMentor'); var cur=mentorSel.value;
+  mentorSel.innerHTML='<option value="">No mentor</option>'+state.plants.filter(function(p){return p.grade==="S"||p.grade==="A"}).map(function(p){return '<option value="'+escapeHtml(p.name)+'">'+escapeHtml(p.name)+' ('+p.grade+' tier)</option>'}).join("");
+  mentorSel.value=cur;
+  var grid=document.getElementById('projectsGrid'); grid.innerHTML="";
+  state.projects.forEach(function(proj){
+    var spec=PIPELINE[proj.stageIdx], b=beingByRole(spec.role), lvl=bLevel(b);
+    var card=document.createElement('article'); card.className="proj";
+    var pips=PIPELINE.map(function(s,i){
+      var cls=i<proj.stageIdx?"done":i===proj.stageIdx?"now":"";
+      return '<span class="pip '+cls+'" title="'+s.stage+'">'+s.icon+'</span>';
+    }).join("");
+    var defects=proj.defects.length?proj.defects.map(function(df){return '<span class="pestchip">'+df.icon+' '+escapeHtml(df.name)+'</span>'}).join(" "):'<span class="cleanchip">✨ No pests — clean build</span>';
+    card.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:start;flex-wrap:wrap"><h3>'+(TYPEICON[proj.type]||"🌿")+' '+escapeHtml(proj.name)+'</h3><span style="display:flex;gap:6px;flex-wrap:wrap"><span class="stagechip">🧬 Gen '+proj.generation+'</span><span class="stagechip">Stage '+(proj.stageIdx+1)+' of 6</span></span></div>'
+      +'<p class="meta" style="margin:0">'+escapeHtml(proj.purpose)+'</p>'
+      +(proj.parentName?'<p class="meta" style="margin:0">🧬 Bred from <b style="color:var(--ink)">'+escapeHtml(proj.parentName)+'</b>'+(proj.trait?' • Trait: <b style="color:var(--ink)">'+proj.trait.name+'</b> (boosts '+PIPELINE[proj.trait.stage].stage+')':'')+'</p>':'')
+      +(proj.mentor?'<p class="meta" style="margin:0">🎓 Mentored by <b style="color:var(--ink)">'+escapeHtml(proj.mentor)+'</b> (+2 quality per stage)</p>':'')
+      +'<div class="pips">'+pips+'</div>'
+      +'<div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:900"><span>⭐ Quality</span><span>'+proj.quality+'/100 • on track for <span class="gradechip g'+gradeFor(proj.quality)+'">'+gradeFor(proj.quality)+' TIER</span></span></div><div class="meter" style="margin-top:5px"><i class="f-quality" style="width:'+proj.quality+'%"></i></div></div>'
+      +'<div style="display:flex;gap:6px;flex-wrap:wrap">'+defects+'</div>'
+      +'<p class="meta" style="margin:0">Next: <b style="color:var(--ink)">'+spec.icon+' '+spec.stage+'</b> — '+b.face+' '+b.name+' (Lv '+lvl+', ⚡ '+b.energy+'%)'+(b.energy<20?' — <b style="color:var(--green)">too tired! Rest in the Crew tab.</b>':'')+'</p>'
+      +'<div class="row"><button class="btn btn-primary" data-work="'+proj.id+'">'+spec.icon+' '+b.name+': '+spec.verb+'</button>'+(proj.defects.length?'<button class="btn btn-sun" data-squash="'+proj.id+'">🐝 Vera: squash pests ('+proj.defects.length+')</button>':'')+'</div>'
+      +'<details><summary>📜 Build log ('+proj.log.length+')</summary><ul style="margin:6px 0;padding-left:18px;color:var(--muted);font-size:13px;font-weight:700">'+proj.log.slice().reverse().map(function(x){return "<li>"+escapeHtml(x)+"</li>"}).join("")+'</ul></details>';
+    grid.appendChild(card);
+  });
+  grid.querySelectorAll('[data-work]').forEach(function(btn){btn.onclick=function(){workStage(+btn.getAttribute('data-work'));};});
+  grid.querySelectorAll('[data-squash]').forEach(function(btn){btn.onclick=function(){squashPests(+btn.getAttribute('data-squash'));};});
+}
+document.getElementById('buildForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=document.getElementById('bName').value.trim(), type=document.getElementById('bType').value, purpose=document.getElementById('bPurpose').value.trim();
+  var mentor=document.getElementById('bMentor').value||null;
+  if(!name||!purpose) return;
+  var proj=addProject(name,type,purpose,{mentor:mentor});
+  log("🏗️ New build commissioned: “"+name+"” — Aria starts with the Blueprint."+(mentor?" Mentored by "+mentor+".":""));
+  e.target.reset(); renderBuild(); openTab('build');
+  var grid=document.getElementById('projectsGrid'); if(grid) grid.scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.getElementById('restAllBtn').addEventListener('click',function(){
+  state.beings.forEach(function(b){b.energy=100;});
+  log("🍓 Snack break! The whole crew is back to 100% energy."); renderCrew(); renderBuild();
+});
+
+/* ---------- Workbench ---------- */
 function selectPlant(id){
   state.selectedId=id; var p=state.plants.find(function(x){return x.id===id}); if(!p)return;
   document.getElementById('wbTitle').textContent=p.name;
-  document.getElementById('wbSub').textContent="Grown for: "+p.purpose+" • Worker: "+p.worker+" • "+STAGES[stageFor(p)]+" ("+p.points+"%)";
+  document.getElementById('wbSub').textContent="Grown for: "+p.purpose+" • Grower: "+p.worker+" • "+STAGES[stageFor(p)]+" ("+p.points+"%)"+(p.grade?" • "+p.grade+" tier crew build":"");
   renderWb(p);
 }
 function updateWbEngine(){document.getElementById('wbEngine').textContent="Local engine: ready • Neural brain: "+(state.brainLoaded?"loaded ✓":state.brainLoading?"loading…":"not loaded"); document.getElementById('statBrain').textContent=state.brainLoaded?"Loaded ✓":state.brainLoading?"Loading…":"Not loaded";}
@@ -494,8 +806,8 @@ function localChatReply(prompt,p){
   if(/hello|hi|hey/.test(low)) return "Hey! I'm "+p.name+", running right here on your device — no server heard that. What are we working on?";
   if(/summar/.test(low)) return "I can summarise — for long text, Nova's Summariser tool in this farm will shrink it properly. For a quick take: paste it here and I'll pull the key lines.";
   if(/idea|brainstorm/.test(low)) return "Here are 3 quick sparks on that: 1) start with the smallest testable version, 2) make a version for a total beginner, 3) make a version you could teach. Want me to expand one? (Load the neural brain for deeper, model-written answers.)";
-  if(/who are you|what are you/.test(low)) return "I'm "+p.name+", grown for: "+p.purpose+" My worker is "+p.worker+", my brain lives in this browser tab, and everything you tell me stays on this device.";
-  return "On-device take on “"+prompt+"”:\n\nHere's a useful way to think about it — break it into what you know, what you need, and the next smallest step. I can go deeper once the neural brain (above) is loaded; in local-engine mode I keep answers short, private and instant, rather than pretending to be a giant cloud model.";
+  if(/who are you|what are you/.test(low)) return "I'm "+p.name+", grown for: "+p.purpose+" My grower is "+p.worker+", my brain lives in this browser tab, and everything you tell me stays on this device.";
+  return "On-device take on “"+prompt+"”:\n\nHere's a useful way to think about it — break it into what you know, what you need, and the next smallest step. I can go deeper once the neural brain (in the Brain tab) is loaded; in local-engine mode I keep answers short, private and instant, rather than pretending to be a giant cloud model.";
 }
 async function generateText(prompt,p){
   if(state.brainLoaded && state.generator){
@@ -515,8 +827,6 @@ document.getElementById('loadBrainBtn').onclick=async function(){
   try{
     if(!window.transformers) throw new Error("Transformers.js library didn't load (network/CDN).");
     window.transformers.env.allowLocalModels=false;
-    // Honest mapping: the browser demo loads a small proven model (distilgpt2) as the neural engine;
-    // the tier above is the farm's sizing plan for native/WebGPU builds with the same loader pattern.
     var pipe=window.transformers.pipeline;
     state.generator=await pipe('text-generation','Xenova/distilgpt2',{progress_callback:function(pr){ if(pr.status==='progress'&&pr.total){var pc=Math.round(pr.loaded/pr.total*100); bar.style.width=(12+pc*0.83)+"%"; status.textContent="Downloading brain files… "+pc+"% ("+(pr.file||"model")+") — this is the one-time download.";}}});
     bar.style.width="100%"; state.brainLoaded=true; state.brainLoading=false;
@@ -543,7 +853,19 @@ document.getElementById('plantForm').addEventListener('submit',function(e){
 /* Downloadable package — built on-device, from the live farm, at click time */
 function tierById(id){return TIERS.find(function(t){return t.id===id})||TIERS[0];}
 function farmSnapshot(){
-  return state.plants.map(function(p){return {name:p.name,type:p.type,purpose:p.purpose,worker:p.worker,points:p.points,stage:STAGES[stageFor(p)],timesTended:p.tends,progressLog:p.log.slice()};});
+  return state.plants.map(function(p){return {name:p.name,type:p.type,purpose:p.purpose,worker:p.worker,points:p.points,stage:STAGES[stageFor(p)],timesTended:p.tends,grade:p.grade,generation:p.generation,progressLog:p.log.slice()};});
+}
+function gameSnapshot(){
+  return {stars:state.stars,releases:state.releases,
+    beings:state.beings.map(function(b){return {role:b.role,xp:b.xp,energy:b.energy};}),
+    projects:state.projects};
+}
+function restoreGame(g){
+  if(!g) return;
+  state.stars=g.stars||0; state.releases=g.releases||0;
+  if(g.beings) g.beings.forEach(function(sv){var b=beingByRole(sv.role); if(b){b.xp=sv.xp||0; b.energy=(sv.energy==null?100:sv.energy);}});
+  if(g.projects&&g.projects.length){state.projects=g.projects; state.projects.forEach(function(pr){if(pr.id>=idc) idc=pr.id;});}
+  renderCrew(); renderBuild(); renderFarm();
 }
 function brainManifest(){
   var t=tierById(state.selectedTier);
@@ -554,12 +876,12 @@ function brainManifest(){
     recommendedTierForThisDevice:state.recommendedTier,
     runtime:{engine:"Transformers.js (in-browser)", fallbackDemoEngine:"Xenova/distilgpt2 (82M) — the proven in-tab model this page loads today", webgpu:"used when the browser exposes navigator.gpu, otherwise CPU", cache:"browser Cache Storage / IndexedDB after first download"},
     weights:{bundledInPage:false, source:"public model CDN (Hugging Face hub) via Transformers.js", note:"Weights are downloaded once by the loader, then inference runs 100% on-device. They are not, and cannot be, embedded in a web page."},
-    steps:["1. Open farm.html from this package in a browser (or serve the folder with GitHub Pages).","2. In 'The Brain' card, keep the tier named in this file selected.","3. Tap 'Load the biggest brain that fits' — first load downloads the weights once and caches them.","4. After that, chat and tools run locally; you can go offline."]
+    steps:["1. Open farm.html from this package in a browser (or serve the folder with GitHub Pages).","2. In the Brain tab, keep the tier named in this file selected.","3. Tap 'Load the biggest brain that fits' — first load downloads the weights once and caches them.","4. After that, chat and tools run locally; you can go offline."]
   };
 }
 function pkgReadme(){
   var t=tierById(state.selectedTier);
-  return "# AI Farm — Pure Local · Farm Package\n\nDownloaded from the AI Farm page while you were using it. Everything in this package was generated on your device, in your browser — nothing was uploaded to make it.\n\n## What's inside\n\n- `farm.html` — the complete farm as one standalone page (same code as the site you downloaded it from). Your plants are restored automatically when it opens.\n- `brain.json` — the brain as a separate package: tier, model, size and load steps. The page never bundles model weights; the loader fetches them once from the public model CDN and caches them in the browser.\n- `plants.json` — your plants at download time: types, purposes, workers, growth and full progress logs.\n- `README.md` — this file.\n\n## Your brain tier\n\n- Selected: **"+t.name+"** — "+t.model+" ("+t.size+")\n- Recommended for the device you downloaded on: "+tierById(state.recommendedTier).name+"\n\n## Run it\n\n1. Unzip this package.\n2. Open `farm.html` in any modern browser — or push the folder to GitHub Pages and it runs as-is.\n3. To load the neural brain, use the Brain card inside the page; first load needs internet for the one-time model download, then it runs 100% on-device.\n\n## Honest limits\n\nBrowser brains top out around 1B on iPhone (Safari tab memory) and 7–8B on a strong desktop. Local tools (summarise, sort, plan, draft) work with no download at all. This package is a snapshot of your farm at download time — it does not sync.\n";
+  return "# AI Farm — Pure Local · Farm Package\n\nDownloaded from the AI Farm page while you were using it. Everything in this package was generated on your device, in your browser — nothing was uploaded to make it.\n\n## What's inside\n\n- `farm.html` — the complete farm as one standalone page (same code as the site you downloaded it from), including the Build Yard game. Your plants, crew and builds restore automatically when it opens.\n- `brain.json` — the brain as a separate package: tier, model, size and load steps. The page never bundles model weights; the loader fetches them once from the public model CDN and caches them in the browser.\n- `plants.json` — your plants at download time (types, purposes, growers, growth, grades) plus the game state: beings' XP/energy, builds in progress, releases and stars.\n- `README.md` — this file.\n\n## Your brain tier\n\n- Selected: **"+t.name+"** — "+t.model+" ("+t.size+")\n- Recommended for the device you downloaded on: "+tierById(state.recommendedTier).name+"\n\n## Run it\n\n1. Unzip this package.\n2. Open `farm.html` in any modern browser — or push the folder to GitHub Pages and it runs as-is.\n3. To load the neural brain, use the Brain tab inside the page; first load needs internet for the one-time model download, then it runs 100% on-device.\n\n## Honest limits\n\nBrowser brains top out around 1B on iPhone (Safari tab memory) and 7–8B on a strong desktop. Local tools (summarise, sort, plan, draft) work with no download at all. This package is a snapshot of your farm at download time — it does not sync.\n";
 }
 function standaloneHtml(){
   var clone=document.documentElement.cloneNode(true);
@@ -567,10 +889,10 @@ function standaloneHtml(){
   clone.querySelectorAll('.tabbtn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-tab')==='home');});
   var cn=clone.querySelector('#closedNote'); if(cn) cn.classList.add('hidden');
   var boot=document.createElement("script");
-  boot.textContent="try{var d=localStorage.getItem('aiFarmPlants');if(d){window.__farmRestore=JSON.parse(d);}}catch(e){}\nwindow.addEventListener('DOMContentLoaded',function(){try{if(window.__farmRestore&&window.__farmRestore.length&&typeof addPlant==='function'&&typeof renderFarm==='function'&&typeof selectPlant==='function'){state.plants=[];idc=0;window.__farmRestore.forEach(function(rp){var np=addPlant(rp.name,rp.type,rp.purpose,rp.points||0);np.tends=rp.timesTended||0;np.log=rp.progressLog&&rp.progressLog.length?rp.progressLog.slice():np.log;});renderFarm();selectPlant(state.plants[0].id);}}catch(e){}});";
+  boot.textContent="try{var d=localStorage.getItem('aiFarmPlants');if(d){window.__farmRestore=JSON.parse(d);}var g=localStorage.getItem('aiFarmGame');if(g){window.__gameRestore=JSON.parse(g);}}catch(e){}\nwindow.addEventListener('DOMContentLoaded',function(){try{if(window.__farmRestore&&window.__farmRestore.length&&typeof addPlant==='function'&&typeof renderFarm==='function'&&typeof selectPlant==='function'){state.plants=[];idc=0;window.__farmRestore.forEach(function(rp){var np=addPlant(rp.name,rp.type,rp.purpose,rp.points||0);np.tends=rp.timesTended||0;np.grade=rp.grade||null;np.generation=rp.generation||0;np.log=rp.progressLog&&rp.progressLog.length?rp.progressLog.slice():np.log;});renderFarm();selectPlant(state.plants[0].id);}if(window.__gameRestore&&typeof restoreGame==='function'){restoreGame(window.__gameRestore);}}catch(e){}});";
   clone.querySelector("body").appendChild(boot);
   var data=document.createElement("script");
-  data.textContent="try{localStorage.setItem('aiFarmPlants', "+JSON.stringify(JSON.stringify(farmSnapshot()))+");}catch(e){}";
+  data.textContent="try{localStorage.setItem('aiFarmPlants', "+JSON.stringify(JSON.stringify(farmSnapshot()))+");localStorage.setItem('aiFarmGame', "+JSON.stringify(JSON.stringify(gameSnapshot()))+");}catch(e){}";
   clone.querySelector("head").appendChild(data);
   return "<!doctype html>\n"+clone.outerHTML;
 }
@@ -583,11 +905,11 @@ function updatePkgPanel(){
   var t=tierById(state.selectedTier);
   var pb=document.getElementById('pkgBrain'), pp=document.getElementById('pkgPlants');
   if(pb) pb.textContent=t.name.split(" — ")[0]+" · "+t.model;
-  if(pp) pp.textContent=state.plants.length+" plants";
+  if(pp) pp.textContent=state.plants.length+" plants • "+state.projects.length+" builds • ⭐ "+state.stars;
 }
 function pkgContentsText(){
   var t=tierById(state.selectedTier);
-  return "ai-farm-package.zip\n├─ farm.html — the whole farm, one standalone page (your "+state.plants.length+" plants restore on open)\n├─ brain.json — "+t.name+": "+t.model+" ("+t.size+"), kept separate from the page\n├─ plants.json — "+state.plants.length+" plants with growth, workers & progress logs\n└─ README.md — setup & GitHub Pages steps\n\nMade on this device just now. Model weights are not inside — the brain loader fetches them once from the public model CDN, then everything runs locally.";
+  return "ai-farm-package.zip\n├─ farm.html — the whole farm + game, one standalone page (your "+state.plants.length+" plants, crew and builds restore on open)\n├─ brain.json — "+t.name+": "+t.model+" ("+t.size+"), kept separate from the page\n├─ plants.json — "+state.plants.length+" plants with growth, growers & grades + game state ("+state.projects.length+" builds in progress, ⭐ "+state.stars+")\n└─ README.md — setup & GitHub Pages steps\n\nMade on this device just now. Model weights are not inside — the brain loader fetches them once from the public model CDN, then everything runs locally.";
 }
 document.getElementById('pkgContentsBtn').onclick=function(){
   var box=document.getElementById('pkgContents'); box.classList.toggle('hidden'); box.textContent=pkgContentsText();
@@ -596,18 +918,18 @@ document.getElementById('downloadPkgBtn').onclick=async function(){
   var btn=this, status=document.getElementById('pkgStatus'), t=tierById(state.selectedTier);
   if(!window.JSZip){ status.textContent="⚠️ The zip library didn't load (network/CDN), so the package can't be built right now. Nothing was downloaded and nothing was faked — reconnect and tap again."; log("⚠️ Package build blocked: JSZip library unavailable — no download produced."); return; }
   btn.disabled=true; var old=btn.textContent; btn.textContent="📦 Building your package…";
-  status.textContent="Building ai-farm-package.zip on this device — site, brain spec ("+t.name+") and "+state.plants.length+" plants…";
-  log("📦 Building farm package on-device: "+t.name+" + "+state.plants.length+" plants…");
+  status.textContent="Building ai-farm-package.zip on this device — site, brain spec ("+t.name+"), "+state.plants.length+" plants and your crew game state…";
+  log("📦 Building farm package on-device: "+t.name+" + "+state.plants.length+" plants + game state…");
   try{
     var zip=new JSZip();
     zip.file("farm.html", standaloneHtml());
     zip.file("brain.json", JSON.stringify(brainManifest(),null,2));
-    zip.file("plants.json", JSON.stringify({package:"ai-farm-plants", exportedAt:new Date().toISOString(), brainTier:state.selectedTier, plants:farmSnapshot()},null,2));
+    zip.file("plants.json", JSON.stringify({package:"ai-farm-plants", exportedAt:new Date().toISOString(), brainTier:state.selectedTier, plants:farmSnapshot(), game:gameSnapshot()},null,2));
     zip.file("README.md", pkgReadme());
     var blob=await zip.generateAsync({type:"blob"});
     saveBlob(blob,"ai-farm-package.zip");
-    status.textContent="✓ Package downloaded: ai-farm-package.zip ("+Math.max(1,Math.round(blob.size/1024))+" KB) — farm.html, brain.json ("+t.model+"), plants.json ("+state.plants.length+" plants), README.md. Unzip it, open farm.html, or push it to GitHub Pages.";
-    log("✓ Farm package downloaded ("+Math.round(blob.size/1024)+" KB): farm.html + brain.json ["+t.name+"] + plants.json ["+state.plants.length+" plants] + README.md.");
+    status.textContent="✓ Package downloaded: ai-farm-package.zip ("+Math.max(1,Math.round(blob.size/1024))+" KB) — farm.html, brain.json ("+t.model+"), plants.json ("+state.plants.length+" plants + game state), README.md. Unzip it, open farm.html, or push it to GitHub Pages.";
+    log("✓ Farm package downloaded ("+Math.round(blob.size/1024)+" KB): farm.html + brain.json ["+t.name+"] + plants.json ["+state.plants.length+" plants + game] + README.md.");
   }catch(e){
     status.textContent="Package build failed here ("+e.message+"). No fake download — your farm on this page is untouched and still works.";
     log("⚠️ Package build failed honestly: "+e.message);
@@ -615,7 +937,7 @@ document.getElementById('downloadPkgBtn').onclick=async function(){
   btn.disabled=false; btn.textContent=old;
 };
 /* Tabs — open & close */
-var TAB_IDS=["home","brain","plant","workbench","workers","completed","package"];
+var TAB_IDS=["home","build","plant","workbench","workers","brain","completed","package"];
 function openTab(id){
   TAB_IDS.forEach(function(t){var p=document.getElementById('panel-'+t); if(p) p.hidden=(t!==id);});
   document.querySelectorAll('.tabbtn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-tab')===id);});
@@ -638,8 +960,10 @@ document.querySelectorAll('.tabbtn').forEach(function(b){b.addEventListener('cli
 document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){closePanel(b);});});
 document.getElementById('reopenHomeBtn').addEventListener('click',function(){openTab('home');});
 document.getElementById('homePlantBtn').addEventListener('click',function(){openTab('plant');});
-renderWorkers(); detect(); renderFarm(); updateWbEngine(); updatePkgPanel();
+document.getElementById('homeBuildBtn').addEventListener('click',function(){openTab('build');});
+renderWorkers(); renderCrew(); detect(); renderFarm(); renderBuild(); updateWbEngine(); updatePkgPanel();
 log("✅ Local engines awake: summarise • sort • plan • draft • chat (basic). Neural brain is optional & honest about its size.");
+log("🎮 Game layer online: Aria 📐, Bolt 🔧, Sage 🦊, Vera 🐝, Lux 🦋 and Bram 🛡️ are in the Crew tab — commission a build in the Build Yard!");
 </script>
 </body>
 </html>
