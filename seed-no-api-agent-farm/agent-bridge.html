@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1712">
+  <meta name="description" content="SEED Agent Bridge: grow real products with Muse, Dot and GitHub — without model API keys.">
+  <title>SEED / Agent Bridge</title>
+  <link rel="stylesheet" href="agent-bridge.css">
+  <script src="agent-bridge.js" defer></script>
+</head>
+<body>
+<div class="grain"></div>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">✳</span><span>SEED<span class="period">.</span></span><span class="brand-sep"></span><small>AGENT BRIDGE</small></a>
+    <div class="header-actions"><span class="status-pill"><i></i> NO MODEL API KEYS</span><a class="back-link" href="index.html">← The farm</a></div>
+  </header>
+
+  <section class="hero">
+    <div><p class="eyebrow">THE NEXT GENERATION OF YOUR FARM</p><h1>Plant the idea.<br><em>Harvest the product.</em></h1><p class="hero-copy">Your farmer coordinates real work between <strong>Muse</strong>, <strong>Dot</strong>, and the intelligences you grow. GitHub can act as their shared task board — without placing private API keys in your website.</p>
+      <div class="hero-tags"><span>✦ Real agent work</span><span>⌁ Portable results</span><span>⬡ Quality gates</span></div>
+    </div>
+    <div class="diagram" aria-label="Muse plans, Dot builds, and the farm harvests"><div class="diagram-center">✳<small>FARMER</small></div><div class="diagram-pill pill-muse">◈ Muse <small>Plan + review</small></div><div class="diagram-pill pill-dot">✧ Dot <small>Build + refine</small></div><div class="diagram-pill pill-github">⌘ GitHub <small>Shared workspace</small></div></div>
+  </section>
+
+  <div class="strip"><span><i class="green-dot"></i> BRIDGE CONTROLLER / READY</span><span id="bridgeState">LOCAL-FIRST · GITHUB OPTIONAL</span></div>
+  <main class="main-grid">
+    <section class="panel seed-form">
+      <div class="section-title"><span class="number">01</span><span class="upper">THE FARMER'S STATION</span></div>
+      <h2>Plant a <em>product seed.</em></h2>
+      <p class="description">Choose an intelligence to guide the project, then give the agents one clear outcome to create.</p>
+      <label for="productTitle">PRODUCT NAME</label>
+      <input id="productTitle" maxlength="100" placeholder="e.g. My Parkour Class Website" autocomplete="off">
+      <label for="productKind">WHAT SHOULD IT PRODUCE?</label>
+      <select id="productKind"><option value="Website">Website</option><option value="Browser app">Browser app</option><option value="Brand kit">Brand kit</option><option value="Lesson plan">Lesson plan</option><option value="Research report">Research report</option><option value="Creative assets">Creative assets</option><option value="Other">Other</option></select>
+      <label for="aiSeed">GROWN AI / SPECIALTY</label>
+      <select id="aiSeed"><option value="">The farmer's generalist team</option></select>
+      <small class="field-hint">A grown AI supplies role instructions and context; it is not a separately trained neural network.</small>
+      <label for="productBrief">YOUR IDEA / PROJECT BRIEF</label>
+      <textarea id="productBrief" rows="5" maxlength="3500" placeholder="Build a welcoming, mobile-first class website with a schedule, pricing and registration form."></textarea>
+      <label for="qualityTarget">WHAT DOES GOOD LOOK LIKE?</label>
+      <textarea id="qualityTarget" rows="3" maxlength="1700" placeholder="Fast on iPhone, accessible, modern design, all links work, clear class signup."></textarea>
+      <button id="plantJob" type="button" class="primary-btn"><span>✳ Plant product seed</span><span>↗</span></button>
+      <button id="sampleJob" type="button" class="quiet-btn">↳ Use an example project</button>
+    </section>
+
+    <section class="panel production-panel">
+      <div class="section-title"><span class="number">02</span><span class="upper">THE LIVING PRODUCTION LINE</span></div>
+      <div class="prod-header"><div><h2>Grow your <em>product.</em></h2><p class="description">Every stage passes its work to the next specialist.</p></div><span id="jobStatus" class="phase-badge">NO SEED YET</span></div>
+      <label for="activeJob" class="compact-label">ACTIVE PROJECT</label>
+      <select id="activeJob"><option value="">Create a project to begin</option></select>
+      <div id="jobInfo" class="job-info" hidden><strong id="jobName"></strong><span id="jobMeta"></span><p id="jobDescription"></p></div>
+      <div id="stageList" class="stage-list" aria-live="polite"></div>
+      <div class="action-box" id="stageActions" hidden>
+        <div class="action-heading"><span id="nextAgentIcon">◈</span><div><strong id="nextActionTitle">Muse's next job</strong><small id="nextActionHint">Copy the assignment to your agent.</small></div></div>
+        <div class="button-grid"><button id="copyStagePrompt" type="button" class="secondary-btn">✧ Copy job instructions</button><button id="openAgent" type="button" class="outline-btn">Open assigned agent ↗</button></div>
+        <details class="manual-result"><summary>Already have the result? Import it</summary><p>Paste the agent's complete reply or the summary of its GitHub comment. You control when this stage is accepted.</p><textarea id="stageOutput" rows="6" maxlength="25000" placeholder="Paste the completed work here, including any file or pull-request links."></textarea><button id="saveStage" class="secondary-btn" type="button">Save this stage →</button></details>
+      </div>
+      <div class="done-box" id="doneBox" hidden><strong>✳ Quality review received</strong><p>Review the output and links, then approve the harvest. Agent reports are not a substitute for testing the product.</p><label class="check-row"><input id="humanApproved" type="checkbox"> I personally reviewed and approved the deliverable.</label><button type="button" class="primary-btn" id="harvestJob">Harvest this product →</button></div>
+    </section>
+
+    <aside class="right-stack">
+      <section class="panel hub-panel">
+        <div class="section-title"><span class="number">03</span><span class="upper">SHARED MEMORY / GITHUB</span></div>
+        <h2>Connect the <em>agents.</em></h2>
+        <p class="description">A public GitHub repository can serve as a shared inbox. No API key is used for reading public issues.</p>
+        <label for="repoInput">PUBLIC REPOSITORY</label><input id="repoInput" placeholder="username/repository" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <div class="hub-buttons"><button id="saveRepo" class="secondary-btn" type="button">Connect repo</button><button id="syncRepo" class="outline-btn" type="button">↻ Sync issues</button></div>
+        <p class="sync-state" id="syncState">No repository configured. Manual handoff works without one.</p>
+        <button id="createIssue" type="button" class="issue-btn" disabled>↗ Publish selected job to GitHub</button>
+        <a id="openIssueLink" class="text-link" target="_blank" rel="noopener noreferrer" hidden>Open linked GitHub issue ↗</a>
+        <p class="security-note">⚑ Public issues are public information. Never put personal data, passwords, private files or credentials in a project seed. Private repositories require separate authenticated handling.</p>
+      </section>
+      <section class="panel crew-panel">
+        <div class="section-title"><span class="number">04</span><span class="upper">CREW INSTRUCTIONS</span></div>
+        <h2>Give your agents <em>a role.</em></h2>
+        <div class="agent-card"><div class="agent-avatar muse-avatar">◈</div><div><strong>Muse</strong><small>Strategy, requirements, critique, QA</small></div><button id="copyMuse" type="button">Copy setup</button></div>
+        <div class="agent-card"><div class="agent-avatar dot-avatar">✧</div><div><strong>Dot</strong><small>Implementation, fixes, delivery</small></div><button id="copyDot" type="button">Copy setup</button></div>
+        <p class="crew-foot">Paste each setup prompt once into its agent, connect GitHub with appropriate permissions, and ask it to monitor the project. Confirm any ongoing schedule inside the agent.</p>
+      </section>
+      <section class="panel vault-panel" id="vaultPanel">
+        <div class="section-title"><span class="number">05</span><span class="upper">THE HARVEST VAULT</span></div>
+        <h2>Your <em>creations.</em></h2>
+        <div id="vaultList" class="vault-list"><p class="vault-empty">Finished work will live here.</p></div>
+        <div id="deliverable" hidden><div class="vault-divider"></div><strong id="deliverableTitle"></strong><div id="deliverableLinks" class="deliverable-links"></div><button id="downloadReport" type="button" class="secondary-btn">↓ Download full project report</button></div>
+        <button id="exportAll" type="button" class="quiet-btn">↥ Export farm jobs backup</button>
+      </section>
+    </aside>
+  </main>
+  <section class="important-note"><strong>How this actually works</strong><p>The interface and local project tracking are real, and public GitHub issue syncing uses GitHub's read-only endpoint. Muse and Dot are external agents; this website cannot silently trigger their accounts or promise unattended execution. They must be connected and instructed by you, and any work they post can then appear here. Model API keys are not needed for this workflow, but agent plan limits, GitHub access and usage policies still apply.</p></section>
+  <footer><span>SEED. / THE INTELLIGENCE GARDEN</span><span>GROW AN IDEA · MANAGE THE CREW · HARVEST THE WORK</span><span>BRIDGE v1 / NO API KEY</span></footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
