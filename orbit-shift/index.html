@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Orbit Shift</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#06061a;color:#faf6ff;font:16px system-ui;touch-action:none;user-select:none;-webkit-user-select:none}main{position:fixed;inset:0;margin:auto;max-width:540px;overflow:hidden;background:linear-gradient(#090b29,#302064 47%,#0c0a29 85%)}canvas{width:100%;height:100%}
+section,header,footer{position:absolute;left:5%;right:5%;text-align:center}
+section{bottom:max(5%,env(safe-area-inset-bottom));padding:21px;border:1px solid #847bc65c;background:#0b0c29ed;border-radius:25px;box-shadow:0 20px 50px #08051e88}
+h1{position:absolute;top:max(8%,env(safe-area-inset-top));width:100%;text-align:center;margin:0;font:italic 1000 min(19vw,10vh,92px)/.83 Arial,sans-serif;letter-spacing:-.075em;text-shadow:0 5px #6d43c9;transform:scaleX(1.09)}
+em{color:#76fff1}small{display:block;font:700 11px monospace;letter-spacing:.25em;color:#c6bbff;text-shadow:none;margin:0 0 17px}
+button{font:700 16px system-ui;border:none;border-radius:14px;color:#edeaff;background:#282548;min-height:46px;cursor:pointer;padding:0 14px}nav{display:flex;gap:4px;background:#171637;border-radius:15px;padding:4px}nav button{flex:1;background:none;padding:0;font-size:15px}button.selected{background:#494179;color:white}
+#go{background:#7dffeb;color:#081c30;width:100%;font-weight:850;font-size:18px;box-shadow:0 4px #27acb0}
+p{font-size:15px;line-height:1.4;margin:15px auto;color:#dddafa}aside{font-size:12px;color:#bab5db;margin-top:15px}h2{margin:0;font-size:26px}#back{margin-top:14px;width:100%}
+header,footer{display:flex;align-items:center;justify-content:space-between;font:bold 16px monospace}header{top:max(18px,env(safe-area-inset-top))}footer{bottom:max(18px,env(safe-area-inset-bottom));color:#80ffef}#life{color:#ff807b;letter-spacing:3px}#feed{position:absolute;top:16%;width:50%;height:27%;left:25%;border-radius:24px;overflow:hidden;border:2px solid #77fdef;background:#11152d}video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}#feed i{position:absolute;inset:0 50%;border-left:1px dashed white}
+#feed.mini{top:auto;bottom:max(10px,env(safe-area-inset-bottom));height:10%;width:20%;left:40%;border:1px solid #a69cc9;border-radius:12px}
+#notice{position:absolute;top:31%;width:100%;text-align:center;font:bold 25px system-ui;text-shadow:0 2px 6px black} [hidden]{display:none!important}
+@media(max-height:680px){section{padding:12px;bottom:2%}p{margin:8px auto}aside{margin-top:10px}h1{top:5%}#feed{top:6%;height:23%}}
+@media(max-height:450px){h1,#feed{display:none}section{bottom:6%}}
+</style>
+<main>
+<canvas></canvas><h1><small>01 / MOTION ARCADE</small>ORBIT<br><em>SHIFT</em></h1>
+<header hidden><span id=score></span><span id=time></span><span id=life></span><button id=pause aria-label=Pause>Ⅱ</button></header>
+<div id=feed hidden><video playsinline muted autoplay></video><i></i></div>
+<footer hidden><span id=combo></span><span id=signal></span></footer>
+<div id=notice></div>
+<section><h2></h2><nav><button>Face</button><button>Body</button><button>Touch</button></nav><p></p><button id=go></button><button id=back hidden>Return to menu</button><aside></aside></section>
+</main>
+<script src="game.js"></script></html>
