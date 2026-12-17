@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.160.0",
+    "three-csg-ts": "^3.2.0"
+  },
+  "name": "waterway-3d",
+  "private": true,
+  "scripts": {
+    "build": "esbuild viewer.js --bundle --minify --outfile=../app.js"
+  }
+}
