@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Stillwater · Motion Lab</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;background:#e5e7e6;color:#1c2529;font:500 14px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+canvas{display:block;position:fixed;inset:0}
+header,nav,.row,footer,button,#brand{display:flex;align-items:center}
+header,footer{position:fixed;left:max(19px,env(safe-area-inset-left));right:max(19px,env(safe-area-inset-right));justify-content:space-between;pointer-events:none}
+header{top:max(20px,env(safe-area-inset-top));align-items:flex-start}
+#brand{font-size:21px;letter-spacing:-1px;font-weight:700;gap:8px}
+#brand svg{width:29px;height:28px}
+#fps{font:600 11px ui-monospace,monospace;letter-spacing:.6px;margin:6px 0;color:#49565c}
+nav,.row{gap:7px}
+button{pointer-events:auto;font-family:inherit;font-size:13px;font-weight:600;border:1px solid #18262b25;border-radius:24px;background:#ffffffaa;color:inherit;justify-content:center;min-width:44px;height:44px;gap:6px;padding:0 13px;cursor:pointer}
+button:active{filter:brightness(.84)}
+button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button[aria-pressed=true]{background:#223035;color:white}
+#reset{padding:0}#speed{font-variant-numeric:tabular-nums;min-width:59px}
+footer{bottom:max(24px,env(safe-area-inset-bottom));align-items:end}
+#stick{flex:none;width:108px;height:108px;display:grid;place-items:center;position:relative;border-radius:50%;background:#33434b14;border:1px solid #27343b55;margin:0 0 6px 5px}
+#nub{width:48px;height:48px;border-radius:50%;background:#263237d9;border:1px solid #fff7;box-shadow:0 3px 8px #0002}
+#moves{margin-left:auto;display:grid;gap:8px;justify-items:end}
+#moves button{min-width:82px;background:#233036e8;color:white;border-color:#ffffff28}
+#moves #jump{background:#ff692e;color:#211710;border-color:#da511e;min-width:94px;height:49px;font-size:15px}
+#moves #face{font-size:12px;padding:0 10px;background:#ffffffa8;color:#283439}
+#face:before{content:'';background:#879296;width:7px;height:7px;border-radius:50%}
+#face[aria-pressed=true]:before{background:#fa5b21}
+#hint{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);font-size:13px;color:#3f4c53;white-space:nowrap;pointer-events:none}
+#view{min-width:68px}
+@media(max-width:1030px){#hint{display:none}}
+@media(max-width:370px){header,footer{left:10px;right:10px}#brand{font-size:17px;gap:4px}#stick{width:88px;height:88px;margin-left:0}button{padding:0 9px}nav{gap:4px}}
+@media(max-height:510px){header{top:max(8px,env(safe-area-inset-top))}footer{bottom:max(9px,env(safe-area-inset-bottom))}#moves{gap:4px}#hint{display:none}}
+#moves .flip{position:relative;overflow:hidden;isolation:isolate;-webkit-touch-callout:none}
+#moves .flip:active{filter:none}
+.flip.loading:before{content:'';position:absolute;inset:0;right:calc(100% - var(--fill));background:#ed5212;z-index:-1}
+.flip.loading:after{content:'';position:absolute;left:60%;top:0;bottom:0;width:2px;background:linear-gradient(white 18%,transparent 18% 82%,white 82%)}
+.flip.loading{text-shadow:0 1px 3px #481400b0}
+#chargeHint{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;color:#233036;line-height:24px;white-space:nowrap;background:#fafcfcef;border:1px solid #26323718;border-radius:12px;text-align:center;justify-self:stretch;pointer-events:none}
+#moves{gap:6px}
+#moves .row{display:grid;grid-template-columns:repeat(2,1fr);width:190px;gap:6px}
+#moves .row button,#moves #jump{padding:0 7px;min-width:0;height:46px;border-radius:16px;box-shadow:0 2px 5px #11232a1a}
+#moves .row .flip{background:#223137f5}
+#moves .row #throw{background:#f7fafbea;color:#24333b;border-color:#26323736}
+#moves .row #jump{background:#ff692e}
+#moves .row .loading{background:#253339}
+#moves .row button{font-variant-numeric:tabular-nums}
+#moves[data-next]:not([data-next=""]) .row button{box-shadow:none}
+#moves[data-next=front] .row #front,#moves[data-next=back] .row #back,#moves[data-next=webster] .row #webster,#moves[data-next=castaway] .row #castaway,#moves[data-next=jump] .row #jump{outline:2px solid #ed5212;outline-offset:2px}
+#stick{background:#ffffff57;box-shadow:inset 0 0 0 3px #ffffff62}
+#nub{background:#233036}
+#hint{background:#f8fafacc;border-radius:16px;padding:7px 15px;font-size:12px}
+@media(max-width:354px){#moves .row{width:174px}#chargeHint{font-size:10px}}
+@media(max-height:510px){#chargeHint{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:0 10px}#moves .row button,#moves #jump{height:43px}}
+@media(max-height:510px) and (max-width:710px){#chargeHint{top:8px;bottom:auto;font-size:10px}}
+#face{font-size:12px;height:36px} @media(max-width:355px){#moves .row{gap:4px}#moves button{padding:0 7px}}
+#moves[data-next=front] #front,#moves[data-next=back] #back,#moves[data-next=webster] #webster,#moves[data-next=castaway] #castaway,#moves[data-next=jump] #jump{box-shadow:0 0 0 2px #fff,0 0 0 4px #ed5212}
+#platform{margin-top:6px;background:#263237;color:white;font-size:12px;height:38px;min-width:98px;font-variant-numeric:tabular-nums}
+#auto{position:fixed;right:max(19px,env(safe-area-inset-right));top:calc(max(20px,env(safe-area-inset-top)) + 53px);background:#ffffffdf;gap:9px;padding:0 12px;height:40px}
+#auto i{width:28px;height:16px;border-radius:10px;background:#93a0a4;display:flex;align-items:center;padding:2px}
+#auto i:before{content:'';width:12px;height:12px;background:white;border-radius:50%}
+#auto[aria-pressed=true]{background:#233036}
+#auto[aria-pressed=true] i{background:#ff692e;justify-content:flex-end}
+@media(max-height:510px){#auto{top:61px}}
+#manage{position:fixed;right:max(19px,env(safe-area-inset-right));top:calc(max(20px,env(safe-area-inset-top)) + 100px);width:118px;height:40px;background:#233036;color:white}
+#manage svg{width:17px;height:17px;color:#ff8247}
+[hidden]{display:none!important}
+#moves .row{grid-auto-flow:row;justify-self:end}
+#moves .row.odd button.lead{grid-column:2}
+#moves .row button.pending{outline:2px solid #ed5212;outline-offset:2px}
+#moves .row button#full{font-size:12px}
+#moves .row.solo{width:96px;grid-template-columns:1fr}
+#moves .row.solo button.lead{grid-column:1}
+#moves.compact #chargeHint{display:none}
+#settings{width:min(354px,92vw);max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:0;border:0;border-radius:24px;background:#f7f9f8;color:#203037;box-shadow:0 12px 50px #16272d33;overflow:auto;overscroll-behavior:contain}
+#settings,#settings *{touch-action:pan-y}
+#settings::backdrop{background:#12232b75}
+#settings section{padding:18px 20px 14px}
+#settings h2{margin:0;font-size:21px;letter-spacing:-.65px}
+#settings p{margin:6px 0 13px;font-size:13px;line-height:1.45;color:#50636a}
+#settings .tools{display:flex;gap:6px}
+#settings .tools button{flex:1;border-radius:12px;height:38px;background:#e8edec;border:0;font-size:12px}
+#settings label{display:flex;align-items:center;justify-content:space-between;min-height:44px;border-bottom:1px solid #21323814;cursor:pointer}
+#settings input{appearance:none;margin:0;border:0;background:#c4cecf;width:40px;height:24px;border-radius:16px;padding:3px;cursor:pointer}
+#settings input:checked{background:#ed611f}
+#settings input:before{display:block;content:'';width:18px;height:18px;background:white;border-radius:50%;box-shadow:0 1px 3px #0002}
+#settings input:checked:before{transform:translateX(16px)}
+#settings .bottom{position:sticky;bottom:0;background:#f7f9f8;padding:6px 20px 16px}
+#done{width:100%;background:#233036;color:white;border-radius:14px}
+@media(max-height:510px){#manage{top:108px}#moves .row{grid-template-columns:repeat(3,92px);width:auto}#moves .row.odd button.lead{grid-column:auto}#moves .row.solo{grid-template-columns:96px}#moves .row button{width:100%}#chargeHint{top:10px;bottom:auto}}
+@media(max-height:510px) and (max-width:620px){#chargeHint{display:none}}
+@media(max-height:345px){#manage{top:61px;right:calc(max(19px,env(safe-area-inset-right)) + 125px)}}
+#auto{width:118px;line-height:1.08}
+#modeName{display:block;font-size:10px;letter-spacing:.35px;margin-top:2px;color:#56666b}
+#auto[aria-pressed=true] #modeName{color:#ff9969}
+#settings .modes{display:flex;padding:4px;border-radius:15px;background:#e4eae9;gap:3px;margin:12px 0 8px}
+#settings .modes button{flex:1;background:transparent;padding:0;border:0;border-radius:12px}
+#settings .modes button[aria-pressed=true]{background:#233036;color:white;box-shadow:inset 0 -3px #ff692e}
+#settings #modeInfo{min-height:44px;border-bottom:1px solid #20303722;padding:2px 0 14px;margin-bottom:14px}
+#repeat:disabled{opacity:.52}
+#moves #repeat[aria-pressed=true]{background:#ff692e;color:#211710}
+#moves .row .vault{font-size:12px;padding:0 3px;background:#18534f}
+#moves .row .vault[aria-pressed=true]{background:#ff692e;color:#201913;box-shadow:0 0 0 2px white}
+@media(max-height:365px) and (orientation:landscape){
+ #moves .row.crowded{grid-template-columns:repeat(4, min(87px,15vw));gap:4px}
+ #moves .row.crowded button,#moves .row.crowded #jump{height:40px;font-size:12px;padding:0 2px}
+}
+</style><link rel="stylesheet" href="./builder.css"><link rel="stylesheet" href="./outfit.css">
+<canvas></canvas>
+<header><div><div id=brand><svg viewBox="0 0 32 28" fill="#f56024"><path d="M0 25 11 3h6L6 25zm9 0L20 3h6L15 25zm9 0 8-16 4 8-4 8z"/></svg>Motion Lab</div><div id=fps>— FPS</div><button id=face aria-pressed=true>Face stick</button><button id=platform aria-label="Cycle lanes and platform starts">02 Castaway ›</button></div>
+<nav><button id=speed aria-label="Cycle simulation speed">1×</button><button id=view aria-label="Cycle camera view">Orbit</button><button id=reset aria-label="Reset position"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></nav><button id=styleBtn aria-label="Outfit colors" aria-haspopup=dialog><svg viewBox="0 0 24 24"><path d="M8 3 2 6l2 6 3-1v10h10V11l3 1 2-6-6-3c-1 4-7 4-8 0Z"/></svg></button><button id=auto aria-pressed=false><span>Auto Flip<small id=modeName>Normal</small></span><i aria-hidden=true></i></button><button id=manage aria-haspopup=dialog aria-controls=settings><svg viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 18h10m4 0h4M3 12h12m4 0h2"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="18" r="2"/><circle cx="17" cy="12" r="2"/></svg>Moves</button></header>
+<footer><div id=stick><div id=nub></div></div>
+<div id=moves><span id=chargeHint>Hold to charge · Release to flip</span><div class=row id=pad><button class=flip id=castaway>Castaway</button><button class=flip id=webster>Webster</button><button class=flip id=half>Webster ½</button><button class=flip id=full>Full Roll</button><button class=flip id=front>Front flip</button><button class=flip id=back>Backflip</button><button class=flip id=arabian hidden>Arabian</button><button class=vault id=safety hidden aria-pressed=false>Safety Vault</button><button class=vault id=quickVault hidden aria-pressed=false>Speed Vault</button><button id=throw>Throw</button><button id=jump><svg viewBox="0 0 24 24"><path d="M5 20h14M12 16V3m-6 6 6-6 6 6"/></svg>Jump</button><button id=repeat hidden disabled>Repeat</button></div></div></footer>
+<div id=hint>WASD to move　·　Drag to orbit　·　Space to jump　·　Hold Q / E / Z / C to charge　·　G Auto Flip　·　Vary twist with H</div>
+<dialog id=outfit aria-labelledby=lookTitle>
+<div class=studio><canvas id=look aria-label="Drag to rotate the outfit"></canvas><h2 id=lookTitle>Outfit</h2>
+<button id=cancelLook aria-label="Cancel changes"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button id=spin aria-label="Turn around"><svg viewBox="0 0 24 24"><path d="M6 8c-7 3-5 9 6 9s13-6 6-9M9 13l4 4-4 4"/></svg></button></div>
+<div class=controls><div id=garments></div><div id=swatches></div>
+<label class=customLine><i></i>Custom color<span id=hex></span><input type=color id=customColor aria-label="Custom color"></label>
+<div class=outfitActions><button id=original>Reset colors</button><button id=saveLook>Save outfit</button></div></div>
+</dialog>
+<button id=lineHUD hidden></button>
+<dialog id=settings aria-label="Moves and Line Builder">
+<div class=lineTabs><button id=manualTab>Moves</button><button id=lineTab>Line Builder</button></div>
+<div id=movePage><section>
+<h2 id=menuTitle>Auto Flip mode</h2>
+<div class=modes role=group aria-label="Automatic move choices">
+<button id=modeParkour>Parkour</button><button id=modeNormal>Normal</button><button id=modeMaster>Master</button>
+</div>
+<p id=modeInfo aria-live=polite></p>
+<h2>Manual moves</h2><p>Hide buttons without changing Auto Flip.</p><div class=tools><button id=showAll>Show all</button><button id=hideAll>Hide all</button><button id=restore>Default</button></div><label>Castaway<input type=checkbox id=show-castaway role=switch></label><label>Webster<input type=checkbox id=show-webster role=switch></label><label>Webster Half · 180°<input type=checkbox id=show-half role=switch></label><label>Webster Full · Dive Roll<input type=checkbox id=show-full role=switch></label><label>Front flip<input type=checkbox id=show-front role=switch></label><label>Backflip<input type=checkbox id=show-back role=switch></label><label>Arabian<input type=checkbox id=show-arabian role=switch></label><label>Safety Vault<input type=checkbox id=show-safety role=switch></label><label>Speed Vault<input type=checkbox id=show-quickVault role=switch></label><p>Tap a vault, then steer straight toward a rail or platform. Tap again to cancel.</p><label>Throw<input type=checkbox id=show-throw role=switch></label><label>Jump<input type=checkbox id=show-jump role=switch></label><label>Repeat last trick<input type=checkbox id=show-repeat role=switch></label><p>Auto Flip skips consecutive repeats. Repeat queues the last trick or arms a vault for the next suitable approach. Tap Cancel to clear it.</p></section><div class=bottom><button id=done>Done</button></div></div>
+<div id=linePage hidden><section>
+<h2>Build a line</h2>
+<p>Tap a skill to add it or drag it into place. Drag the grips to reorder. Repeats are allowed.</p>
+<div id=skillShelf></div>
+<div class=lineHead><strong id=lineCount>Your line</strong><button id=clearLine>Clear</button></div>
+<div id=sequence></div>
+<div class=lanePick>Start from <select id=lane><option value=here>Current position</option><option value=-4>01 Platforms</option><option value=0>02 Castaway</option><option value=4>03 Street</option></select></div><label>Loop line<input id=loopLine type=checkbox role=switch></label>
+<p>You steer. Flips need open space. Approach a rail or platform straight on for vaults and castaways. Auto Flip pauses or resumes the line.</p>
+<button id=stopLine>Exit line</button>
+</section><div class="bottom lineActions"><button id=closeLine>Close</button><button id=playLine>Start line</button></div></div></dialog>
+<script type=module src="./lab.js"></script></html>
