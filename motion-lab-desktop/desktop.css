@@ -1,0 +1,25 @@
+body{background:#283342}
+body.clean :is(header,footer,#hint,#lineHUD){display:none!important}
+#brand,#fps{color:white;text-shadow:0 1px 7px #0b1124}
+#brand small{font:700 11px monospace;letter-spacing:2px;border-left:1px solid #ffffff80;padding-left:10px}
+#quality{background:#16202ee6;color:white}
+#quality:before{content:'';width:7px;height:7px;background:#ff884e;transform:skew(-18deg)}
+@media(min-width:850px){
+header,footer{left:30px;right:30px}
+header{top:28px}
+#brand{font-size:25px}
+#fps{margin:9px 0 14px;font-size:13px}
+#platform,#face,nav button,#manage,#styleBtn,#auto,#moves .row button,#moves .row #throw,#chargeHint,#hint{color:white;background:#101927dd;border:1px solid #ffffff36;border-radius:9px;box-shadow:0 3px 14px #14141e18}
+#auto,#manage{right:30px;top:82px}#manage{top:131px}#styleBtn{top:82px;right:155px}
+#modeName{color:#adc2cf}
+#platform,#face{font-size:14px}
+#chargeHint{font-size:13px;padding:4px 10px}
+#hint{display:block;left:30px;bottom:28px;transform:none;font-size:14px;line-height:1.95;padding:12px 18px;color:#dbe1eb}
+#hint b{color:#ffac7c}
+#moves .row #jump{color:#1e1711;background:#ff783d}
+header button:hover,#moves .row button:hover{border-color:#ff965e;background:#2a3546}
+#moves .row button{font-size:14px}
+}
+@media(pointer:fine){#stick{display:none}}
+@media(pointer:coarse){#hint{display:none}}
+@media(max-width:849px){#brand small,#quality{display:none}}

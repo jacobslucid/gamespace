@@ -1,0 +1,37 @@
+#settings .lineTabs{position:sticky;top:0;display:flex;gap:5px;background:#f7f9f8;padding:12px 16px 5px;z-index:2}
+.lineTabs button,.lineActions button{flex:1;border:none;border-radius:13px;background:#e4eae9}
+.lineTabs button[aria-pressed=true]{background:#233036;color:white;box-shadow:inset 0 -3px #ff692e}
+#settings #linePage section{padding-top:10px}
+#skillShelf{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#settings #skillShelf button{touch-action:none;border:none;justify-content:space-between;padding:0 10px;font-size:12px;height:38px;background:#e5eeec;border-radius:11px;cursor:grab}
+#skillShelf button:after{content:'+';color:#14645e;font-size:16px}
+.lineHead,.lineActions,#sequence>div{display:flex;align-items:center;gap:5px}
+.lineHead{justify-content:space-between;margin:9px 0 4px}
+#linePage button:disabled{opacity:.38}
+#clearLine,#stopLine{background:none;border:none;color:#ae4016}
+#sequence{border-radius:12px;min-height:56px;background:#e6eceb;padding:4px}
+#sequence:empty:before{content:'Drop your first skill here';display:block;text-align:center;line-height:48px;color:#50636a;font-size:13px}
+#sequence>div{background:white;border-radius:9px;margin:3px 0;gap:0}
+#sequence strong{flex:1;font-size:13px}
+#sequence button{border:none;font-size:19px;min-width:34px;padding:0 7px;background:none}
+#settings #sequence button:first-child{touch-action:none;cursor:grab;color:#14746b}
+#sequence .before{box-shadow:0 -3px #ff692e}
+#sequence.tail{box-shadow:0 3px #ff692e}
+.lineGhost{pointer-events:none;position:fixed;transform:translate(-50%,-120%);border-radius:12px;z-index:5;background:#193033;color:white;padding:12px 16px;box-shadow:0 6px 16px #0003}
+#playLine{flex:1.6;background:#ff692e;color:#171e20}
+#lineHUD{position:fixed;top:max(20px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#192e30ed;color:white;white-space:nowrap;font-size:12px;height:36px;box-shadow:inset 0 -3px #ff692e}
+@media(max-width:840px){#lineHUD{top:calc(max(20px,env(safe-area-inset-top)) + 148px)}}
+@media(orientation:landscape) and (max-height:510px){#lineHUD{top:64px;font-size:11px}body:has(#lineHUD:not([hidden])) #chargeHint{display:none}}
+@media(max-height:510px) and (orientation:landscape){
+ #settings:has(#linePage:not([hidden])){width:min(720px,95vw)}
+ #settings #linePage section{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px}
+ #skillShelf{grid-column:1;grid-row:2/6;align-self:start}
+ #linePage h2{grid-row:1;grid-column:1;align-self:center}
+ #linePage section>p{grid-column:1;grid-row:6}
+ #linePage section>p:last-of-type{grid-column:2;grid-row:6}
+ .lineHead{grid-column:2;grid-row:1;margin:0}
+ #sequence{grid-column:2;grid-row:2}
+ #linePage label,#stopLine{grid-column:2}
+}
+.lanePick{display:flex;justify-content:space-between;align-items:center;min-height:46px;grid-column:2}
+#lane{max-width:68%;padding:8px 4px;background:#e5eeec;border:0;border-radius:9px;color:#163a3c;font-size:14px}
